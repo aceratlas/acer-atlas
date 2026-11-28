@@ -1525,96 +1525,29 @@ export default {
       }
 
       const cultivarName = String(body.name || body.cultivar || "").trim();
-      if (!cultivarName && !links.length) {
-        return response({
-          success: false,
-          error: "Geef een cultivarnaam op zodat Acer Atlas zelfstandig bronnen kan zoeken."
-        }, 400);
-      }
-
-
-
-      // Start met de door de gebruiker aangeleverde bronnen.
+      const userNotes = String(body.source_text ?? body.user_notes ?? "").trim().slice(0, 20000);
+      if (!cultivarName) return response({ success: false, error: "Geef een cultivarnaam op." }, 400);
+      if (!links.length && !userNotes) return response({ success: false, error: "Plak brontekst en/of geef minimaal één bronlink op." }, 400);
       const sources = [];
       const errors = [];
       const seenUrls = new Set();
       for (const link of links) {
         try {
           const source = await readSourceCached(link);
-          if (!seenUrls.has(source.url)) {
-            sources.push(source);
-            seenUrls.add(source.url);
-          }
-        } catch (e) {
-          errors.push({ url: link, error: e.message });
-        }
+          if (!seenUrls.has(source.url)) { sources.push(source); seenUrls.add(source.url); }
+        } catch (e) { errors.push({ url: link, error: e.message }); }
       }
-
-      if (!sources.length && !cultivarName) {
-        return response({
-          success: false,
-          error: "Geen bruikbare bronpagina gevonden en geen cultivarnaam ontvangen.",
-          details: errors
-        }, 422);
-      }
-
-      const discoveredSources = [];
-      const discoveryEnabled = body.discover_sources !== false && sources.length < MAX_SOURCE_COUNT;
-
-      // Drie gerichte zoekopdrachten combineren de belangrijkste onderzoeksrichtingen binnen de subrequestlimiet.
-      if (discoveryEnabled) {
-        const searchName = cultivarName || sources[0]?.title || "Acer palmatum";
-        const searchQueries = [
-          { field: "height_width_after_10_years", query: `"${searchName}" Acer palmatum cultivar "after 10 years" height width` },
-          { field: "growth", query: `"${searchName}" Acer palmatum cultivar growth rate growth habit branching form` },
-          { field: "selector_introduction", query: `"${searchName}" Acer palmatum selected by introduced by originator introduction year` },
-          { field: "identity_group", query: `"${searchName}" Acer palmatum cultivar plant group species synonyms origin` },
-          { field: "spring_summer", query: `"${searchName}" Acer palmatum spring foliage summer leaf characteristics` },
-          { field: "autumn_winter", query: `"${searchName}" Acer palmatum autumn colour winter appearance foliage` }
-        ];
-        for (const searchItem of searchQueries) {
-          if (sources.length + discoveredSources.length >= MAX_SOURCE_COUNT) break;
-          const beforeCount = discoveredSources.length;
-          try {
-            const candidates = await searchCultivarSources(searchItem.query, [...seenUrls, ...discoveredSources.map(item => item.url)]);
-            for (const candidate of candidates) {
-              if (sources.length + discoveredSources.length >= MAX_SOURCE_COUNT) break;
-              try {
-                const source = await readSourceCached(candidate.url);
-                if (seenUrls.has(source.url) || discoveredSources.some(item => item.url === source.url)) continue;
-                if (!source.text || source.text.length < 350) continue;
-                if (!isRelevantCultivarSource(source, cultivarName)) continue;
-                source.title = source.title || candidate.title || new URL(source.url).hostname;
-                discoveredSources.push(source);
-                break; // Eén nieuwe pagina per zoekrichting, zodat alle zes onderwerpen aan bod komen.
-              } catch (e) {
-                errors.push({ url: candidate.url, error: e.message });
-              }
-            }
-          } catch (e) {
-            errors.push({ search: searchItem.query, field: searchItem.field, error: "Zoeken mislukt: " + e.message });
-          }
-          // Een zoekrichting zonder bruikbare pagina blijft zichtbaar in de fout-/statusinformatie.
-          if (discoveredSources.length === beforeCount) {
-            errors.push({ field: searchItem.field, search: searchItem.query, error: "Geen nieuwe leesbare bron gevonden." });
-          }
-        }
-      }
-
-      let allSources = orderSourcesByPriority([...sources, ...discoveredSources]).slice(0, MAX_SOURCE_COUNT);
-      if (!allSources.length) {
-        return response({
-          success: false,
-          version: WORKER_VERSION,
-          error: "Geen bruikbare bronpagina gevonden. De automatische zoekopdracht leverde geen leesbare cultivarbronnen op.",
-          search_queries_attempted: 3,
-          search_errors: errors.filter(item => item.search),
-          details: errors,
-          discovered_source_count: 0
-        }, 422);
-      }
-      const userNotes = String(body.source_text ?? body.user_notes ?? "").trim().slice(0, 20000);
+      if (errors.length) return response({ success: false, version: WORKER_VERSION, error: "Een opgegeven bronlink kon niet worden gelezen. Er is niets anders gezocht. Plak de pagin tekst of controleer de link.", details: errors }, 422);
+      const allSources = orderSourcesByPriority(sources);
       let data = await runCultivarAi(env, cultivarName, allSources, userNotes);
+
+      const missingGroups = missingResearchFields(data);
+      const followUpSearches = 0;
+
+      if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("AI-resultaat is geen geldig object.");
+      if (!data.name && cultivarName) data.name = cultivarName;
+      if (!data.name || !String(data.name).trim()) throw new Error("AI-resultaat mist verplicht veld: name.");
+      if (!Array.isArray(data.synonyms)) data.synonyms = [];
 
       // Geen tweede zoekronde binnen dezelfde Worker-aanroep: dit voorkomt overschrijding
       // van Cloudflare's subrequestlimiet. Ontbrekende velden blijven expliciet onbekend.
@@ -1685,7 +1618,7 @@ export default {
         data,
         source_count: allSources.length,
         supplied_source_count: sources.length,
-        discovered_source_count: allSources.length - sources.length,
+        discovered_source_count: 0,
         missing_fields_after_research: missingResearchFields(data),
         follow_up_searches: followUpSearches,
         errors
