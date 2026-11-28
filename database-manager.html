@@ -130,16 +130,16 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   </div>
   <div id="newCultivarPanel" class="tool-card hidden" style="margin-top:14px;padding:16px">
    <b>Nieuwe cultivar voorbereiden</b>
-   <p class="hint" style="margin-top:8px">Vul de cultivarnaam in. Bronlinks zijn optioneel: de Cloudflare AI-Worker zoekt zelfstandig naar betrouwbare kwekersbronnen. Je kunt de resultaten controleren en aanpassen; er wordt nooit automatisch gepubliceerd.</p>
+   <p class="hint" style="margin-top:8px">Vul de cultivarnaam in. De AI-worker zoekt zelfstandig via Brave Search, controleert bronnen, maakt een back-up en publiceert na validatie automatisch.</p>
    <label for="newCultivarName">Cultivarnaam (verplicht)</label><input id="newCultivarName" placeholder="Bijv. Acer palmatum Sango-kaku" autocomplete="off">
    <label>Eigen bronlinks (optioneel, maximaal vijf)</label><div id="newCultivarLinks" style="display:grid;gap:8px"><input class="cultivar-source-url" type="url" placeholder="Eerste bronlink (bijv. Esveld)" autocomplete="url"><input class="cultivar-source-url" type="url" placeholder="Tweede bronlink (bijv. MrMaple)" autocomplete="url"></div>
    <div class="toolbar"><button id="addCultivarLink" type="button">+ Link toevoegen</button></div>
    <label for="newCultivarResearchNotes">Geplakte brontekst (optioneel)</label><textarea id="newCultivarResearchNotes" rows="5" placeholder="Plak hier de tekst van de kwekerijpagina of andere brontekst."></textarea>
-   <p class="hint">De AI combineert deze tekst met de opgegeven bronlinks. Er worden geen andere bronnen gezocht.</p>
+   <p class="hint">De AI-worker zoekt zelfstandig via Brave Search en controleert de gevonden bronpagina’s.</p>
    <label for="cultivarAiKey">Cloudflare AI-sleutel</label><input id="cultivarAiKey" type="password" autocomplete="off" placeholder="Plak hier de ATLAS_WORKER_KEY" style="max-width:520px">
    <div class="toolbar" style="align-items:center;gap:12px;margin-top:8px"><label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500"><input id="rememberCultivarAiKey" type="checkbox" style="width:auto;margin:0"> Sleutel op dit apparaat onthouden</label><button id="clearCultivarAiKey" type="button">Sleutel wissen</button></div>
    <p class="hint">Standaard wordt de sleutel alleen deze browsersessie gebruikt. Met het vinkje wordt hij lokaal in deze browser bewaard (niet in de database of op GitHub). Gebruik dit alleen op een vertrouwd, persoonlijk apparaat.</p>
-   <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">Gegevens ophalen met AI</button><button id="prepareCultivar" type="button">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
+   <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
    <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in. Eigen bronlinks zijn optioneel. De AI zoekt aanvullend en publiceert nooit automatisch.</div>
   </div>
   <div class="toolbar"
@@ -236,17 +236,17 @@ function renderEditor(){
  const hist=typeof r.history==='object'?(r.history.nl||r.history.en||''):(r.history||'');
  const photos=r.photos.slice(0,8).map(p=>p.url?`<img src="${esc(p.url)}" alt="Cultivarfoto" loading="lazy">`:'').join('');
  $('editor').innerHTML=`
-  <div class="detail-head"><div><div class="eyebrow">Cultivaroverzicht</div><h2>${esc(r.name||'Naamloze cultivar')}</h2><div class="accepted">${esc(r.accepted_name||r.species||'')}</div></div><div class="detail-actions"><button type="button" id="aiUpdateCultivar">AI-onderzoek starten</button><button class="warn" id="delete">Cultivar verwijderen</button><button class="primary" id="saveCultivar">Opslaan</button><button id="detailExport">JSON downloaden</button></div></div>
+  <div class="detail-head"><div><div class="eyebrow">Cultivaroverzicht</div><h2>${esc(r.name||'Naamloze cultivar')}</h2><div class="accepted">${esc(r.accepted_name||r.species||'')}</div></div><div class="detail-actions"><button type="button" id="aiUpdateCultivar">AI-worker uitvoeren</button><button class="warn" id="delete">Cultivar verwijderen</button><button class="primary" id="saveCultivar">Opslaan</button><button id="detailExport">JSON downloaden</button></div></div>
   <div id="aiUpdatePanel" class="detail-section hidden" style="margin-top:12px">
    <h3>Gericht AI-onderzoek</h3>
-   <p class="section-preview">De Worker voert in één onderzoeksronde zes gerichte zoekopdrachten uit: hoogte en breedte, groeisnelheid en groeivorm, introduceur, introductiejaar, vier seizoenen en plantgroep. De gevonden pagina’s worden vergeleken en per kenmerk aan bron-URL’s gekoppeld. Ontbrekende gegevens blijven leeg. Bestaande gegevens en foto’s blijven behouden. Je controleert eerst het voorstel; er wordt niets automatisch gepubliceerd.</p>
+   <p class="section-preview">De AI-worker voert meerdere gerichte zoekopdrachten uit, vergelijkt bronpagina’s en beoordeelt elk veld afzonderlijk. Ontbrekende gegevens blijven leeg. Bestaande foto’s en record-ID blijven behouden. Bij een geslaagde validatie wordt automatisch een back-up gemaakt en gepubliceerd.</p>
    <div class="tool-card" style="padding:12px;margin:10px 0">
     <b>Bronvolgorde</b>
     <p class="section-preview">1. Esveld · 2. MrMaple · 3. Maple Nursery Belgium · 4. Baumschule Nielsen · 5. overige betrouwbare bronnen.</p>
    </div>
    <details style="margin:10px 0">
     <summary style="cursor:pointer;font-weight:700">Optionele bronlinks (voorlopig beschikbaar)</summary>
-    <p class="section-preview">Je kunt maximaal vijf bronlinks opgeven. Alleen deze links worden gelezen; er worden geen andere bronnen gezocht.</p>
+    <p class="section-preview">Je kunt maximaal vijf bronlinks opgeven. De AI-worker zoekt zelfstandig; eigen bronlinks zijn niet nodig.</p>
     <div id="aiUpdateLinks" style="display:grid;gap:8px">
      <input class="ai-update-source-url" type="url" placeholder="Optionele bronlink (bijv. Esveld)" autocomplete="url">
     </div>
@@ -256,7 +256,7 @@ function renderEditor(){
    <textarea id="aiUpdateResearchNotes" rows="5" placeholder="Plak hier de tekst van de kwekerijpagina of andere brontekst."></textarea>
    <div class="detail-actions" style="margin-top:10px"><button type="button" id="aiRunUpdate" class="primary">Onderzoek starten</button><button type="button" id="aiCancelUpdate">Annuleren</button></div>
   </div>
-  <div id="aiReviewPanel" class="detail-section hidden" style="margin-top:12px">
+  <div id="aiReviewPanel" class="detail-section hidden" style="display:none;margin-top:12px">
    <h3 id="aiReviewTitle">AI-voorstel controleren</h3>
    <p class="section-preview">Vergelijk per veld de huidige waarde met het AI-voorstel. Alleen aangevinkte velden worden overgenomen. Lege velden zijn alvast geselecteerd; bestaande gegevens niet.</p>
    <div id="aiReviewList"></div>
@@ -282,76 +282,10 @@ function renderEditor(){
  $('editor').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>showFlyout(b.dataset.edit));
  $('delete').onclick=()=>{if(confirm('Deze cultivar uit het concept verwijderen?')){db.records=db.records.filter(x=>x.id!==selected);syncMeta();backToSearch();$('status').textContent='Cultivar verwijderd uit het lokale concept.';}};
  $('detailExport').onclick=exportDatabase;
- $('aiUpdateCultivar').onclick=()=>{
-  const panel=$('aiUpdatePanel');
-  panel.classList.remove('hidden');
-  $('aiRunUpdate')?.focus();
- };
- $('addAiUpdateLink').onclick=()=>{
-  const box=$('aiUpdateLinks');
-  if(box.querySelectorAll('.ai-update-source-url').length>=5){$('detailStatus').textContent='Je kunt maximaal vijf bronlinks toevoegen.';return;}
-  const input=document.createElement('input');input.className='ai-update-source-url';input.type='url';input.placeholder='Extra bronlink';input.autocomplete='url';box.appendChild(input);input.focus();
- };
- $('aiCancelUpdate').onclick=()=>{$('aiUpdatePanel').classList.add('hidden');$('aiUpdateLinks').querySelectorAll('.ai-update-source-url').forEach((input,index)=>{if(index<2)input.value='';else input.remove();});};
- $('aiRunUpdate').onclick=async()=>{
+ $('aiUpdateCultivar').onclick=async()=>{
   const record=db?.records.find(x=>x.id===selected);if(!record)return;
-  const urls=[...new Set([...$('aiUpdateLinks').querySelectorAll('.ai-update-source-url')].map(input=>input.value.trim()).filter(Boolean))];
-  if(!(record.name||record.accepted_name||'').trim()){$('detailStatus').textContent='Deze cultivar heeft geen naam om op te zoeken.';return;}
-  if(urls.length>5){$('detailStatus').textContent='Maximaal vijf bronlinks toegestaan.';return;}
-  for(const value of urls){try{const u=new URL(value);if(!['http:','https:'].includes(u.protocol))throw 0;}catch(e){$('detailStatus').textContent='Ongeldige bronlink: '+value;return;}}
-  let key=localStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||sessionStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||'';
-  if(!key){key=prompt('Voer de Cloudflare AI-sleutel (ATLAS_WORKER_KEY) in:','')||'';if(!key)return;}
-  const btn=$('aiRunUpdate');btn.disabled=true;btn.textContent='AI verwerkt…';showProcessing('Cultivar aanvullen','De AI zoekt informatie, controleert bronnen en vergelijkt de gevonden gegevens. Dit kan even duren.');
-  try{
-   const proposal=JSON.parse(JSON.stringify(record));
-   $('detailStatus').textContent='AI zoekt zelfstandig bij de afgesproken kwekers en vult alle cultivarvelden aan…';
-   const response=await fetch(CULTIVAR_AI_WORKER+'/process',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({urls,name:record.name||record.accepted_name||'',existing:record,source_text:$('aiUpdateResearchNotes')?.value.trim()||''})});
-   const body=await response.text();let payload;try{payload=JSON.parse(body);}catch(e){throw new Error('Worker gaf geen geldige JSON terug (HTTP '+response.status+').');}
-   if(!response.ok||payload.success===false)throw new Error(payload.error||payload.message||('Worker-fout HTTP '+response.status));
-   const parsed=payload.data&&typeof payload.data==='object'?payload.data:extractAiObject(payload);if(!parsed||typeof parsed!=='object')throw new Error('Geen cultivar-informatie ontvangen.');parsed.research_summary=payload.research_summary||parsed.research_summary||{};parsed.field_evidence=payload.field_evidence||parsed.field_evidence||{};
-   const sourceCheck=filterAiCultivarSources(parsed.sources);
-   parsed.sources=sourceCheck.kept;
-   mergeAiCultivar(proposal,parsed);
-   proposal.unverified_fields=parsed.unverified_fields||[];
-   proposal.photos=record.photos;proposal.id=record.id;
-   const manualSources=urls.map(url=>({title:new URL(url).hostname,url}));
-   proposal.sources=[...(Array.isArray(record.sources)?record.sources:[]),...sourceCheck.kept,...manualSources].filter((x,i,a)=>a.findIndex(y=>(y.url||y.uri)===(x.url||x.uri))===i);
-   proposal.field_sources={...(record.field_sources||{}),...(parsed.field_sources||{})};proposal.conflicts=[...(Array.isArray(record.conflicts)?record.conflicts:[]),...(Array.isArray(parsed.conflicts)?parsed.conflicts:[])];proposal.field_evidence=parsed.field_evidence||{};proposal.research_summary=parsed.research_summary||{};proposal.research_status=payload.research_status||'orange';proposal.research_mode=payload.research_mode||'review_existing';
-   proposal.last_checked=new Date().toISOString().slice(0,10);proposal.review_needed=true;
-   const keys=[...new Set([...Object.keys(record),...Object.keys(proposal)])];
-   const changed=keys.filter(k=>JSON.stringify(record[k])!==JSON.stringify(proposal[k]));
-   const safeChanged=changed.filter(k=>!['id','photos'].includes(k));
-   if(!safeChanged.length){$('detailStatus').textContent='Er zijn geen veldwijzigingen voorgesteld. Bekijk hieronder wel het onderzoeksrapport en de broncontrole.';}
-   const reviewKeys=safeChanged.filter(k=>!['sources','last_checked','review_needed','conflicts','field_sources','field_evidence','research_summary','research_status','research_mode','mature_height','autumn_colour','hardiness','drainage','pruning','flowers','fruit','bark_and_twigs'].includes(k));
-   const review=$('aiReviewPanel');const list=$('aiReviewList');
-   const fieldLabels={name:'Cultivarnaam',accepted_name:'Botanische naam',species:'Soort',plant_group:'Plantgroep',growth_habit:'Groeivorm',synonyms:'Synoniemen',traits:'Algemene kenmerken',history:'Geschiedenis',selector_or_introducer:'Kweker / introducteur',origin:'Herkomst',introduction_year:'Introductiejaar',seasonal_characteristics:'Kenmerken per seizoen',seasons:'Kenmerken per seizoen',growth:'Groei',growthData:'Groei',growth_data:'Groei',site:'Standplaats',siteData:'Standplaats',site_data:'Standplaats',height_after_10_years:'Hoogte na 10 jaar',width_after_10_years:'Breedte na 10 jaar',growth_rate:'Groeisnelheid',position:'Standplaats',soil:'Bodem',climate_zone:'Klimaatzone',spring:'Voorjaar',summer:'Zomer',autumn:'Herfst',winter:'Winter',nl:'Nederlands',en:'Engels',discoverer:'Ontdekker',breeder:'Kweker',flowers:'Bloemen',fruit:'Vruchten',bark_and_twigs:'Bast en twijgen',water:'Waterbehoefte',wind:'Windgevoeligheid',hardiness:'Winterhardheid',pruning:'Snoei',drainage:'Waterafvoer',branching:'Vertakking',crown_shape:'Kroonvorm',mature_height:'Uiteindelijke hoogte',mature_width:'Uiteindelijke breedte',foliage:'Blad',autumn_colour:'Herfstkleur'};
-   const pretty=value=>value===undefined||value===null||value===''?'Niet ingevuld':(typeof value==='object'?String(value.nl||value.en||'Niet ingevuld'):String(value));
-   const displayLabel=path=>{const rootLabels={seasonal_characteristics:'Kenmerken per seizoen',growth:'Groei',site:'Standplaats'};const nestedLabels={position:'Positie',soil:'Bodem',climate_zone:'Klimaatzone / winterhardheid',height_after_10_years:'Hoogte na 10 jaar',width_after_10_years:'Breedte na 10 jaar',growth_rate:'Groeisnelheid',spring:'Voorjaar',summer:'Zomer',autumn:'Herfst',winter:'Winter',nl:'Nederlands',en:'Engels'};return path.filter(part=>!['nl','nederland','en','english'].includes(String(part).toLowerCase())).map((part,index)=>(index===0&&rootLabels[part])||nestedLabels[part]||fieldLabels[part]||String(part).replace(/_/g,' ')).join(' – ');};
-   const entries=[];
-   const walk=(path,oldValue,newValue)=>{if(JSON.stringify(oldValue)===JSON.stringify(newValue))return;if(newValue&&typeof newValue==='object'&&!Array.isArray(newValue)){const keys=[...new Set([...Object.keys(oldValue&&typeof oldValue==='object'?oldValue:{}),...Object.keys(newValue)])];keys.forEach(key=>walk([...path,key],oldValue&&typeof oldValue==='object'?oldValue[key]:undefined,newValue[key]));return;}entries.push({path,oldValue,newValue});};
-   reviewKeys.forEach(k=>walk([k],record[k],proposal[k]));
-   const excludedReviewPath=path=>path.some(part=>['en','english','mature_height','mature_width','autumn_colour','hardiness','drainage','pruning','flowers','fruit','bark_and_twigs','branching'].includes(String(part).toLowerCase()));
-   for(let i=entries.length-1;i>=0;i--)if(excludedReviewPath(entries[i].path))entries.splice(i,1);
-   list.innerHTML=(entries.length?entries.map(entry=>{const path=entry.path;const oldValue=entry.oldValue,newValue=entry.newValue;const evidenceKey=path.join(".");const unverified=(proposal.unverified_fields||[]).includes(evidenceKey)||(path.length===2&&path[0]==="seasonal_characteristics"&&(proposal.unverified_fields||[]).includes("seasons."+path[1]));const isEmpty=oldValue===undefined||oldValue===null||oldValue===''||(typeof oldValue==='string'&&['onbekend','unknown','—','-'].includes(oldValue.trim().toLowerCase()));return '<div class="tool-card" style="padding:12px;margin:10px 0"><label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" class="ai-review-choice" data-path="'+esc(JSON.stringify(path))+'" '+(isEmpty?'checked':'')+' style="width:auto"> '+esc(displayLabel(path))+'</label><div class="grid2" style="margin-top:8px"><div><small>Huidige waarde</small><div style="white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0">'+esc(pretty(oldValue))+'</div></div><div><small>Voorstel AI</small><div style="white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0">'+esc(pretty(newValue))+(unverified?' <span style="font-size:10px;color:#788078;font-weight:400">Niet geverifieerd</span>':'')+'</div></div></div></div>';}).join(''):'<div class="tool-card" style="padding:12px;margin:10px 0">Geen veldwaarden om te wijzigen.</div>')+renderResearchReport(proposal.research_summary,proposal.field_evidence,proposal.sources);
-   review.classList.remove('hidden');
-   review.hidden=false;review.style.display='block';review.style.visibility='visible';
-   $('aiReviewTitle').textContent='Controleer AI-voorstel voor '+(record.name||record.id);
-   $('aiReviewApply').onclick=async()=>{
-    const chosen=[...list.querySelectorAll('.ai-review-choice:checked')].map(x=>JSON.parse(x.dataset.path));
-    const applied=JSON.parse(JSON.stringify(record));
-    chosen.forEach(path=>{let target=applied,source=proposal;for(let i=0;i<path.length-1;i++){const key=path[i];if(!target[key]||typeof target[key]!=='object')target[key]={};target=target[key];source=source[key];}target[path[path.length-1]]=source[path[path.length-1]];});
-    applied.sources=proposal.sources;applied.field_sources=proposal.field_sources;applied.field_evidence=proposal.field_evidence;applied.unverified_fields=proposal.unverified_fields||[];applied.research_summary=proposal.research_summary;applied.research_status=proposal.research_status;applied.research_mode=proposal.research_mode;applied.conflicts=proposal.conflicts;applied.last_checked=proposal.last_checked;applied.review_needed=true;
-    const index=db.records.findIndex(x=>x.id===record.id);if(index<0)throw new Error('Cultivar niet meer gevonden in de database.');
-    db.records[index]=applied;syncMeta();await saveLocalDraft(db);review.classList.add('hidden');$('aiUpdatePanel').classList.add('hidden');renderEditor();
-    $('status').textContent='Geselecteerde AI-wijzigingen toegepast op het lokale concept. Nog niet gepubliceerd.';
-    $('detailStatus').textContent='AI-update toegepast. Foto’s en record-ID zijn behouden; nog niet gepubliceerd.';
-   };
-   $('aiReviewCancel').onclick=()=>{review.classList.add('hidden');$('detailStatus').textContent='Voorstel geannuleerd. De cultivar is niet gewijzigd.';};
-   const sourceCount=proposal.sources.length,foundCount=Number(payload.discovered_source_count||0),rejectedCount=sourceCheck.rejected.length;$('detailStatus').textContent='AI-voorstel klaar. '+sourceCount+' gecontroleerde bronvermeldingen gekoppeld ('+foundCount+' zelf gevonden). '+(rejectedCount?rejectedCount+' niet-passende of niet-goedgekeurde zoekresultaten genegeerd. ':'')+'Controleer de velden en vink aan wat je wilt overnemen.';
-  }catch(error){const message=error?.message||String(error);$('detailStatus').textContent=message==='Failed to fetch'?'AI-Worker niet bereikbaar vanuit deze pagina (netwerk/CORS). De database is niet aangepast. Probeer opnieuw via https://aceratlas.github.io/acer-atlas/database-manager.html.':'AI-update niet voltooid: '+message;}
-  finally{hideProcessing();btn.disabled=false;btn.textContent='Start AI-update';const review=$('aiReviewPanel');if(review&&!review.classList.contains('hidden'))requestAnimationFrame(()=>review.scrollIntoView({behavior:'smooth',block:'start'}));}
+  try{await runAiCultivarOneButton(record.name||record.accepted_name,record.id);}catch(e){$('detailStatus').textContent='AI-worker niet uitgevoerd: '+e.message;}
  };
-
  $('saveCultivar').onclick=async()=>{
   const btn=$('saveCultivar');btn.disabled=true;
   try{
@@ -730,80 +664,99 @@ refreshAiUsage();
 setInterval(refreshAiUsage,5*60*1000);
 
 $('clearCultivarAiKey').onclick=()=>{localStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);sessionStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);$('cultivarAiKey').value='';$('rememberCultivarAiKey').checked=false;$('newCultivarInfo').textContent='Cloudflare AI-sleutel uit deze browser verwijderd.';};
-$('fetchCultivarInfo').onclick=async()=>{
- const btn=$('fetchCultivarInfo'),key=$('cultivarAiKey').value.trim(),name=$('newCultivarName').value.trim();
- if(!name){$('newCultivarInfo').textContent='Vul eerst de cultivarnaam in. Bronlinks zijn optioneel.';$('newCultivarName').focus();return;}
- if(!key){$('newCultivarInfo').textContent='Vul eerst de Cloudflare AI-sleutel in (ATLAS_WORKER_KEY).';$('cultivarAiKey').focus();return;}
- const lines=[...$('newCultivarLinks').querySelectorAll('.cultivar-source-url')].map(x=>x.value.trim()).filter(Boolean),urls=[];
- for(const line of lines){let u;try{u=new URL(line);}catch(e){$('newCultivarInfo').textContent='Ongeldige bronlink: '+line;return;}if(!['https:','http:'].includes(u.protocol)){$('newCultivarInfo').textContent='Alleen http(s)-links zijn toegestaan.';return;}if(!urls.includes(u.href))urls.push(u.href);}
- if(urls.length>5){$('newCultivarInfo').textContent='Maximaal vijf eigen bronlinks zijn toegestaan.';return;}
- const norm=v=>String(v||'').trim().toLocaleLowerCase('nl');
- if(db.records.some(r=>norm(r.name)===norm(name)||norm(r.accepted_name)===norm(name)||(r.synonyms||[]).some(x=>norm(x)===norm(name)))){$('newCultivarInfo').textContent='Deze naam bestaat mogelijk al. Open het bestaande cultivarrecord en gebruik Aanvullen.';return;}
- btn.disabled=true;const original=btn.textContent;btn.textContent='AI onderzoekt cultivar…';showProcessing('Nieuwe cultivar onderzoeken','De AI zoekt kwekersbronnen, verzamelt informatie en controleert de gevonden gegevens. Dit kan even duren.');
+async function runAiCultivarOneButton(name, existingId=null){
+ const workerKey=$('cultivarAiKey')?.value.trim()||localStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||sessionStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||'';
+ const githubToken=$('githubToken')?.value.trim()||localStorage.getItem('aa-github-token')||sessionStorage.getItem('aa-github-token')||'';
+ if(!name)throw new Error('Cultivarnaam ontbreekt.');
+ if(!workerKey)throw new Error('De bestaande ATLAS_WORKER_KEY ontbreekt. Vul deze eenmalig in bij de tokens.');
+ if(!githubToken)throw new Error('Het bestaande GitHub-token ontbreekt. Vul dit eenmalig in bij Tokens en databaseback-ups.');
+ const button=existingId?$('aiUpdateCultivar'):$('fetchCultivarInfo');
+ if(button){button.disabled=true;button.textContent='AI-worker bezig…';}
+ showProcessing('AI-worker voert cultivarcontrole uit','Live database veiligstellen, gericht zoeken, bronpagina’s controleren, gegevens bijwerken en publiceren. Dit kan enkele minuten duren.');
  try{
-  if($('rememberCultivarAiKey').checked)localStorage.setItem(CULTIVAR_AI_KEY_STORAGE,key);else sessionStorage.setItem(CULTIVAR_AI_KEY_STORAGE,key);
-  $('newCultivarInfo').textContent='AI zoekt zelfstandig naar kwekersbronnen en onderzoekt de cultivar. Dit kan even duren…';
-  const response=await fetch(CULTIVAR_AI_WORKER+'/process',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({urls,name,source_text:$('newCultivarResearchNotes')?.value.trim()||''})});
-  const raw=await response.text();let payload;try{payload=JSON.parse(raw);}catch(e){throw new Error('Worker gaf geen JSON terug (HTTP '+response.status+').');}
-  if(!response.ok||payload.success===false)throw new Error(payload.error||payload.message||('Worker-fout HTTP '+response.status));
-  const parsed=payload.data&&typeof payload.data==='object'?payload.data:extractAiObject(payload);if(!parsed||typeof parsed!=='object')throw new Error('Geen cultivar-gegevens ontvangen.');parsed.research_summary=payload.research_summary||parsed.research_summary||{};parsed.field_evidence=payload.field_evidence||parsed.field_evidence||{};
-  const combined=mergeAiCultivar({},parsed);
-  combined.unverified_fields=parsed.unverified_fields||[];
-  if(!combined.name)combined.name=name;
-  const sources=(Array.isArray(combined.sources)?combined.sources:[]).filter((x,i,a)=>x?.url&&a.findIndex(y=>y?.url===x.url)===i);
-  if(!sources.length&&!urls.length)throw new Error('De AI vond geen bruikbare bronpagina’s. Probeer het later opnieuw of voeg zelf een bronlink toe.');
-  const sourceGrowth=combined.growth||combined.growthData||{};
-  const sourceSite=combined.site||combined.siteData||{};
-  const canonicalGrowth={
-   ...sourceGrowth,
-   ...(combined.height!==undefined&&combined.height!==''?{height_after_10_years:combined.height}:{}),
-   ...(combined.width!==undefined&&combined.width!==''?{width_after_10_years:combined.width}:{}),
-   ...(combined.growth_rate!==undefined&&combined.growth_rate!==''?{growth_rate:combined.growth_rate}:{}),
-   ...(combined.growth_habit!==undefined&&combined.growth_habit!==''?{growth_habit:combined.growth_habit}:{})
-  };
-  const canonicalSite={
-   ...sourceSite,
-   ...(combined.climate_zone!==undefined&&combined.climate_zone!==''?{climate_zone:combined.climate_zone}:{})
-  };
-  const canonicalSeasons=combined.seasonal_characteristics||combined.seasons||{};
-  const record={
-   id:'aa-'+Date.now(),name:combined.name,accepted_name:combined.accepted_name||'',species:combined.species||'Acer palmatum',
-   description:combined.description||'',synonyms:combined.synonyms||[],group:combined.plant_group||'unknown',plant_group:combined.plant_group||'',
-   traits:combined.traits||{},history:combined.history||{},selector_or_introducer:combined.selector_or_introducer||{},origin:combined.origin||{},introduction_year:combined.introduction_year??null,
-   name_data:combined.name_data||{},seasonal_characteristics:canonicalSeasons,seasons:canonicalSeasons,
-   growth:canonicalGrowth,site:canonicalSite,
-   height_after_10_years:canonicalGrowth.height_after_10_years||'',width_after_10_years:canonicalGrowth.width_after_10_years||'',
-   growth_rate:canonicalGrowth.growth_rate||'',growth_habit:combined.growth_habit||canonicalGrowth.growth_habit||'',
-   foliage:combined.foliage||'',autumn_colour:combined.autumn_colour||'',hardiness:canonicalSite.climate_zone||combined.hardiness||'',
-   field_sources:combined.field_sources||{},field_evidence:combined.field_evidence||{},unverified_fields:combined.unverified_fields||[],research_summary:combined.research_summary||{},research_status:payload.research_status||'orange',research_mode:payload.research_mode||'new_cultivar',conflicts:combined.conflicts||[],
-   sources:[...sources,...urls.map(url=>({title:new URL(url).hostname,url}))].filter((x,i,a)=>a.findIndex(y=>y.url===x.url)===i),
-   photos:[],evidence_status:'partial',review_needed:true,last_checked:new Date().toISOString().slice(0,10)
-  };
-  db.records.push(record);syncMeta();await saveLocalDraft(db);
-  $('newCultivarPanel').classList.add('hidden');$('newCultivarName').value='';delete $('newCultivarName').dataset.manual;
-  $('newCultivarLinks').innerHTML='<input class="cultivar-source-url" type="url" placeholder="Eerste eigen bronlink (optioneel)" autocomplete="url"><input class="cultivar-source-url" type="url" placeholder="Tweede eigen bronlink (optioneel)" autocomplete="url">';
-  $('cultivarAiKey').value='';select(record.id);showFlyout('naam',false);
-  $('status').textContent='AI-onderzoek toegevoegd als lokaal concept. '+record.sources.length+' bron(nen) gekoppeld. Controleer alle gegevens voordat je publiceert.';
-  $('newCultivarInfo').textContent='';
- }catch(error){$('newCultivarInfo').textContent='AI-onderzoek niet voltooid: '+(error?.message||String(error));}
- finally{hideProcessing();btn.disabled=false;btn.textContent=original;}
-};
-$('prepareCultivar').onclick=()=>{
- if(!db){alert('Laad eerst een database.');return;}
- const name=$('newCultivarName').value.trim();
- if(!name){$('newCultivarInfo').textContent='Vul eerst de cultivarnaam in.';return;}
- const lines=[...$('newCultivarLinks').querySelectorAll('.cultivar-source-url')].map(x=>x.value.trim()).filter(Boolean);
- const urls=[];
- for(const line of lines){let url;try{url=new URL(line);}catch(e){$('newCultivarInfo').textContent='Ongeldige link: '+line;return;}if(!['https:','http:'].includes(url.protocol)){$('newCultivarInfo').textContent='Alleen http(s)-links zijn toegestaan.';return;}if(!urls.includes(url.href))urls.push(url.href);}
- if(!urls.length){$('newCultivarInfo').textContent='Voeg minimaal één bronlink toe om alleen een record met bronnen aan te maken.';return;}
- const norm=s=>String(s||'').trim().toLocaleLowerCase('nl');
- if(db.records.some(r=>norm(r.name)===norm(name)||norm(r.accepted_name)===norm(name)||((r.synonyms||[]).some(x=>norm(x)===norm(name))))){$('newCultivarInfo').textContent='Deze naam bestaat mogelijk al in de database. Controleer eerst de bestaande cultivar.';return;}
- const id='aa-'+Date.now();
- db.records.push({id,name,photos:[],synonyms:[],sources:urls.map(url=>({title:new URL(url).hostname,url}))});
- syncMeta();$('newCultivarPanel').classList.add('hidden');$('newCultivarName').value='';delete $('newCultivarName').dataset.manual;
- $('newCultivarLinks').innerHTML='<input class="cultivar-source-url" type="url" placeholder="Eerste bronlink (bijv. Esveld)" autocomplete="url"><input class="cultivar-source-url" type="url" placeholder="Tweede bronlink (bijv. MrMaple)" autocomplete="url">';$('cultivarAiKey').value='';
- select(id);showFlyout('basis',false);
- $('status').textContent='Nieuwe cultivar als lokaal concept toegevoegd met '+urls.length+' bronlink(s). Controleer de gegevens en publiceer later apart.';
+  if($('rememberCultivarAiKey')?.checked)localStorage.setItem(CULTIVAR_AI_KEY_STORAGE,workerKey);else sessionStorage.setItem(CULTIVAR_AI_KEY_STORAGE,workerKey);
+  if($('rememberGithubToken')?.checked)localStorage.setItem('aa-github-token',githubToken);else sessionStorage.setItem('aa-github-token',githubToken);
+  // Always start from the canonical live database, never from a stale local draft.
+  const liveResponse=await fetch('https://aceratlas.github.io/acer-atlas/cultivar-database.json?aiworker='+Date.now(),{cache:'no-store'});
+  if(!liveResponse.ok)throw new Error('Actuele online database niet bereikbaar (HTTP '+liveResponse.status+').');
+  const liveDb=await liveResponse.json();
+  if(!Array.isArray(liveDb.records)||!liveDb.records.length)throw new Error('Online database bevat geen geldige records.');
+  const liveVersion=readDatabaseVersion(liveDb).value;
+  let current=existingId?liveDb.records.find(x=>String(x.id)===String(existingId)):null;
+  if(existingId&&!current)throw new Error('Cultivar bestaat niet meer in de actuele online database. Niets gewijzigd.');
+  if(!existingId&&liveDb.records.some(x=>String(x.name||'').trim().toLocaleLowerCase('nl')===name.trim().toLocaleLowerCase('nl')))throw new Error('Deze cultivar staat inmiddels al in de online database. Open het bestaande record.');
+  const research=await fetch(CULTIVAR_AI_WORKER+'/process',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,existing:current||null,mode:existingId?'review_existing':'new_cultivar'})});
+  const raw=await research.text();let payload;try{payload=JSON.parse(raw);}catch{throw new Error('Worker gaf geen geldige JSON terug (HTTP '+research.status+').');}
+  if(!research.ok||payload.success!==true)throw new Error(payload.error||'AI-worker onderzoek is mislukt (HTTP '+research.status+').');
+  const data=payload.data&&typeof payload.data==='object'?payload.data:extractAiObject(payload);
+  if(!data||typeof data!=='object'||!Array.isArray(payload.sources||data.sources||[]))throw new Error('AI-worker gaf geen geldig onderzoeksresultaat terug.');
+  const sources=Array.isArray(data.sources)?data.sources:[];
+  if(!sources.length)throw new Error('Geen gecontroleerde bronpagina’s gevonden. De database blijft ongewijzigd.');
+  let updated;
+  if(current){
+   updated=JSON.parse(JSON.stringify(current));
+   const photos=Array.isArray(current.photos)?current.photos:[];
+   mergeAiCultivar(updated,data);
+   updated.id=current.id;updated.photos=photos;
+  }else{
+   updated={id:'cultivar-'+Date.now(),name,accepted_name:'',species:'Acer palmatum',synonyms:[],photos:[],sources:[]};
+   mergeAiCultivar(updated,data);
+   updated.id='cultivar-'+String(updated.name||name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();
+  }
+  updated.sources=sources.filter((x,i,arr)=>x?.url&&arr.findIndex(y=>y?.url===x.url)===i);
+  updated.field_sources=data.field_sources||{};
+  updated.field_evidence=data.field_evidence||{};
+  updated.conflicts=Array.isArray(data.conflicts)?data.conflicts:[];
+  updated.research_summary=payload.research_summary||data.research_summary||{};
+  updated.research_status=payload.research_status||'verified';
+  updated.research_mode=existingId?'ai_worker_full_review':'ai_worker_new_cultivar';
+  updated.last_checked=new Date().toISOString().slice(0,10);
+  updated.review_needed=false;
+  if(current){
+   const index=liveDb.records.findIndex(x=>String(x.id)===String(current.id));liveDb.records[index]=updated;
+  }else liveDb.records.push(updated);
+  liveDb.record_count=liveDb.records.length;liveDb.records_count=liveDb.records.length;
+  liveDb.photo_count=liveDb.records.reduce((n,x)=>n+(Array.isArray(x.photos)?x.photos.length:0),0);
+  liveDb.version=nextDatabaseVersion(liveDb);
+  // Validate JSON, unique IDs and preservation before any upload.
+  const ids=new Set();for(const item of liveDb.records){if(!item.id||!item.name)throw new Error('Validatie mislukt: record zonder ID of naam.');if(ids.has(item.id))throw new Error('Validatie mislukt: dubbel record-ID '+item.id);ids.add(item.id);}
+  JSON.parse(JSON.stringify(liveDb));
+  // Back up the canonical live database before the upload.
+  const backup=await rotateDatabaseBackups(githubToken);
+  if(backup.version!==liveVersion)throw new Error('Back-upcontrole faalde: online versie veranderde tijdens onderzoek. Niets gepubliceerd.');
+  const incoming='incoming/cultivar-database.json',headers=githubHeaders(githubToken);
+  const get=await fetch('https://api.github.com/repos/aceratlas/acer-atlas/contents/'+incoming+'?ref=main',{headers});
+  let sha=null;if(get.ok)sha=(await get.json()).sha;else if(get.status!==404)throw new Error('GitHub incoming-status niet te controleren (HTTP '+get.status+').');
+  const put=await fetch('https://api.github.com/repos/aceratlas/acer-atlas/contents/'+incoming,{method:'PUT',headers,body:JSON.stringify({message:'AI-worker cultivar '+(updated.name||name)+' · database v'+liveDb.version,content:bytesToBase64(new TextEncoder().encode(JSON.stringify(liveDb))),branch:'main',...(sha?{sha}:{})})});
+  const upload=await put.json().catch(()=>({}));if(!put.ok)throw new Error(upload.message||'Upload naar GitHub mislukt (HTTP '+put.status+').');
+  const uploadCommit=upload.commit?.sha;if(!uploadCommit)throw new Error('GitHub gaf geen commit-SHA terug; publicatiestatus is niet vast te stellen.');
+  // Wait for the exact workflow triggered by this upload commit.
+  const workflowUrl='https://api.github.com/repos/aceratlas/acer-atlas/actions/workflows/publish-cultivar-database.yml/runs?event=push&per_page=10';
+  let completed=false,runInfo=null;
+  for(let attempt=0;attempt<90;attempt++){
+   await new Promise(resolve=>setTimeout(resolve,3000));
+   const runsRes=await fetch(workflowUrl,{headers,cache:'no-store'});if(!runsRes.ok)throw new Error('GitHub Actions-status niet leesbaar (HTTP '+runsRes.status+').');
+   const runs=await runsRes.json();runInfo=(runs.workflow_runs||[]).find(x=>x.head_sha===uploadCommit);
+   if(runInfo?.status==='completed'){completed=true;break;}
+  }
+  if(!completed)throw new Error('Publicatie is nog niet afgerond. Uploadcommit '+uploadCommit+'. Controleer GitHub Actions; er wordt geen succes gemeld.');
+  if(runInfo.conclusion!=='success')throw new Error('GitHub Actions heeft publicatie afgekeurd: '+(runInfo.conclusion||'onbekende status')+'. '+(runInfo.html_url||''));
+  const verify=await fetch('https://aceratlas.github.io/acer-atlas/cultivar-database.json?verify='+Date.now(),{cache:'no-store'});
+  if(!verify.ok)throw new Error('Workflow is geslaagd, maar live database kon niet worden teruggelezen (HTTP '+verify.status+').');
+  const published=await verify.json(),publishedRecord=published.records?.find(x=>String(x.id)===String(updated.id));
+  if(String(readDatabaseVersion(published).value)!==String(liveDb.version)||!publishedRecord)throw new Error('Publicatieverificatie faalde: versie of cultivarrecord komt niet overeen.');
+  if(JSON.stringify(publishedRecord.photos||[])!==JSON.stringify(updated.photos||[]))throw new Error('Publicatieverificatie faalde: fotoverwijzingen zijn gewijzigd.');
+  db=published;syncMeta();await saveLocalDraft(db);
+  $('uploadInfo').textContent='AI-worker gepubliceerd en live teruggelezen: database v'+liveVersion+' → v'+readDatabaseVersion(published).value+'. Workflow: '+(runInfo.html_url||'geslaagd')+'.';
+  $('status').textContent='AI-worker voltooid. '+(existingId?'Bestaande cultivar bijgewerkt':'Nieuwe cultivar toegevoegd')+'; bronnen gecontroleerd, back-up gemaakt en publicatie geverifieerd.';
+  if(existingId){selected=updated.id;renderEditor();$('detailStatus').textContent='AI-worker afgerond en online gepubliceerd. Database v'+readDatabaseVersion(published).value+'. '+sources.length+' gecontroleerde bronnen.';}
+  else{$('newCultivarPanel').classList.add('hidden');$('newCultivarName').value='';select(updated.id);}
+  return {databaseVersion:readDatabaseVersion(published).value,sourceCount:sources.length,record:updated};
+ }finally{hideProcessing();if(button){button.disabled=false;button.textContent=existingId?'AI-worker uitvoeren':'AI-worker uitvoeren';}}
+}
+$('fetchCultivarInfo').onclick=async()=>{
+ const name=$('newCultivarName').value.trim();if(!name){$('newCultivarInfo').textContent='Vul eerst de cultivarnaam in.';return;}
+ try{await runAiCultivarOneButton(name,null);}catch(e){$('newCultivarInfo').textContent='AI-worker niet voltooid: '+e.message;}
 };
 $('saveDraft').onclick=async()=>{if(!db)return;try{await saveLocalDraft(db);$('draftInfo').textContent='Concept opgeslagen op '+new Date().toLocaleString();$('status').textContent='Concept lokaal opgeslagen in deze browser. Dit is geen cloudback-up en publiceert niets.';}catch(e){alert('Concept opslaan mislukt: '+e.message);}};
 $('export').onclick=exportDatabase;
