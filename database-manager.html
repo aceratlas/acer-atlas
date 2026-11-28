@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.55"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.55</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.56"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.55</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -101,7 +101,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.55</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.56</span></div>
  </div>
 </header>
 <main class="page">
@@ -185,7 +185,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><span class="footer-version">Acer Atlas Datamanager v0.4.55</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div>
+<div class="footer"><span class="footer-version">Acer Atlas Datamanager v0.4.56</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -739,10 +739,23 @@ async function runAiCultivarOneButton(name, existingId=null){
   }
   if(!completed)throw new Error('Publicatie is nog niet afgerond. Uploadcommit '+uploadCommit+'. Controleer GitHub Actions; er wordt geen succes gemeld.');
   if(runInfo.conclusion!=='success')throw new Error('GitHub Actions heeft publicatie afgekeurd: '+(runInfo.conclusion||'onbekende status')+'. '+(runInfo.html_url||''));
-  const verify=await fetch('https://aceratlas.github.io/acer-atlas/cultivar-database.json?verify='+Date.now(),{cache:'no-store'});
-  if(!verify.ok)throw new Error('Workflow is geslaagd, maar live database kon niet worden teruggelezen (HTTP '+verify.status+').');
-  const published=await verify.json(),publishedRecord=published.records?.find(x=>String(x.id)===String(updated.id));
-  if(String(readDatabaseVersion(published).value)!==String(liveDb.version)||!publishedRecord)throw new Error('Publicatieverificatie faalde: versie of cultivarrecord komt niet overeen.');
+  // GitHub Actions may finish the publish workflow before GitHub Pages has deployed the new JSON.
+  // Poll the public URL with a fresh cache-buster until both the expected version and record are visible.
+  let published=null,publishedRecord=null,lastPublishedVersion='niet beschikbaar',lastHttpStatus='geen antwoord';
+  for(let attempt=0;attempt<60;attempt++){
+   const verify=await fetch('https://aceratlas.github.io/acer-atlas/cultivar-database.json?verify='+Date.now()+'-'+attempt,{cache:'no-store'});
+   lastHttpStatus=String(verify.status);
+   if(verify.ok){
+    try{
+     const candidate=await verify.json();
+     lastPublishedVersion=String(readDatabaseVersion(candidate).value);
+     const candidateRecord=candidate.records?.find(x=>String(x.id)===String(updated.id));
+     if(lastPublishedVersion===String(liveDb.version)&&candidateRecord){published=candidate;publishedRecord=candidateRecord;break;}
+    }catch(e){lastPublishedVersion='ongeldige JSON: '+e.message;}
+   }
+   await new Promise(resolve=>setTimeout(resolve,3000));
+  }
+  if(!published)throw new Error('GitHub Actions is geslaagd, maar GitHub Pages toont na 3 minuten nog niet de verwachte database. Verwacht v'+liveDb.version+' en record '+updated.id+'; live versie: '+lastPublishedVersion+'; HTTP '+lastHttpStatus+'. De upload is niet teruggedraaid.');
   if(JSON.stringify(publishedRecord.photos||[])!==JSON.stringify(updated.photos||[]))throw new Error('Publicatieverificatie faalde: fotoverwijzingen zijn gewijzigd.');
   db=published;syncMeta();await saveLocalDraft(db);
   $('uploadInfo').textContent='AI-worker gepubliceerd en live teruggelezen: database v'+liveVersion+' → v'+readDatabaseVersion(published).value+'. Workflow: '+(runInfo.html_url||'geslaagd')+'.';
