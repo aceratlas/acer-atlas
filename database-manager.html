@@ -703,12 +703,12 @@ async function runAiCultivarOneButton(name, existingId=null){
    mergeAiCultivar(updated,data);
    updated.id='cultivar-'+String(updated.name||name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();
   }
-  updated.sources=sources.filter((x,i,arr)=>x?.url&&arr.findIndex(y=>y?.url===x.url)===i);
-  updated.field_sources=data.field_sources||{};
-  updated.field_evidence=data.field_evidence||{};
-  updated.conflicts=Array.isArray(data.conflicts)?data.conflicts:[];
+  updated.sources=[...(Array.isArray(current?.sources)?current.sources:[]),...sources].filter((x,i,arr)=>x?.url&&arr.findIndex(y=>y?.url===x.url)===i);
+  updated.field_sources={...(current?.field_sources||{}),...(data.field_sources||{})};
+  updated.field_evidence={...(current?.field_evidence||{}),...(data.field_evidence||{})};
+  updated.conflicts=[...(Array.isArray(current?.conflicts)?current.conflicts:[]),...(Array.isArray(data.conflicts)?data.conflicts:[])];
   updated.research_summary=payload.research_summary||data.research_summary||{};
-  updated.research_status=payload.research_status||'verified';
+  updated.research_status=(payload.missing_fields_after_research||[]).length?'partial':'verified';
   updated.research_mode=existingId?'ai_worker_full_review':'ai_worker_new_cultivar';
   updated.last_checked=new Date().toISOString().slice(0,10);
   updated.review_needed=false;
