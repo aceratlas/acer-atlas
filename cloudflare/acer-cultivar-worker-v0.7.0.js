@@ -609,7 +609,7 @@ async function runCultivarAi(env, name, sources, userNotes = "") {
     messages: [
       {
         role: "system",
-        content: "Je bent de gegevensredacteur van Acer Atlas. Geef uitsluitend één geldig JSON-object terug. Geen Markdown, geen toelichting en geen denkuitvoer. Gebruik uitsluitend de geplakte brontekst en de expliciet opgegeven bronpagina’s. Geen andere bronnen of eigen voorkennis."
+        content: "Je bent de gegevensredacteur van Acer Atlas. Geef uitsluitend één geldig JSON-object terug. Geen Markdown, geen toelichting en geen denkuitvoer. Gebruik uitsluitend de via Brave Search gevonden en daadwerkelijk opgehaalde bronpagina’s. Geen eigen voorkennis."
       },
       { role: "user", content: prompt }
     ],
