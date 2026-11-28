@@ -132,6 +132,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    <b>Nieuwe cultivar voorbereiden</b>
    <p class="hint" style="margin-top:8px">Vul de cultivarnaam in. De AI-worker zoekt zelfstandig via Brave Search, controleert bronnen, maakt een back-up en publiceert na validatie automatisch.</p>
    <label for="newCultivarName">Cultivarnaam (verplicht)</label><input id="newCultivarName" placeholder="Bijv. Acer palmatum Sango-kaku" autocomplete="off">
+   <div id="newCultivarLinks" class="hidden"></div><button id="addCultivarLink" type="button" class="hidden">Bronlink toevoegen</button>
    <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
    <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in. Eigen bronlinks zijn optioneel. De AI zoekt aanvullend en publiceert nooit automatisch.</div>
   </div>
@@ -699,6 +700,7 @@ async function runAiCultivarOneButton(name, existingId=null){
    mergeAiCultivar(updated,data);
    updated.id='cultivar-'+String(updated.name||name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();
   }
+  if(updated.plant_group)updated.group=updated.plant_group;
   updated.sources=[...(Array.isArray(current?.sources)?current.sources:[]),...sources].filter((x,i,arr)=>x?.url&&arr.findIndex(y=>y?.url===x.url)===i);
   updated.field_sources={...(current?.field_sources||{}),...(data.field_sources||{})};
   updated.field_evidence={...(current?.field_evidence||{}),...(data.field_evidence||{})};
