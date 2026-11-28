@@ -1500,7 +1500,7 @@ export default {
         source_errors: discovered.errors,
         missing_fields_after_research: missingResearchFields(data),
         follow_up_searches: followUpSearches,
-        errors
+        errors: [...(discovered.search_errors || []), ...(discovered.errors || [])]
       });
 
 
