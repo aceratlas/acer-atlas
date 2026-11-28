@@ -179,6 +179,14 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    </div>
   </details> </section>
  <section id="detailPage" class="detail-card hidden">
+  <div class="tool-card" style="padding:14px;margin-bottom:14px">
+   <b>AI-cultivarcontrole · eigen invoer</b>
+   <label for="existingCultivarSourceText">Optie 1 · Brontekst plakken</label>
+   <textarea id="existingCultivarSourceText" rows="6" placeholder="Plak cultivar-informatie…"></textarea>
+   <label for="existingCultivarSourceUrl">Optie 2 · Eén bronlink</label>
+   <input id="existingCultivarSourceUrl" type="url" placeholder="https://…">
+   <div class="hint">Vul één van beide velden in. De Worker zoekt niet zelf.</div>
+  </div>
   <div id="editor"><p class="hint">Selecteer eerst een cultivar.</p></div>
  </section>
 </main>
@@ -286,7 +294,7 @@ function renderEditor(){
  $('detailExport').onclick=exportDatabase;
  $('aiUpdateCultivar').onclick=async()=>{
   const record=db?.records.find(x=>x.id===selected);if(!record)return;
-  try{await runAiCultivarOneButton(record.name||record.accepted_name,record.id);}catch(e){$('detailStatus').textContent='AI-worker niet uitgevoerd: '+e.message;}
+  try{await runAiCultivarOneButton(record.name||record.accepted_name,record.id,$('existingCultivarSourceText').value.trim(),$('existingCultivarSourceUrl').value.trim());}catch(e){$('detailStatus').textContent='AI-worker niet uitgevoerd: '+e.message;}
  };
  $('saveCultivar').onclick=async()=>{
   const btn=$('saveCultivar');btn.disabled=true;
