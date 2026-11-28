@@ -1299,8 +1299,6 @@ export default {
       if (!data.name || !String(data.name).trim()) throw new Error("AI-resultaat mist verplicht veld: name.");
       if (!Array.isArray(data.synonyms)) data.synonyms = [];
 
-      const followUpSearches = discovered.query_count;
-
       if (!data || typeof data !== "object" || Array.isArray(data)) {
         throw new Error("AI-resultaat is geen geldig object.");
       }
@@ -1343,8 +1341,8 @@ export default {
       }
       // Oude velden uit het vorige schema worden niet meer teruggegeven.
       for (const field of ["position", "soil", "hardiness", "origin", "foliage", "autumn_colour", "growthData", "siteData"]) delete data[field];
-      data = validateFieldSources(data, allSources, userNotes);
-      data.unverified_fields = Object.entries(data.field_sources || {}).filter(([, sourceUrl]) => sourceUrl === "user-input://provided-notes").map(([field]) => field);
+      data = validateFieldSources(data, source);
+      data.unverified_fields = Object.entries(data.field_sources || {}).filter(([, sourceUrl]) => sourceUrl === "user-input://provided-text").map(([field]) => field);
 
       // Botanische controles*
 
