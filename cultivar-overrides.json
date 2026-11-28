@@ -69,6 +69,64 @@
       },
       "data_completeness": "researched-curator-override",
       "review_needed": true
+    },
+    {
+      "name": "Acer palmatum 'Pung Kill'",
+      "accepted_name": "Acer palmatum 'Pung Kill'",
+      "species": "Acer palmatum",
+      "plant_group": "Linearilobum",
+      "growth_habit": "Smalle, halfhoge struik met lijnvormige bladeren; iets hoger dan breed of met losse groei.",
+      "synonyms": [],
+      "seasonal_characteristics": {
+        "spring": "",
+        "summer": "",
+        "autumn": "Redelijk tot goede herfstkleuren.",
+        "winter": "Bladverliezend; goed winterhard."
+      },
+      "growth": {
+        "height_after_10_years": "200 cm",
+        "width_after_10_years": "",
+        "growth_rate": "Groeit iets sneller dan Acer palmatum 'Atrolineare'.",
+        "form": "Smalle, halfhoge struik; iets hoger dan breed of met losse groei."
+      },
+      "site": {
+        "position": "Halfschaduw.",
+        "soil": "Humusrijke (bos)grond.",
+        "water": "Matig water.",
+        "wind": "Matig windgevoelig.",
+        "hardiness": "Goed winterhard."
+      },
+      "origin": "Koreaanse selectie.",
+      "introduction_year": null,
+      "selector_or_introducer": null,
+      "description": "Koreaanse selectie met smalle, lijnvormige bladeren. De bladlobben zijn tot aan de basis ingesneden; in de zomer kan tijdelijk breder blad verschijnen.",
+      "sources": [
+        {
+          "title": "Plantentuin Esveld – Acer palmatum ‘Pung Kill’",
+          "url": "https://esveld.nl/a/product/acer-palmatum-pung-kill/"
+        },
+        {
+          "title": "Plantentuin Esveld – oudere beschrijving en foto's van Acer palmatum ‘Pung Kill’",
+          "url": "https://esveld.nl/htmldiaen/a/acppki.htm"
+        }
+      ],
+      "field_sources": {
+        "species": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "plant_group": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "growth_habit": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "seasonal_characteristics.autumn": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "seasonal_characteristics.winter": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "growth.height_after_10_years": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "growth.growth_rate": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "site.position": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "site.soil": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "site.water": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "site.wind": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "site.hardiness": "https://esveld.nl/a/product/acer-palmatum-pung-kill/",
+        "origin": "https://esveld.nl/a/product/acer-palmatum-pung-kill/"
+      },
+      "data_completeness": "curator-reviewed-esveld",
+      "review_needed": true
     }
   ]
 }
