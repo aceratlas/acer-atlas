@@ -79,7 +79,7 @@
       "synonyms": [],
       "seasonal_characteristics": {
         "spring": "",
-        "summer": "",
+        "summer": "In de zomer kan tijdelijk breder blad verschijnen.",
         "autumn": "Redelijk tot goede herfstkleuren.",
         "winter": "Bladverliezend; goed winterhard."
       },
@@ -99,7 +99,7 @@
       "origin": "Koreaanse selectie.",
       "introduction_year": null,
       "selector_or_introducer": null,
-      "description": "Koreaanse selectie met smalle, lijnvormige bladeren. De bladlobben zijn tot aan de basis ingesneden; in de zomer kan tijdelijk breder blad verschijnen.",
+      "description": "Koreaanse selectie met smalle, lijnvormige bladlobben die tot aan de basis zijn ingesneden.",
       "sources": [
         {
           "title": "Plantentuin Esveld – Acer palmatum ‘Pung Kill’",
@@ -126,7 +126,8 @@
         "origin": "https://esveld.nl/a/product/acer-palmatum-pung-kill/"
       },
       "data_completeness": "curator-reviewed-esveld",
-      "review_needed": true
+      "review_needed": true,
+      "foliage": "Rood tot paarsrood; smal, lijnvormig blad."
     }
   ]
 }
