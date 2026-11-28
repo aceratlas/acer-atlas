@@ -521,8 +521,13 @@ async function discoverCultivarSources(name, apiKey) {
   const unique = new Map();
   for (const hit of hits) { try { const u = safeUrl(hit.url); const key = u.origin + u.pathname.replace(/\/$/, ''); if (!unique.has(key)) unique.set(key, hit); } catch {} }
   const ranked = [...unique.values()].sort((a,b) => sourcePriority({url:a.url,title:a.title}) - sourcePriority({url:b.url,title:b.title}));
-  const sources = [], errors = [];
-  for (const hit of ranked) { if (sources.length >= MAX_SOURCE_COUNT) break; try { const source = await readSource(hit.url); source.title = source.title || hit.title; source.search_snippet = hit.description; source.search_query = hit.query; if (!sources.some(x => x.url === source.url)) sources.push(source); } catch (e) { errors.push({url:hit.url,error:e.message}); } }
+  const errors = [];
+  const selected = ranked.slice(0, MAX_SOURCE_COUNT);
+  const fetched = await Promise.all(selected.map(async hit => {
+    try { const source = await readSource(hit.url); source.title = source.title || hit.title; source.search_snippet = hit.description; source.search_query = hit.query; return source; }
+    catch (e) { errors.push({ url: hit.url, error: e.message }); return null; }
+  }));
+  const sources = fetched.filter(Boolean);
   if (!sources.length) throw new Error('Zoekresultaten gevonden, maar geen bronpagina kon worden gelezen. ' + errors.slice(0,3).map(x => x.error).join('; '));
   return { sources: orderSourcesByPriority(sources), query_count: queries.length, result_count: hits.length, errors, search_errors: searchErrors };
 }
