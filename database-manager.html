@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.57"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.55</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.57"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.57</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -137,6 +137,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    <div class="hint">Gebruik tekst óf een bronlink. Niet allebei.</div>
    <label for="cultivarSourceUrl">Optie 2 · Eén bronlink</label>
    <input id="cultivarSourceUrl" type="url" placeholder="https://www.esveld.nl/…">
+   <div id="newCultivarLinks" class="hidden" aria-hidden="true"></div><button id="addCultivarLink" type="button" class="hidden" aria-hidden="true" tabindex="-1">Verborgen compatibiliteit</button>
 
    <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
    <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in en kies één invoermethode. De Worker zoekt niet zelf; de manager maakt na analyse een back-up en publiceert na validatie.</div>
