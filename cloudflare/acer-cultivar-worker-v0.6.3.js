@@ -14,7 +14,7 @@ const corsHeaders = {
 
 
 
-const WORKER_VERSION = "0.6.3";
+const WORKER_VERSION = "0.6.4";
 
 const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 
@@ -586,8 +586,8 @@ function sourcePriority(source) {
   // Fixed Acer Atlas source hierarchy: Esveld > MrMaple > Nielsen > Maple Nursery Belgium > others.
   if (host === "esveld.nl" || host.endsWith(".esveld.nl") || label.includes("esveld")) return 1;
   if (host === "mrmaple.com" || host.endsWith(".mrmaple.com") || label.includes("mrmaple")) return 2;
-  if (host.includes("nielsen") || label.includes("baumschule nielsen")) return 3;
-  if (host.includes("maple-nursery") || host.includes("maplenursery") || label.includes("maple nursery belgium")) return 4;
+  if (host.includes("maple-nursery") || host.includes("maplenursery") || label.includes("maple nursery belgium")) return 3;
+  if (host.includes("nielsen") || label.includes("baumschule nielsen")) return 4;
   return 5;
 }
 
@@ -609,7 +609,7 @@ function buildCultivarPrompt(name, sources, userNotes = "") {
   return `Je bent de bronkritische gegevensredacteur van Acer Atlas.
 Onderzoek uitsluitend de cultivar: ${name}.
 
-HOOFDREGEL: een veld mag alleen worden ingevuld als een aangeleverde bronpagina expliciet informatie over precies deze cultivar bevat. Algemene Acer palmatum-informatie, aannames, zoekresultaatsnippets en kennis uit je eigen modelgeheugen zijn geen bewijs.
+WERKWIJZE: combineer de geplakte brontekst met uitsluitend de hieronder opgegeven bronpagina’s. Neem gegevens uit de geplakte tekst mee en controleer ze aan de opgegeven bronpagina’s. Bij tegenspraak wint de bron met hoogste prioriteit. Prioriteit: 1 Esveld, 2 MrMaple, 3 Maple Nursery Belgium, 4 Baumschule Nielsen, 5 overige betrouwbare bronnen. Staat een gegeven alleen in de geplakte tekst, neem het dan mee en gebruik field_evidence met URL "user-input://provided-notes" en een letterlijk citaat. Staat het alleen in een opgegeven bronpagina, gebruik die URL en een letterlijk citaat. Ontbreekt het in beide, laat het leeg. Gebruik geen eigen voorkennis en zoek geen andere bronnen of volg geen links.
 
 Beoordeel elk kenmerk afzonderlijk:
 - Hoogte en breedte: vul uitsluitend hoogte na 10 jaar en breedte na 10 jaar in. Gebruik alleen een bron die expliciet een maat na 10 jaar vermeldt. Een volwassen eindmaat, maximale maat of maat zonder tijdscontext mag NOOIT in deze velden terechtkomen. Leid geen 10-jaarsmaat af en reken geen andere maat om. Als de bron alleen een volwassen of contextloze maat geeft, laat het 10-jaarsveld leeg.
@@ -621,7 +621,7 @@ Beoordeel elk kenmerk afzonderlijk:
 - Plantgroep en klimaatzone: alleen invullen bij expliciete cultivarvermelding.
 - Synoniemen: alleen opnemen als de bron een synoniem expliciet noemt.
 
-BRONPRIORITEIT bij hetzelfde kenmerk en dezelfde cultivar: 1 Esveld, 2 MrMaple, 3 Baumschule Nielsen, 4 The Maple Nursery Belgium, 5 overige betrouwbare kwekerijen. Deze volgorde is alleen een tie-breaker wanneer beide bronnen aantoonbaar hetzelfde kenmerk behandelen. Verberg afwijkende waarden niet: zet beide waarden met hun bron in conflicts.
+BRONPRIORITEIT bij hetzelfde kenmerk en dezelfde cultivar: 1 Esveld, 2 MrMaple, 3 Maple Nursery Belgium, 4 Baumschule Nielsen, 5 overige betrouwbare bronnen. Deze volgorde is alleen een tie-breaker wanneer beide bronnen aantoonbaar hetzelfde kenmerk behandelen. Verberg afwijkende waarden niet: zet beide waarden met hun bron in conflicts.
 
 BEWIJSPLICHT:
 - Voor ieder ingevuld kenmerk geef je field_evidence met de exacte URL en een letterlijk citaat uit de inhoud van die bron.
@@ -667,8 +667,8 @@ Geef uitsluitend geldig JSON terug met deze structuur (laat onbewezen velden weg
   "sources": []
 }
 
-GEBRUIKERSINPUT (door de gebruiker aangeleverde onderzoeksinformatie; mag zelfstandig voorstellen onderbouwen. Verzin geen bron-URL. Citeer de relevante passage letterlijk en gebruik in field_evidence de speciale URL "user-input://provided-notes". Markeer deze herkomst als gebruikersinput, niet als onafhankelijk gecontroleerde webbron):
-${userNotes || "Geen aanvullende gebruikersinput."}
+GEPLAKTE BRONTEKST (gebruik deze samen met de bronpagina’s; alleen tekst die niet in de bronpagina’s terugkomt krijgt in de uitvoer het label Niet geverifieerd):
+${userNotes || "Geen geplakte brontekst."}
 
 BRONMATERIAAL:
 ${sourceText}`;
@@ -752,7 +752,6 @@ function validateFieldSources(data, sources, userNotes = "") {
   data.field_sources = validated;
   data.field_evidence = Object.fromEntries(Object.entries(evidence).filter(([key]) => validated[key] || (key === "synonyms" && validated.synonyms)));
   data.sources = sources.map(source => ({ title: source.title, url: source.url }));
-  if (userNotes.trim()) data.sources.push({ title: "Door gebruiker aangeleverde tekst", url: "user-input://provided-notes", type: "user_input" });
   return data;
 }
 
@@ -1614,7 +1613,7 @@ export default {
           discovered_source_count: 0
         }, 422);
       }
-      const userNotes = String(body.user_notes || "").trim().slice(0, 12000);
+      const userNotes = String(body.source_text ?? body.user_notes ?? "").trim().slice(0, 20000);
       let data = await runCultivarAi(env, cultivarName, allSources, userNotes);
 
       // Geen tweede zoekronde binnen dezelfde Worker-aanroep: dit voorkomt overschrijding
@@ -1665,6 +1664,7 @@ export default {
       // Oude velden uit het vorige schema worden niet meer teruggegeven.
       for (const field of ["position", "soil", "hardiness", "origin", "foliage", "autumn_colour", "growthData", "siteData"]) delete data[field];
       data = validateFieldSources(data, allSources, userNotes);
+      data.unverified_fields = Object.entries(data.field_sources || {}).filter(([, sourceUrl]) => sourceUrl === "user-input://provided-notes").map(([field]) => field);
 
       // Botanische controles*
 
