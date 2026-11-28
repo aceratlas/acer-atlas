@@ -511,7 +511,7 @@ async function braveSearch(query, apiKey) {
 }
 function cultivarSearchQueries(name) {
   const subject = '"' + name.replace(/"/g, '') + '"';
-  return [subject + ' Acer palmatum height width 10 years', subject + ' growth rate growth habit shape', subject + ' selector introducer discovered introduced year origin', subject + ' spring summer foliage leaf characteristics', subject + ' autumn colour fall color winter', subject + ' plant group dissectum amoenum cultivar synonyms'];
+  return ['site:esveld.nl ' + subject + ' Acer palmatum', subject + ' Acer palmatum height width 10 years', subject + ' growth rate growth habit shape', subject + ' selector introducer discovered introduced year origin', subject + ' spring summer foliage leaf characteristics', subject + ' autumn colour fall color winter', subject + ' plant group dissectum amoenum cultivar synonyms'];
 }
 async function discoverCultivarSources(name, apiKey) {
   if (!apiKey) throw new Error('Cloudflare-secret BRAVE_SEARCH_API_KEY ontbreekt in deze Worker-deployment.');
@@ -522,7 +522,7 @@ async function discoverCultivarSources(name, apiKey) {
   for (const hit of hits) { try { const u = safeUrl(hit.url); const key = u.origin + u.pathname.replace(/\/$/, ''); if (!unique.has(key)) unique.set(key, hit); } catch {} }
   const ranked = [...unique.values()].sort((a,b) => sourcePriority({url:a.url,title:a.title}) - sourcePriority({url:b.url,title:b.title}));
   const sources = [], errors = [];
-  for (const hit of ranked) { if (sources.length >= MAX_SOURCE_COUNT) break; try { const source = await readSourceCached(hit.url); source.title = source.title || hit.title; source.search_snippet = hit.description; source.search_query = hit.query; if (!sources.some(x => x.url === source.url)) sources.push(source); } catch (e) { errors.push({url:hit.url,error:e.message}); } }
+  for (const hit of ranked) { if (sources.length >= MAX_SOURCE_COUNT) break; try { const source = await readSource(hit.url); source.title = source.title || hit.title; source.search_snippet = hit.description; source.search_query = hit.query; if (!sources.some(x => x.url === source.url)) sources.push(source); } catch (e) { errors.push({url:hit.url,error:e.message}); } }
   if (!sources.length) throw new Error('Zoekresultaten gevonden, maar geen bronpagina kon worden gelezen. ' + errors.slice(0,3).map(x => x.error).join('; '));
   return { sources: orderSourcesByPriority(sources), query_count: queries.length, result_count: hits.length, errors, search_errors: searchErrors };
 }
