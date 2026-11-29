@@ -125,7 +125,8 @@ function validateResult(data,pages,sources){
   if(!page||!normalized(page.text).includes(normalized(quote))){out.fields[field]={value:null,status:"not_found",source:null,quote:null};continue;}
   const source=sources.find(s=>allowedHost(new URL(page.url).hostname.toLowerCase(),s.host));
   const esveld=source?.priority===1;
-  out.fields[field]={value,status:esveld?"confirmed":"check",source:{name:source?.name||page.source_name||"Bron",url:page.url},quote};
+  const related=out.conflicts.filter(c=>c&&typeof c==="object"&&c.field===field);
+  out.fields[field]={value,status:related.length?"conflict":(esveld?"confirmed":"check"),source:{name:source?.name||page.source_name||"Bron",url:page.url},quote,conflicts:related};
  }
  for(const c of out.conflicts){if(c&&typeof c==="object"){c.status="conflict";}}
  return out;
