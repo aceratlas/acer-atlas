@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.74"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.74</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.75"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.75</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.74</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.75</span></div>
  </div>
 </header>
 <main class="page">
@@ -164,15 +164,17 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   </div>
   <div id="newCultivarPanel" class="tool-card hidden" style="margin-top:14px;padding:16px">
    <b>Nieuwe cultivar toevoegen</b>
-   <p class="hint" style="margin-top:8px">Plak de rechtstreekse productpagina-link. Acer Atlas haalt de cultivarnaam uit de URL en gebruikt de link als eerste onderzoeksbron. Je hoeft geen cultivarnaam apart in te voeren.</p>
-   <label for="cultivarSourceUrl">Productpagina-link (verplicht)</label>
+   <p class="hint" style="margin-top:8px">Geef twee rechtstreekse productpagina-links op. Bron 1 is leidend; bron 2 vult alleen ontbrekende gegevens aan. Bij verschillen blijft bron 1 bepalend. Bron 2 is optioneel.</p>
+   <label for="cultivarSourceUrl">Bron 1 · leidend (verplicht)</label>
    <input id="cultivarSourceUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://www.esveld.nl/…">
+   <label for="cultivarSourceUrl2">Bron 2 · aanvullend (optioneel)</label>
+   <input id="cultivarSourceUrl2" type="url" inputmode="url" autocomplete="url" placeholder="https://…">
    <div id="detectedCultivarName" class="hint" role="status" aria-live="polite">De cultivarnaam verschijnt hier zodra je een productlink invoert.</div>
    <input id="newCultivarName" type="hidden" value="">
    <div id="newCultivarLinks" class="hidden" aria-hidden="true"></div><button id="addCultivarLink" type="button" class="hidden" aria-hidden="true" tabindex="-1">Verborgen compatibiliteit</button>
 
    <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
-   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Geef een rechtstreekse productpagina-link op. De naam wordt uit de link afgeleid; daarna controleert de Worker de andere ingestelde bronnen. Je keurt alle voorstellen goed voordat ze in het concept komen.</div>
+   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Geef bron 1 op en eventueel bron 2. De Worker haalt de naam uit bron 1. Bron 1 is leidend; bron 2 vult ontbrekende gegevens aan. Je keurt alle voorstellen goed voordat ze in het concept komen.</div>
    <pre id="cultivarAiDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f2;border:1px solid #cbd8ca;border-radius:10px;padding:10px;margin-top:10px"></pre>
    <div id="cultivarAiSourceDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;background:#fff;border:1px solid #dce4dc;border-radius:10px;padding:10px;margin-top:8px"></div>
   </div>
@@ -909,7 +911,8 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   if(existingId)renderAiSourceDiagnostics(sources,null);else{if(sourceDiag){sourceDiag.style.display='none';sourceDiag.innerHTML='';}}
   setDiag('3/7 verzoek naar Cloudflare Worker',existingId?'bestaande cultivar · aanvullende bronnenonderzoek':'nieuwe cultivar · alleen productpagina-link');
   const requestStarted=Date.now();
-  const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,sources,existing_record:current||undefined})});
+  const secondarySourceUrl=existingId?'':String($('cultivarSourceUrl2')?.value||'').trim();
+  const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,source_url_2:secondarySourceUrl||undefined,sources,existing_record:current||undefined})});
   setDiag('4/7 Worker antwoord ontvangen','HTTP '+response.status+' · '+(Date.now()-requestStarted)+' ms · content-type '+(response.headers.get('content-type')||'onbekend'));
   const raw=await response.text();
   setDiag('5/7 antwoord uitlezen','HTTP '+response.status+' · '+raw.length+' tekens');
