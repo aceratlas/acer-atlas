@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.71"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.71</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.72"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.72</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.71</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.72</span></div>
  </div>
 </header>
 <main class="page">
@@ -568,7 +568,7 @@ function updateCultivarNameFromProductLink(){
  const url=$('cultivarSourceUrl')?.value.trim()||'';
  // De URL-slug is niet betrouwbaar genoeg om de cultivar te benoemen.
  // De Worker haalt de naam uit de titel en inhoud van de productpagina.
- $('newCultivarName').value=url?'naam uit productpagina':'';
+ $('newCultivarName').value='';
  const preview=$('detectedCultivarName');
  if(preview)preview.textContent=url?'De productpagina wordt opgehaald; de cultivarnaam wordt uit de paginatitel en inhoud gelezen.':'Plak een rechtstreekse productpagina-link.';
  return $('newCultivarName').value;
@@ -815,11 +815,12 @@ function showAiResearchReview(result,existingId,name,currentRecord=null){
   const item=fields[key]||{value:null,status:'not_found'};
   const val=item.value;
   const valueText=Array.isArray(val)?val.join('\n'):val&&typeof val==='object'?(val.nl||val.en||JSON.stringify(val)):val??'';
-  const status=item.status==='confirmed'?'Bevestigd door Esveld':item.status==='conflict'?'Bronnen spreken elkaar tegen':item.status==='check'?'Controleren':'Niet gevonden';
+  const status=item.status==='confirmed'?'Bron gecontroleerd':item.status==='conflict'?'Bronnen spreken elkaar tegen':item.status==='check'?'Controleren':item.status==='unverified'?'Herkenning: bronbewijs niet bevestigd':'Niet gevonden';
   const source=item.source?.url?'<a href="'+esc(item.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.source.name||'Bron openen')+'</a>':'Geen bron gevonden';
   const quote=item.quote?'<blockquote style="margin:6px 0;padding:8px 10px;background:#f3f6f2;border-left:3px solid #9caf9d;font-size:12px">'+esc(item.quote)+'</blockquote>':'';
   const canApprove=!!valueText&&item.status!=='not_found';
-  return '<div class="detail-section" style="padding:12px 0"><div style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" data-ai-approve="'+esc(key)+'" '+(canApprove?'checked':'')+' style="width:auto;margin-top:4px" '+(!canApprove?'disabled':'')+'><div style="flex:1;min-width:0"><b>'+esc(label)+'</b><div class="hint" style="margin:4px 0">'+status+' · '+source+'</div><textarea data-ai-value="'+esc(key)+'" rows="2" style="width:100%" '+(!canApprove?'disabled':'')+'>'+esc(valueText)+'</textarea>'+quote+'</div></div></div>';
+  const checkedByDefault=canApprove&&item.status!=='unverified'&&item.status!=='conflict';
+  return '<div class="detail-section" style="padding:12px 0"><div style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" data-ai-approve="'+esc(key)+'" '+(checkedByDefault?'checked':'')+' style="width:auto;margin-top:4px" '+(!canApprove?'disabled':'')+'><div style="flex:1;min-width:0"><b>'+esc(label)+'</b><div class="hint" style="margin:4px 0">'+status+' · '+source+'</div><textarea data-ai-value="'+esc(key)+'" rows="2" style="width:100%" '+(!canApprove?'disabled':'')+'>'+esc(valueText)+'</textarea>'+quote+'</div></div></div>';
  }).join('');
  modal.classList.remove('hidden');
  modal.querySelector('#aiResearchReviewClose').onclick=()=>{modal.classList.add('hidden');pendingAiResearch=null;};
@@ -871,7 +872,7 @@ function showAiResearchReview(result,existingId,name,currentRecord=null){
 }
 async function runAiCultivarOneButton(name, existingId=null, sourceText='', sourceUrl=''){
  const workerKey=$('cultivarAiKey')?.value.trim()||localStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||sessionStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||'';
- if(!name)throw new Error('Cultivarnaam ontbreekt.');
+ if(!name&&!sourceUrl)throw new Error('Cultivarnaam of productpagina-link ontbreekt.');
  if(String(sourceText).trim()&&!String(sourceUrl).trim())throw new Error('De nieuwe onderzoeksworker gebruikt bronlinks en zoekt zelf binnen de ingestelde websites. Laat brontekst leeg en geef eventueel een bronlink op.');
  if(!workerKey)throw new Error('De ATLAS_WORKER_KEY ontbreekt. Vul deze in bij Tokens en databaseback-ups.');
  const button=existingId?$('aiUpdateCultivar'):$('fetchCultivarInfo');
