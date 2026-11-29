@@ -15,7 +15,6 @@ const corsHeaders = {
 
 
 const WORKER_VERSION = "0.8.0";
-const RESEARCH_WORKER_VERSION = "1.0.0";
 
 const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 
