@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.60"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.60</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.60"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.61</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.60</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.61</span></div>
  </div>
 </header>
 <main class="page">
@@ -133,7 +133,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <div class="flyout-backdrop hidden" id="sourceSettingsBackdrop">
  <section class="flyout-panel" role="dialog" aria-modal="true" aria-labelledby="sourceSettingsFlyoutTitle">
   <div class="flyout-head"><div><div class="eyebrow">Datamanager instellingen</div><h3 id="sourceSettingsFlyoutTitle">AI-onderzoeksbronnen</h3></div><button type="button" class="flyout-close" id="closeSourceSettings" aria-label="Sluiten">×</button></div>
-  <p class="source-settings-intro">Beheer maximaal 10 websites. Esveld staat vast op nummer 1 en heeft altijd voorrang. De overige 9 plekken zijn instelbaar. De nieuwe Worker wordt later aan deze lijst gekoppeld.</p>
+  <p class="source-settings-intro">Beheer maximaal 10 websites. Esveld staat vast op nummer 1 en heeft altijd voorrang. De overige 9 plekken zijn instelbaar. De onderzoeksworker gebruikt deze lijst bij ieder onderzoek.</p>
   <div class="source-settings" id="sourceSettings">
   <div class="source-row">
    <div class="source-fixed"><strong>1. Plantentuin Esveld</strong><small>Vaste hoofdbron · altijd actief · gegevens van Esveld worden niet door andere bronnen overschreven</small></div>
@@ -164,7 +164,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   </div>
   <div id="newCultivarPanel" class="tool-card hidden" style="margin-top:14px;padding:16px">
    <b>Nieuwe cultivar voorbereiden</b>
-   <p class="hint" style="margin-top:8px">Vul de cultivarnaam in en lever zelf de informatie aan: plak tekst óf geef één bronlink op. De Worker zoekt niet zelf.</p>
+   <p class="hint" style="margin-top:8px">Vul de cultivarnaam in en lever zelf de informatie aan: plak tekst óf geef één bronlink op. De Worker zoekt zelf binnen de ingestelde websites.</p>
    <label for="newCultivarName">Cultivarnaam (verplicht)</label><input id="newCultivarName" placeholder="Bijv. Acer palmatum Sango-kaku" autocomplete="off">
    <label for="cultivarSourceText">Optie 1 · Brontekst plakken</label>
    <textarea id="cultivarSourceText" rows="8" placeholder="Plak hier de cultivar-informatie uit bijvoorbeeld Google of Esveld…"></textarea>
@@ -174,7 +174,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    <div id="newCultivarLinks" class="hidden" aria-hidden="true"></div><button id="addCultivarLink" type="button" class="hidden" aria-hidden="true" tabindex="-1">Verborgen compatibiliteit</button>
 
    <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
-   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in en kies één invoermethode. De Worker zoekt niet zelf; de manager maakt na analyse een back-up en publiceert na validatie.</div>
+   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in en kies één invoermethode. De Worker zoekt zelf binnen de ingestelde websites. Je controleert ieder voorstel voordat het in het concept komt.</div>
   </div>
   <div class="toolbar"
   </div>
@@ -233,7 +233,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.60</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.61</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -333,7 +333,7 @@ function renderEditor(){
   <div class="detail-head"><div><div class="eyebrow">Cultivaroverzicht</div><h2>${esc(r.name||'Naamloze cultivar')}</h2><div class="accepted">${esc(r.accepted_name||r.species||'')}</div></div><div class="detail-actions"><button type="button" id="aiUpdateCultivar">AI-worker uitvoeren</button><button class="warn" id="delete">Cultivar verwijderen</button><button class="primary" id="saveCultivar">Opslaan</button><button id="detailExport">JSON downloaden</button></div></div>
   <div id="aiUpdatePanel" class="detail-section hidden" style="margin-top:12px">
    <h3>Gericht AI-onderzoek</h3>
-   <p class="section-preview">De AI-worker voert meerdere gerichte zoekopdrachten uit, vergelijkt bronpagina’s en beoordeelt elk veld afzonderlijk. Ontbrekende gegevens blijven leeg. Bestaande foto’s en record-ID blijven behouden. Bij een geslaagde validatie wordt automatisch een back-up gemaakt en gepubliceerd.</p>
+   <p class="section-preview">De AI-worker doorzoekt de ingestelde websites. Esveld heeft voorrang. Je beoordeelt de voorstellen per veld; pas na jouw akkoord worden ze in het lokale concept gezet. Publiceren doe je afzonderlijk.</p>
    <div class="tool-card" style="padding:12px;margin:10px 0">
     <b>Bronvolgorde</b>
     <p class="section-preview">1. Esveld · 2. MrMaple · 3. Maple Nursery Belgium · 4. Baumschule Nielsen · 5. overige betrouwbare bronnen.</p>
@@ -758,110 +758,104 @@ refreshAiUsage();
 setInterval(refreshAiUsage,5*60*1000);
 
 $('clearCultivarAiKey').onclick=()=>{localStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);sessionStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);$('cultivarAiKey').value='';$('rememberCultivarAiKey').checked=false;$('newCultivarInfo').textContent='Cloudflare AI-sleutel uit deze browser verwijderd.';};
+let pendingAiResearch=null;
+function showAiResearchReview(result,existingId,name){
+ const fields=result.fields||{};
+ const labels={
+  accepted_name:'Botanische naam',species:'Soort',synonyms:'Synoniemen',plant_group:'Plantgroep',
+  selector_or_introducer:'Selecteur / introducteur',introduction_year:'Introductiejaar',
+  height_after_10_years:'Hoogte na 10 jaar',width:'Breedte',growth_rate:'Groeisnelheid',
+  growth_habit:'Groeivorm',climate_zone:'Klimaatzone',description:'Korte beschrijving',
+  'seasons.spring':'Voorjaar','seasons.summer':'Zomer','seasons.autumn':'Herfst','seasons.winter':'Winter'
+ };
+ pendingAiResearch={result,existingId,name,labels};
+ let modal=document.getElementById('aiResearchReview');
+ if(!modal){
+  modal=document.createElement('div');modal.id='aiResearchReview';modal.className='flyout-backdrop';
+  modal.innerHTML='<section class="flyout-panel" role="dialog" aria-modal="true" aria-labelledby="aiResearchReviewTitle"><div class="flyout-head"><div><div class="eyebrow">AI-onderzoek</div><h3 id="aiResearchReviewTitle">Voorstellen controleren</h3></div><button type="button" class="flyout-close" id="aiResearchReviewClose" aria-label="Sluiten">×</button></div><p class="flyout-note">Controleer ieder voorstel. Alleen aangevinkte en door jou goedgekeurde velden worden in het lokale concept verwerkt. Er wordt niets automatisch gepubliceerd.</p><div id="aiResearchReviewFields"></div><div class="toolbar"><button type="button" class="primary" id="aiResearchApprove">Goedgekeurde gegevens toepassen</button><button type="button" id="aiResearchReject">Alles afwijzen</button></div><p class="flyout-note" id="aiResearchReviewStatus" role="status"></p></section>';
+  document.body.appendChild(modal);
+ }
+ const host=modal.querySelector('#aiResearchReviewFields');
+ host.innerHTML=Object.entries(labels).map(([key,label])=>{
+  const item=fields[key]||{value:null,status:'not_found'};
+  const val=item.value;
+  const valueText=Array.isArray(val)?val.join('\n'):val&&typeof val==='object'?(val.nl||val.en||JSON.stringify(val)):val??'';
+  const status=item.status==='confirmed'?'Bevestigd door Esveld':item.status==='conflict'?'Bronnen spreken elkaar tegen':item.status==='check'?'Controleren':'Niet gevonden';
+  const source=item.source?.url?'<a href="'+esc(item.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.source.name||'Bron openen')+'</a>':'Geen bron gevonden';
+  const quote=item.quote?'<blockquote style="margin:6px 0;padding:8px 10px;background:#f3f6f2;border-left:3px solid #9caf9d;font-size:12px">'+esc(item.quote)+'</blockquote>':'';
+  const canApprove=!!valueText&&item.status!=='not_found';
+  return '<div class="detail-section" style="padding:12px 0"><div style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" data-ai-approve="'+esc(key)+'" '+(canApprove?'checked':'')+' style="width:auto;margin-top:4px" '+(!canApprove?'disabled':'')+'><div style="flex:1;min-width:0"><b>'+esc(label)+'</b><div class="hint" style="margin:4px 0">'+status+' · '+source+'</div><textarea data-ai-value="'+esc(key)+'" rows="2" style="width:100%" '+(!canApprove?'disabled':'')+'>'+esc(valueText)+'</textarea>'+quote+'</div></div></div>';
+ }).join('');
+ modal.classList.remove('hidden');
+ modal.querySelector('#aiResearchReviewClose').onclick=()=>{modal.classList.add('hidden');pendingAiResearch=null;};
+ modal.querySelector('#aiResearchReject').onclick=()=>{modal.classList.add('hidden');pendingAiResearch=null;};
+ modal.querySelector('#aiResearchApprove').onclick=async()=>{
+  if(!pendingAiResearch)return;
+  const {result,existingId,name}=pendingAiResearch;
+  const selectedValues={};
+  host.querySelectorAll('[data-ai-approve]:checked').forEach(box=>{
+   const key=box.dataset.aiApprove,el=host.querySelector('[data-ai-value="'+CSS.escape(key)+'"]');
+   if(el&&el.value.trim())selectedValues[key]=el.value.trim();
+  });
+  if(!Object.keys(selectedValues).length){modal.querySelector('#aiResearchReviewStatus').textContent='Er zijn geen velden geselecteerd.';return;}
+  const liveRecord=existingId?db?.records.find(x=>String(x.id)===String(existingId)):null;
+  if(existingId&&!liveRecord){modal.querySelector('#aiResearchReviewStatus').textContent='Het cultivarrecord is niet meer beschikbaar. Er is niets gewijzigd.';return;}
+  let target=liveRecord?clone(liveRecord):{id:'cultivar-'+normalizeCultivarMatch(name).replace(/\s+/g,'-')+'-'+Date.now(),name,synonyms:[],photos:[],sources:[]};
+  const setBilingual=(key,value)=>{target[key]=target[key]&&typeof target[key]==='object'?target[key]:{};target[key].nl=value;};
+  for(const [key,value] of Object.entries(selectedValues)){
+   if(key==='synonyms')target.synonyms=value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+   else if(key==='selector_or_introducer')setBilingual('selector_or_introducer',value);
+   else if(key==='height_after_10_years'){target.height_after_10_years=value;target.growth={...(target.growth||{}),height_after_10_years:value};}
+   else if(key==='width')target.growth={...(target.growth||{}),width:value};
+   else if(key==='growth_rate')target.growth={...(target.growth||{}),growth_rate:value};
+   else if(key==='climate_zone')target.site={...(target.site||{}),climate_zone:value};
+   else if(key.startsWith('seasons.'))target.seasonal_characteristics={...(target.seasonal_characteristics||{}),[key.split('.')[1]]:value};
+   else if(key==='description')setBilingual('traits',value);
+   else target[key]=value;
+  }
+  target.sources=[...(target.sources||[]),...(result.sources||[])].filter((x,i,a)=>x?.url&&a.findIndex(y=>y?.url===x.url)===i);
+  target.field_evidence={...(target.field_evidence||{}),...(result.fields||{})};
+  target.conflicts=[...(target.conflicts||[]),...(result.conflicts||[])];
+  target.last_checked=new Date().toISOString().slice(0,10);
+  target.research_status='reviewed';
+  target.review_needed=false;
+  if(liveRecord){const i=db.records.findIndex(x=>String(x.id)===String(existingId));db.records[i]=target;}
+  else db.records.push(target);
+  syncMeta();await saveLocalDraft(db);
+  $('draftInfo').textContent='Goedgekeurde AI-gegevens lokaal opgeslagen als concept. Publiceren gebeurt apart.';
+  $('status').textContent=Object.keys(selectedValues).length+' goedgekeurde velden toegepast. Er is nog niets online gepubliceerd.';
+  modal.classList.add('hidden');pendingAiResearch=null;
+  if(existingId){selected=existingId;renderEditor();$('detailStatus').textContent='Goedgekeurde onderzoeksgegevens staan in het lokale concept. Nog niet gepubliceerd.';}
+  else{$('newCultivarPanel').classList.add('hidden');$('newCultivarName').value='';select(target.id);}
+ };
+}
 async function runAiCultivarOneButton(name, existingId=null, sourceText='', sourceUrl=''){
  const workerKey=$('cultivarAiKey')?.value.trim()||localStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||sessionStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||'';
- const githubToken=$('githubToken')?.value.trim()||localStorage.getItem('aa-github-token')||sessionStorage.getItem('aa-github-token')||'';
  if(!name)throw new Error('Cultivarnaam ontbreekt.');
- if(Boolean(String(sourceText).trim())===Boolean(String(sourceUrl).trim()))throw new Error('Vul brontekst in óf één bronlink. Gebruik niet beide tegelijk.');
- if(!workerKey)throw new Error('De bestaande ATLAS_WORKER_KEY ontbreekt. Vul deze eenmalig in bij de tokens.');
- if(!githubToken)throw new Error('Het bestaande GitHub-token ontbreekt. Vul dit eenmalig in bij Tokens en databaseback-ups.');
+ if(String(sourceText).trim()&&!String(sourceUrl).trim())throw new Error('De nieuwe onderzoeksworker gebruikt bronlinks en zoekt zelf binnen de ingestelde websites. Laat brontekst leeg en geef eventueel een bronlink op.');
+ if(!workerKey)throw new Error('De ATLAS_WORKER_KEY ontbreekt. Vul deze in bij Tokens en databaseback-ups.');
  const button=existingId?$('aiUpdateCultivar'):$('fetchCultivarInfo');
- if(button){button.disabled=true;button.textContent='AI-worker bezig…';}
- showProcessing('AI-worker verwerkt cultivar-informatie','De aangeleverde tekst of ene bronpagina analyseren, database veiligstellen en publiceren.');
+ if(button){button.disabled=true;button.textContent='Onderzoek bezig…';}
+ showProcessing('AI-onderzoek gestart','De ingestelde websites worden doorzocht. Esveld krijgt altijd voorrang.');
  try{
   if($('rememberCultivarAiKey')?.checked)localStorage.setItem(CULTIVAR_AI_KEY_STORAGE,workerKey);else sessionStorage.setItem(CULTIVAR_AI_KEY_STORAGE,workerKey);
-  if($('rememberGithubToken')?.checked)localStorage.setItem('aa-github-token',githubToken);else sessionStorage.setItem('aa-github-token',githubToken);
-  // Always start from the canonical live database, never from a stale local draft.
   const liveResponse=await fetch('https://aceratlas.github.io/acer-atlas/cultivar-database.json?aiworker='+Date.now(),{cache:'no-store'});
   if(!liveResponse.ok)throw new Error('Actuele online database niet bereikbaar (HTTP '+liveResponse.status+').');
   const liveDb=await liveResponse.json();
-  if(!Array.isArray(liveDb.records)||!liveDb.records.length)throw new Error('Online database bevat geen geldige records.');
-  const liveVersion=readDatabaseVersion(liveDb).value;
-  let current=existingId?liveDb.records.find(x=>String(x.id)===String(existingId)):null;
-  if(existingId&&!current)throw new Error('Cultivar bestaat niet meer in de actuele online database. Niets gewijzigd.');
-  if(!existingId&&liveDb.records.some(x=>String(x.name||'').trim().toLocaleLowerCase('nl')===name.trim().toLocaleLowerCase('nl')))throw new Error('Deze cultivar staat inmiddels al in de online database. Open het bestaande record.');
-  const research=await fetch(CULTIVAR_AI_WORKER+'/process',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,source_text:String(sourceText||'').trim(),source_url:String(sourceUrl||'').trim()})});
-  const raw=await research.text();let payload;try{payload=JSON.parse(raw);}catch{throw new Error('Worker gaf geen geldige JSON terug (HTTP '+research.status+').');}
-  if(!research.ok||payload.success!==true)throw new Error(payload.error||'AI-worker onderzoek is mislukt (HTTP '+research.status+').');
-  const data=payload.data&&typeof payload.data==='object'?payload.data:extractAiObject(payload);
-  if(!data||typeof data!=='object')throw new Error('AI-worker gaf geen geldig analyse-resultaat terug.');
-  const sources=Array.isArray(data.sources)?data.sources:[];
-  if(sourceUrl&&!sources.length)throw new Error('De opgegeven bronlink leverde geen bruikbare bronpagina op. De database blijft ongewijzigd.');
-  let updated;
-  if(current){
-   updated=JSON.parse(JSON.stringify(current));
-   const photos=Array.isArray(current.photos)?current.photos:[];
-   mergeAiCultivar(updated,data);
-   updated.id=current.id;updated.photos=photos;
-  }else{
-   updated={id:'cultivar-'+Date.now(),name,accepted_name:'',synonyms:[],photos:[],sources:[]};
-   mergeAiCultivar(updated,data);
-   updated.id='cultivar-'+String(updated.name||name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();
-  }
-  if(updated.plant_group)updated.group=updated.plant_group;
-  updated.sources=[...(Array.isArray(current?.sources)?current.sources:[]),...sources].filter((x,i,arr)=>x?.url&&arr.findIndex(y=>y?.url===x.url)===i);
-  updated.field_sources={...(current?.field_sources||{}),...(data.field_sources||{})};
-  updated.field_evidence={...(current?.field_evidence||{}),...(data.field_evidence||{})};
-  updated.conflicts=[...(Array.isArray(current?.conflicts)?current.conflicts:[]),...(Array.isArray(data.conflicts)?data.conflicts:[])];
-  updated.research_summary=payload.research_summary||data.research_summary||{};
-  updated.research_status=(payload.missing_fields_after_analysis||[]).length?'partial':'verified';
-  updated.research_mode='user_supplied_'+(sourceUrl?'url':'text');
-  updated.last_checked=new Date().toISOString().slice(0,10);
-  updated.review_needed=false;
-  if(current){
-   const index=liveDb.records.findIndex(x=>String(x.id)===String(current.id));liveDb.records[index]=updated;
-  }else liveDb.records.push(updated);
-  liveDb.record_count=liveDb.records.length;liveDb.records_count=liveDb.records.length;
-  liveDb.photo_count=liveDb.records.reduce((n,x)=>n+(Array.isArray(x.photos)?x.photos.length:0),0);
-  liveDb.version=nextDatabaseVersion(liveDb);
-  // Validate JSON, unique IDs and preservation before any upload.
-  const ids=new Set();for(const item of liveDb.records){if(!item.id||!item.name)throw new Error('Validatie mislukt: record zonder ID of naam.');if(ids.has(item.id))throw new Error('Validatie mislukt: dubbel record-ID '+item.id);ids.add(item.id);}
-  JSON.parse(JSON.stringify(liveDb));
-  // Back up the canonical live database before the upload.
-  const backup=await rotateDatabaseBackups(githubToken);
-  if(backup.version!==liveVersion)throw new Error('Back-upcontrole faalde: online versie veranderde tijdens onderzoek. Niets gepubliceerd.');
-  const incoming='incoming/cultivar-database.json',headers=githubHeaders(githubToken);
-  const get=await fetch('https://api.github.com/repos/aceratlas/acer-atlas/contents/'+incoming+'?ref=main',{headers});
-  let sha=null;if(get.ok)sha=(await get.json()).sha;else if(get.status!==404)throw new Error('GitHub incoming-status niet te controleren (HTTP '+get.status+').');
-  const put=await fetch('https://api.github.com/repos/aceratlas/acer-atlas/contents/'+incoming,{method:'PUT',headers,body:JSON.stringify({message:'AI-worker cultivar '+(updated.name||name)+' · database v'+liveDb.version,content:bytesToBase64(new TextEncoder().encode(JSON.stringify(liveDb))),branch:'main',...(sha?{sha}:{})})});
-  const upload=await put.json().catch(()=>({}));if(!put.ok)throw new Error(upload.message||'Upload naar GitHub mislukt (HTTP '+put.status+').');
-  const uploadCommit=upload.commit?.sha;if(!uploadCommit)throw new Error('GitHub gaf geen commit-SHA terug; publicatiestatus is niet vast te stellen.');
-  // Wait for the exact workflow triggered by this upload commit.
-  const workflowUrl='https://api.github.com/repos/aceratlas/acer-atlas/actions/workflows/publish-cultivar-database.yml/runs?event=push&per_page=10';
-  let completed=false,runInfo=null;
-  for(let attempt=0;attempt<90;attempt++){
-   await new Promise(resolve=>setTimeout(resolve,3000));
-   const runsRes=await fetch(workflowUrl,{headers,cache:'no-store'});if(!runsRes.ok)throw new Error('GitHub Actions-status niet leesbaar (HTTP '+runsRes.status+').');
-   const runs=await runsRes.json();runInfo=(runs.workflow_runs||[]).find(x=>x.head_sha===uploadCommit);
-   if(runInfo?.status==='completed'){completed=true;break;}
-  }
-  if(!completed)throw new Error('Publicatie is nog niet afgerond. Uploadcommit '+uploadCommit+'. Controleer GitHub Actions; er wordt geen succes gemeld.');
-  if(runInfo.conclusion!=='success')throw new Error('GitHub Actions heeft publicatie afgekeurd: '+(runInfo.conclusion||'onbekende status')+'. '+(runInfo.html_url||''));
-  // GitHub Actions may finish the publish workflow before GitHub Pages has deployed the new JSON.
-  // Poll the public URL with a fresh cache-buster until both the expected version and record are visible.
-  let published=null,publishedRecord=null,lastPublishedVersion='niet beschikbaar',lastHttpStatus='geen antwoord';
-  for(let attempt=0;attempt<60;attempt++){
-   const verify=await fetch('https://aceratlas.github.io/acer-atlas/cultivar-database.json?verify='+Date.now()+'-'+attempt,{cache:'no-store'});
-   lastHttpStatus=String(verify.status);
-   if(verify.ok){
-    try{
-     const candidate=await verify.json();
-     lastPublishedVersion=String(readDatabaseVersion(candidate).value);
-     const candidateRecord=candidate.records?.find(x=>String(x.id)===String(updated.id));
-     if(lastPublishedVersion===String(liveDb.version)&&candidateRecord){published=candidate;publishedRecord=candidateRecord;break;}
-    }catch(e){lastPublishedVersion='ongeldige JSON: '+e.message;}
-   }
-   await new Promise(resolve=>setTimeout(resolve,3000));
-  }
-  if(!published)throw new Error('GitHub Actions is geslaagd, maar GitHub Pages toont na 3 minuten nog niet de verwachte database. Verwacht v'+liveDb.version+' en record '+updated.id+'; live versie: '+lastPublishedVersion+'; HTTP '+lastHttpStatus+'. De upload is niet teruggedraaid.');
-  if(JSON.stringify(publishedRecord.photos||[])!==JSON.stringify(updated.photos||[]))throw new Error('Publicatieverificatie faalde: fotoverwijzingen zijn gewijzigd.');
-  db=published;syncMeta();await saveLocalDraft(db);
-  $('uploadInfo').textContent='AI-worker gepubliceerd en live teruggelezen: database v'+liveVersion+' → v'+readDatabaseVersion(published).value+'. Workflow: '+(runInfo.html_url||'geslaagd')+'.';
-  $('status').textContent='AI-worker voltooid. '+(existingId?'Bestaande cultivar bijgewerkt':'Nieuwe cultivar toegevoegd')+'; bronnen gecontroleerd, back-up gemaakt en publicatie geverifieerd.';
-  if(existingId){selected=updated.id;renderEditor();$('detailStatus').textContent='AI-worker afgerond en online gepubliceerd. Database v'+readDatabaseVersion(published).value+'. '+(sourceUrl?'1 opgegeven bronlink':'geplakte tekst')+'.';}
-  else{$('newCultivarPanel').classList.add('hidden');$('newCultivarName').value='';select(updated.id);}
-  return {databaseVersion:readDatabaseVersion(published).value,sourceCount:sources.length,record:updated};
- }finally{hideProcessing();if(button){button.disabled=false;button.textContent=existingId?'AI-worker uitvoeren':'AI-worker uitvoeren';}}
+  if(!Array.isArray(liveDb.records))throw new Error('Online database bevat geen geldige records.');
+  const current=existingId?liveDb.records.find(x=>String(x.id)===String(existingId)):null;
+  if(existingId&&!current)throw new Error('Cultivar bestaat niet meer in de actuele online database.');
+  if(!existingId&&liveDb.records.some(x=>normalizeCultivarMatch(x.name)===normalizeCultivarMatch(name)))throw new Error('Deze cultivar staat al in de online database. Open het bestaande record.');
+  const saved=JSON.parse(localStorage.getItem(AI_SOURCE_SETTINGS_KEY)||'{}');
+  const sourceConfig=Array.isArray(saved.sources)?saved.sources:[];
+  const sources=[{name:'Plantentuin Esveld',url:'https://www.esveld.nl/',active:true,priority:1},...sourceConfig.filter(x=>x&&x.active&&x.url&&x.name).slice(0,9)];
+  const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,sources,existing_record:current||undefined})});
+  const raw=await response.text();let payload;try{payload=JSON.parse(raw);}catch{throw new Error('Worker gaf geen geldige JSON terug (HTTP '+response.status+').');}
+  if(!response.ok||payload.success!==true)throw new Error(payload.error||'AI-onderzoek mislukt (HTTP '+response.status+').');
+  if(!payload.fields||typeof payload.fields!=='object')throw new Error('Workerresultaat bevat geen veldvoorstellen.');
+  hideProcessing();showAiResearchReview(payload,existingId,name);
+  return {review_required:true,fields:payload.fields};
+ }finally{hideProcessing();if(button){button.disabled=false;button.textContent='AI-worker uitvoeren';}}
 }
 $('fetchCultivarInfo').onclick=async()=>{
  const name=$('newCultivarName').value.trim();
