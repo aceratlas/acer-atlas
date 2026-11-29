@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.65"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.65</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.66"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.66</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.65</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.66</span></div>
  </div>
 </header>
 <main class="page">
@@ -898,7 +898,8 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   if(!existingId&&liveDb.records.some(x=>normalizeCultivarMatch(x.name)===normalizeCultivarMatch(name)))throw new Error('Deze cultivar staat al in de online database. Open het bestaande record.');
   const saved=JSON.parse(localStorage.getItem(AI_SOURCE_SETTINGS_KEY)||'{}');
   const sourceConfig=Array.isArray(saved.sources)?saved.sources:[];
-  const configured=sourceConfig.length?sourceConfig:DEFAULT_AI_SOURCES;
+  const hasActiveCustom=sourceConfig.some(x=>x&&x.active&&x.url&&x.name);
+  const configured=hasActiveCustom?sourceConfig:DEFAULT_AI_SOURCES;
   const sources=[{name:'Plantentuin Esveld',url:'https://www.esveld.nl/',active:true,priority:1},...configured.filter(x=>x&&x.active&&x.url&&x.name).slice(0,9)];
   renderAiSourceDiagnostics(sources,null);
   setDiag('3/7 verzoek naar Cloudflare Worker','actieve bronnen: '+sources.length+' · '+sources.map(x=>x.name).join(', '));
