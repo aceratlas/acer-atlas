@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.61"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.62</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.63"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.63</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -857,10 +857,17 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,sources,existing_record:current||undefined})});
   const raw=await response.text();let payload;try{payload=JSON.parse(raw);}catch{throw new Error('Worker gaf geen geldige JSON terug (HTTP '+response.status+').');}
   if(!response.ok||payload.success!==true)throw new Error(payload.error||'AI-onderzoek mislukt (HTTP '+response.status+').');
-  if(payload.not_found){$('newCultivarInfo').textContent=payload.message+' Controleer de URL en start het onderzoek opnieuw.';return {not_found:true};}
-  if(!payload.fields||typeof payload.fields!=='object')throw new Error('Workerresultaat bevat geen veldvoorstellen.');
-  hideProcessing();showAiResearchReview(payload,existingId,name,current||null);
-  return {review_required:true,fields:payload.fields};
+  const researchResult=payload.result&&typeof payload.result==='object'?payload.result:payload.data&&typeof payload.data==='object'?payload.data:payload;
+  if(payload.not_found||researchResult.not_found){
+   $('newCultivarPanel').classList.remove('hidden');
+   $('newCultivarInfo').textContent=(payload.message||researchResult.message||'Cultivar niet gevonden op de ingestelde websites.')+' Controleer de naam of geef een directe bronlink op. Er is niets aan de database toegevoegd.';
+   return {not_found:true};
+  }
+  if(!researchResult.fields||typeof researchResult.fields!=='object')throw new Error('Workerresultaat bevat geen veldvoorstellen. De ontvangen reactie is niet verwerkt; er is niets aan de database toegevoegd.');
+  hideProcessing();
+  showAiResearchReview(researchResult,existingId,name,current||null);
+  $('newCultivarInfo').textContent='Onderzoek afgerond. Controleer de voorgestelde gegevens in het beoordelingsvenster. Er wordt pas iets toegevoegd nadat je gegevens goedkeurt.';
+  return {review_required:true,fields:researchResult.fields};
  }finally{hideProcessing();if(button){button.disabled=false;button.textContent='AI-worker uitvoeren';}}
 }
 $('fetchCultivarInfo').onclick=async()=>{
@@ -869,7 +876,11 @@ $('fetchCultivarInfo').onclick=async()=>{
  const sourceUrl=$('cultivarSourceUrl').value.trim();
  if(!name){$('newCultivarInfo').textContent='Vul eerst de cultivarnaam in.';return;}
  if(sourceText){$('newCultivarInfo').textContent='Plak geen brontekst; de Worker haalt gegevens rechtstreeks van de ingestelde websites.';return;}
- try{await runAiCultivarOneButton(name,null,sourceText,sourceUrl);}catch(e){$('newCultivarInfo').textContent='AI-worker niet voltooid: '+e.message;}
+ try{await runAiCultivarOneButton(name,null,sourceText,sourceUrl);}catch(e){
+  $('newCultivarPanel').classList.remove('hidden');
+  $('newCultivarInfo').textContent='AI-worker niet voltooid: '+(e?.message||'Onbekende fout')+'. Het invoervenster blijft open; er is niets aan de database toegevoegd.';
+  $('status').textContent='Nieuw cultivaronderzoek mislukt. Controleer de melding bij Nieuwe cultivar.';
+ }
 };
 $('saveDraft').onclick=async()=>{if(!db)return;try{await saveLocalDraft(db);$('draftInfo').textContent='Concept opgeslagen op '+new Date().toLocaleString();$('status').textContent='Concept lokaal opgeslagen in deze browser. Dit is geen cloudback-up en publiceert niets.';}catch(e){alert('Concept opslaan mislukt: '+e.message);}};
 $('export').onclick=exportDatabase;
