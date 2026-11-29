@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.69"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.69</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.70"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.70</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.69</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.70</span></div>
  </div>
 </header>
 <main class="page">
@@ -566,11 +566,12 @@ function cultivarNameFromUrl(value){
 }
 function updateCultivarNameFromProductLink(){
  const url=$('cultivarSourceUrl')?.value.trim()||'';
- const name=cultivarNameFromUrl(url);
- $('newCultivarName').value=name;
+ // De URL-slug is niet betrouwbaar genoeg om de cultivar te benoemen.
+ // De Worker haalt de naam uit de titel en inhoud van de productpagina.
+ $('newCultivarName').value=url?'naam uit productpagina':'';
  const preview=$('detectedCultivarName');
- if(preview)preview.textContent=name?'Herkenbare cultivarnaam uit de link: '+name:'Vul een rechtstreekse productpagina-link in waarvan de cultivarnaam uit de URL kan worden afgeleid.';
- return name;
+ if(preview)preview.textContent=url?'De productpagina wordt opgehaald; de cultivarnaam wordt uit de paginatitel en inhoud gelezen.':'Plak een rechtstreekse productpagina-link.';
+ return $('newCultivarName').value;
 }
 $('cultivarSourceUrl').addEventListener('input',updateCultivarNameFromProductLink);
 $('cultivarSourceUrl').addEventListener('change',updateCultivarNameFromProductLink);
@@ -943,7 +944,7 @@ $('fetchCultivarInfo').onclick=async()=>{
  const sourceUrl=$('cultivarSourceUrl').value.trim();
  const name=updateCultivarNameFromProductLink();
  if(!sourceUrl){$('newCultivarInfo').textContent='Plak eerst de rechtstreekse productpagina-link.';return;}
- if(!name){$('newCultivarInfo').textContent='Ik kan de cultivarnaam niet uit deze URL halen. Gebruik de rechtstreekse productpagina waarvan de URL de cultivarnaam bevat.';return;}
+
  try{await runAiCultivarOneButton(name,null,sourceText,sourceUrl);}catch(e){
   $('newCultivarPanel').classList.remove('hidden');
   $('newCultivarInfo').textContent='AI-worker niet voltooid: '+(e?.message||'Onbekende fout')+'. Het invoervenster blijft open; er is niets aan de database toegevoegd.';
