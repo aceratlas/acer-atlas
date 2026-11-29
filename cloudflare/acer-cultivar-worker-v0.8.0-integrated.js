@@ -959,7 +959,7 @@ function researchBuildPrompt(name,pages,existing){
  return [
  "Je bent de onderzoeksredacteur van Acer Atlas. Onderzoek uitsluitend cultivar "+name+".",
  "Gebruik alleen de bronpagina's hieronder. Geen voorkennis, geen aannames en geen invulling op basis van de soort in het algemeen.",
- "BRONPRIORITEIT: Plantentuin Esveld is altijd leidend. Een andere bron mag alleen een veld invullen als Esveld dat veld niet vermeldt. Een andere bron mag nooit een Esveld-waarde vervangen.",
+ "BRONREGEL: "+(pages.every(p=>p.priority===1)?"Dit is uitsluitend Esveld-bewijs. Gebruik alleen expliciete gegevens van Esveld.":"Dit zijn uitsluitend aanvullende bronnen. Deze gegevens zijn alleen reservevoorstellen en mogen nooit een waarde van Esveld vervangen."),
  "Als Esveld en een andere bron elkaar tegenspreken, behoud de Esveld-waarde als voorstel en vermeld de afwijking in conflicts met beide bronverwijzingen en citaten.",
  "Laat ieder niet aantoonbaar onderbouwd veld leeg. Hoogte na 10 jaar alleen als de bron expliciet 10 jaar noemt. Breedte mag een algemene breedtemaat zijn; zet die in width en verander die niet in een 10-jaarsmaat.",
  "Seizoenen moeten elk afzonderlijk uit een bron blijken. Noem geen veronderstelde herfstkleur of winterkenmerken.",
@@ -993,6 +993,14 @@ function researchValidateResult(data,pages,sources){
  for(const c of out.conflicts){if(c&&typeof c==="object"){c.status="conflict";}}
  return out;
 }
+async function researchRunExtraction(name,pages,existing,env){
+ const ai=await env.AI.run(RESEARCH_MODEL,{messages:[
+  {role:"system",content:"Geef uitsluitend één geldig JSON-object terug. Gebruik alleen de meegeleverde bronpagina's en letterlijke bewijsquotes."},
+  {role:"user",content:researchBuildPrompt(name,pages,existing)}
+ ],max_completion_tokens:5000,temperature:0.1,response_format:{type:"json_object"},chat_template_kwargs:{enable_thinking:false,clear_thinking:true}});
+ return researchParseJson(researchGetText(ai));
+}
+function researchComparable(value){return researchNorm(Array.isArray(value)?value.join("|"):typeof value==="object"?JSON.stringify(value):value);}
 async function runAtlasResearch(body,env){
  const name=String(body.name||body.cultivar_name||"").trim();if(!name||name.length>160)throw new Error("Vul een geldige cultivarnaam in.");
  const sources=researchNormalizeSources(body.sources);
@@ -1001,8 +1009,7 @@ async function runAtlasResearch(body,env){
   const u=researchSafeUrl(body.source_url);const source=sources.find(s=>researchAllowedHost(u.hostname.toLowerCase(),s.host));if(!source)throw new Error("Deze link staat niet op de ingestelde bronnenlijst.");
   const p=await researchFetchPage(u.href,source.host);pages.push({...p,source_name:source.name,priority:source.priority});
  }
- // Ook bij een opgegeven startlink worden alle ingestelde bronnen doorzocht.
- // De startlink is een extra ingang, geen vervanging van de verplichte Esveld-controle.
+ // Esveld wordt altijd apart onderzocht; overige bronnen worden apart als reserve onderzocht.
  for(const source of sources){
   const found=await researchDiscover(source,name);
   for(const p of found){
@@ -1012,12 +1019,45 @@ async function runAtlasResearch(body,env){
  if(!pages.length)throw new Error("Geen passende cultivar-pagina gevonden op de ingestelde websites. Er is niets gewijzigd.");
  if(!env.AI)throw new Error("Cloudflare AI-binding ontbreekt.");
  const existing=body.existing_record&&typeof body.existing_record==="object"?body.existing_record:null;
- const ai=await env.AI.run(RESEARCH_MODEL,{messages:[{role:"system",content:"Geef uitsluitend één geldig JSON-object terug. Volg de bronprioriteit en bewijsregels exact."},{role:"user",content:researchBuildPrompt(name,pages,existing)}],max_completion_tokens:5000,temperature:0.1,response_format:{type:"json_object"},chat_template_kwargs:{enable_thinking:false,clear_thinking:true}});
- const parsed=researchParseJson(researchGetText(ai));
- const result=researchValidateResult(parsed,pages,sources);
+ const esveldPages=pages.filter(p=>p.priority===1);
+ const otherPages=pages.filter(p=>p.priority!==1).sort((a,b)=>(a.priority||99)-(b.priority||99));
+ let esveldResult={fields:{},conflicts:[],sources:[]};
+ let otherResult={fields:{},conflicts:[],sources:[]};
+ // Afzonderlijke AI-extracties voorkomen dat een lagere bron Esveld ongemerkt verdringt.
+ if(esveldPages.length){
+  const parsed=await researchRunExtraction(name,esveldPages,existing,env);
+  esveldResult=researchValidateResult(parsed,esveldPages,sources.filter(x=>x.priority===1));
+ }
+ if(otherPages.length){
+  const parsed=await researchRunExtraction(name,otherPages,existing,env);
+  otherResult=researchValidateResult(parsed,otherPages,sources.filter(x=>x.priority!==1));
+ }
+ const fields={},conflicts=[];
+ for(const field of RESEARCH_FIELDS){
+  const primary=esveldResult.fields[field]||{value:null,status:"not_found",source:null,quote:null};
+  const fallback=otherResult.fields[field]||{value:null,status:"not_found",source:null,quote:null};
+  const chosen=primary.value!==null?{...primary}:fallback.value!==null?{...fallback}:{value:null,status:"not_found",source:null,quote:null};
+  const differences=[];
+  if(primary.value!==null&&fallback.value!==null&&researchComparable(primary.value)!==researchComparable(fallback.value)){
+   differences.push({source:primary.source,value:primary.value,quote:primary.quote},{source:fallback.source,value:fallback.value,quote:fallback.quote});
+  }
+  if(differences.length){
+   chosen.status="conflict";chosen.conflicts=differences;
+   conflicts.push({field,values:differences,selected_source:primary.source,selected_value:primary.value,reason:"Esveld heeft voorrang; aanvullende bron wijkt af."});
+  }else if(primary.value!==null){chosen.status="confirmed";}
+  else if(fallback.value!==null){chosen.status="check";}
+  fields[field]=chosen;
+ }
+ for(const c of [...(esveldResult.conflicts||[]),...(otherResult.conflicts||[])]){
+  if(c&&typeof c==="object"&&!conflicts.some(x=>x.field===c.field)){
+   conflicts.push({...c,status:"conflict"});
+   if(c.field&&fields[c.field]&&fields[c.field].value!==null)fields[c.field].status="conflict";
+  }
+ }
+ const result={name,fields,conflicts,sources:pages.map(p=>({name:p.source_name,url:p.url,title:p.title,priority:p.priority}))};
  result.workflow=body.mode==="new"?"new_cultivar":body.mode==="batch"?"batch_research":"selected_cultivar";
  result.review_required=true;result.database_write=false;result.worker_version=RESEARCH_WORKER_VERSION;
- result.summary={confirmed:Object.values(result.fields).filter(x=>x.status==="confirmed").length,check:Object.values(result.fields).filter(x=>x.status==="check").length,conflicts:result.conflicts.length,not_found:Object.values(result.fields).filter(x=>x.status==="not_found").length};
+ result.summary={confirmed:Object.values(fields).filter(x=>x.status==="confirmed").length,check:Object.values(fields).filter(x=>x.status==="check").length,conflicts:conflicts.length,not_found:Object.values(fields).filter(x=>x.status==="not_found").length};
  return result;
 }
 
