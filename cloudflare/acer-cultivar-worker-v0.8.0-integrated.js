@@ -14,7 +14,7 @@ const corsHeaders = {
 
 
 
-const WORKER_VERSION = "0.8.0";
+const WORKER_VERSION = "0.8.1"
 
 const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 
@@ -460,7 +460,7 @@ function buildCultivarPrompt(name, source) {
   return [
     "Je bent de gegevensredacteur van Acer Atlas. Analyseer uitsluitend de onderstaande invoer voor cultivar: " + name + ".",
     "Gebruik alleen deze tekst. Zoek niet zelf, open geen andere websites en gebruik geen eigen voorkennis.",
-    "Als de tekst expliciet informatie van Plantentuin Esveld bevat, behandel die informatie als juist en leidend.",
+    "Als de tekst expliciet informatie van Junker's Nursery bevat, behandel die informatie als juist en leidend.",
     "Vul alleen velden in die aantoonbaar uit de invoer blijken. Ontbrekende of onduidelijke gegevens laat je weg.",
     "Hoogte en breedte na 10 jaar alleen invullen als de tekst expliciet een maat na 10 jaar vermeldt. Geen volwassen maten of maten zonder tijdscontext.",
     "Groeisnelheid, groeivorm, selecteur/ontdekker/introduceur, introductiejaar, plantgroep, klimaatzone en synoniemen alleen invullen als expliciet ondersteund.",
@@ -903,14 +903,14 @@ function researchSafeUrl(value){
 function researchAllowedHost(host,root){return host===root||host.endsWith("."+root);}
 function researchNormalizeSources(input){
  const list=Array.isArray(input)?input:(Array.isArray(input?.sources)?input.sources:[]);
- const esveld={name:"Plantentuin Esveld",url:"https://www.esveld.nl/",host:"esveld.nl",active:true,priority:1};
- const configured=list.filter(x=>x&&x.active&&String(x.url||"").trim()&&!/esveld\.nl$/i.test(new URL(x.url).hostname)).slice(0,9);
+ const junker={name:"Junker's Nursery",url:"https://www.junker.co.uk/",host:"junker.co.uk",active:true,priority:1};
+ const configured=list.filter(x=>x&&x.active&&String(x.url||"").trim()&&!/junker\.co\.uk$/i.test(new URL(x.url).hostname)).slice(0,9);
  const extras=configured.map((x,i)=>{
   const u=researchSafeUrl(x.url);
   return {name:String(x.name||u.hostname).slice(0,80),url:u.origin+"/",host:u.hostname.toLowerCase(),active:true,priority:i+2};
  });
- const seen=new Set(["esveld.nl"]);
- return [esveld,...extras.filter(x=>{const h=researchSafeUrl(x.url).hostname.toLowerCase();if(seen.has(h))return false;seen.add(h);return true;}).map(x=>({...x,host:researchSafeUrl(x.url).hostname.toLowerCase()}))];
+ const seen=new Set(["junker.co.uk"]);
+ return [junker,...extras.filter(x=>{const h=researchSafeUrl(x.url).hostname.toLowerCase();if(seen.has(h))return false;seen.add(h);return true;}).map(x=>({...x,host:researchSafeUrl(x.url).hostname.toLowerCase()}))];
 }
 async function researchFetchPage(url,root){
  const u=researchSafeUrl(url);if(!researchAllowedHost(u.hostname.toLowerCase(),root))throw new Error("Bron buiten ingestelde website.");
@@ -959,8 +959,8 @@ function researchBuildPrompt(name,pages,existing){
  return [
  "Je bent de onderzoeksredacteur van Acer Atlas. Onderzoek uitsluitend cultivar "+name+".",
  "Gebruik alleen de bronpagina's hieronder. Geen voorkennis, geen aannames en geen invulling op basis van de soort in het algemeen.",
- "BRONREGEL: "+(pages.every(p=>p.priority===1)?"Dit is uitsluitend Esveld-bewijs. Gebruik alleen expliciete gegevens van Esveld.":"Dit zijn uitsluitend aanvullende bronnen. Deze gegevens zijn alleen reservevoorstellen en mogen nooit een waarde van Esveld vervangen."),
- "Als deze extractie alleen aanvullende bronnen bevat, rapporteer afwijkende waarden alleen als mogelijke bronafwijking; bepaal niet zelf welke waarde wint. De code kiest later altijd Esveld als dat veld daar aantoonbaar is vermeld.",
+ "BRONREGEL: "+(pages.every(p=>p.priority===1)?"Dit is uitsluitend Junker-bewijs. Gebruik alleen expliciete gegevens van Junker.":"Dit zijn uitsluitend aanvullende bronnen. Deze gegevens zijn alleen reservevoorstellen en mogen nooit een waarde van Junker vervangen."),
+ "Als deze extractie alleen aanvullende bronnen bevat, rapporteer afwijkende waarden alleen als mogelijke bronafwijking; bepaal niet zelf welke waarde wint. De code kiest later altijd Junker als dat veld daar aantoonbaar is vermeld.",
  "Laat ieder niet aantoonbaar onderbouwd veld leeg. Hoogte na 10 jaar alleen als de bron expliciet 10 jaar noemt. Breedte mag een algemene breedtemaat zijn; zet die in width en verander die niet in een 10-jaarsmaat.",
  "Seizoenen moeten elk afzonderlijk uit een bron blijken. Noem geen veronderstelde herfstkleur of winterkenmerken.",
  "description: maximaal twee korte cultivar-specifieke zinnen, alleen op basis van ondersteunde kenmerken; niet verzinnen.",
@@ -986,9 +986,9 @@ function researchValidateResult(data,pages,sources){
   const normalized=s=>researchNorm(s).replace(/\s+/g," ");
   if(!page||!normalized(page.text).includes(normalized(quote))){out.fields[field]={value:null,status:"not_found",source:null,quote:null};continue;}
   const source=sources.find(s=>researchAllowedHost(new URL(page.url).hostname.toLowerCase(),s.host));
-  const esveld=source?.priority===1;
+  const junker=source?.priority===1;
   const related=out.conflicts.filter(c=>c&&typeof c==="object"&&c.field===field);
-  out.fields[field]={value,status:related.length?"conflict":(esveld?"confirmed":"check"),source:{name:source?.name||page.source_name||"Bron",url:page.url},quote,conflicts:related};
+  out.fields[field]={value,status:related.length?"conflict":(junker?"confirmed":"check"),source:{name:source?.name||page.source_name||"Bron",url:page.url},quote,conflicts:related};
  }
  for(const c of out.conflicts){if(c&&typeof c==="object"){c.status="conflict";}}
  return out;
@@ -1009,7 +1009,7 @@ async function runAtlasResearch(body,env){
   const u=researchSafeUrl(body.source_url);const source=sources.find(s=>researchAllowedHost(u.hostname.toLowerCase(),s.host));if(!source)throw new Error("Deze link staat niet op de ingestelde bronnenlijst.");
   const p=await researchFetchPage(u.href,source.host);pages.push({...p,source_name:source.name,priority:source.priority});
  }
- // Esveld wordt altijd apart onderzocht; overige bronnen worden apart als reserve onderzocht.
+ // Junker wordt altijd apart onderzocht; overige bronnen worden apart als reserve onderzocht.
  for(const source of sources){
   const found=await researchDiscover(source,name);
   for(const p of found){
@@ -1019,14 +1019,14 @@ async function runAtlasResearch(body,env){
  if(!pages.length)throw new Error("Geen passende cultivar-pagina gevonden op de ingestelde websites. Er is niets gewijzigd.");
  if(!env.AI)throw new Error("Cloudflare AI-binding ontbreekt.");
  const existing=body.existing_record&&typeof body.existing_record==="object"?body.existing_record:null;
- const esveldPages=pages.filter(p=>p.priority===1);
+ const junkerPages=pages.filter(p=>p.priority===1);
  const otherPages=pages.filter(p=>p.priority!==1).sort((a,b)=>(a.priority||99)-(b.priority||99));
- let esveldResult={fields:{},conflicts:[],sources:[]};
+ let junkerResult={fields:{},conflicts:[],sources:[]};
  let otherResult={fields:{},conflicts:[],sources:[]};
- // Afzonderlijke AI-extracties voorkomen dat een lagere bron Esveld ongemerkt verdringt.
- if(esveldPages.length){
-  const parsed=await researchRunExtraction(name,esveldPages,existing,env);
-  esveldResult=researchValidateResult(parsed,esveldPages,sources.filter(x=>x.priority===1));
+ // Afzonderlijke AI-extracties voorkomen dat een lagere bron Junker ongemerkt verdringt.
+ if(junkerPages.length){
+  const parsed=await researchRunExtraction(name,junkerPages,existing,env);
+  junkerResult=researchValidateResult(parsed,junkerPages,sources.filter(x=>x.priority===1));
  }
  if(otherPages.length){
   const parsed=await researchRunExtraction(name,otherPages,existing,env);
@@ -1034,7 +1034,7 @@ async function runAtlasResearch(body,env){
  }
  const fields={},conflicts=[];
  for(const field of RESEARCH_FIELDS){
-  const primary=esveldResult.fields[field]||{value:null,status:"not_found",source:null,quote:null};
+  const primary=junkerResult.fields[field]||{value:null,status:"not_found",source:null,quote:null};
   const fallback=otherResult.fields[field]||{value:null,status:"not_found",source:null,quote:null};
   const chosen=primary.value!==null?{...primary}:fallback.value!==null?{...fallback}:{value:null,status:"not_found",source:null,quote:null};
   const differences=[];
@@ -1043,12 +1043,12 @@ async function runAtlasResearch(body,env){
   }
   if(differences.length){
    chosen.status="conflict";chosen.conflicts=differences;
-   conflicts.push({field,values:differences,selected_source:primary.source,selected_value:primary.value,reason:"Esveld heeft voorrang; aanvullende bron wijkt af."});
+   conflicts.push({field,values:differences,selected_source:primary.source,selected_value:primary.value,reason:"Junker heeft voorrang; aanvullende bron wijkt af."});
   }else if(primary.value!==null){chosen.status="confirmed";}
   else if(fallback.value!==null){chosen.status="check";}
   fields[field]=chosen;
  }
- for(const c of [...(esveldResult.conflicts||[]),...(otherResult.conflicts||[])]){
+ for(const c of [...(junkerResult.conflicts||[]),...(otherResult.conflicts||[])]){
   if(c&&typeof c==="object"&&!conflicts.some(x=>x.field===c.field)){
    conflicts.push({...c,status:"conflict"});
    if(c.field&&fields[c.field]&&fields[c.field].value!==null)fields[c.field].status="conflict";
