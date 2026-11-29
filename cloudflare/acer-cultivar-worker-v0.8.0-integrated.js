@@ -884,7 +884,6 @@ const RESEARCH_FIELDS = [
   "introduction_year","height_after_10_years","width","growth_rate","growth_habit",
   "climate_zone","description","seasons.spring","seasons.summer","seasons.autumn","seasons.winter"
 ];
-function response(data,status=200){return new Response(JSON.stringify(data),{status,researchHeaders});}
 function researchNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
 function researchCleanHtml(s){
  return s.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ")
@@ -916,10 +915,10 @@ function researchNormalizeSources(input){
 }
 async function researchFetchPage(url,root){
  const u=researchSafeUrl(url);if(!researchAllowedHost(u.hostname.toLowerCase(),root))throw new Error("Bron buiten ingestelde website.");
- const r=await fetch(u.href,{researchHeaders:{"User-Agent":"AcerAtlasResearch/1.0","Accept":"text/html,application/xhtml+xml,application/xml,text/xml"},redirect:"follow",signal:AbortSignal.timeout(10000)});
+ const r=await fetch(u.href,{headers:{"User-Agent":"AcerAtlasResearch/1.0","Accept":"text/html,application/xhtml+xml,application/xml,text/xml"},redirect:"follow",signal:AbortSignal.timeout(10000)});
  if(!r.ok)throw new Error("Website antwoordde met "+r.status);
  const final=researchSafeUrl(r.url||u.href);if(!researchAllowedHost(final.hostname.toLowerCase(),root))throw new Error("Doorverwijzing naar andere website geweigerd.");
- const type=r.researchHeaders.get("content-type")||"";if(!/html|xml|text\//i.test(type))throw new Error("Geen leesbare webpagina.");
+ const type=r.headers.get("content-type")||"";if(!/html|xml|text\//i.test(type))throw new Error("Geen leesbare webpagina.");
  const raw=(await r.text()).slice(0,RESEARCH_MAX_HTML);
  const title=(raw.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||final.hostname;
  const links=[];for(const m of raw.matchAll(/<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
