@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.66"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.66</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.67"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.67</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.66</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.67</span></div>
  </div>
 </header>
 <main class="page">
@@ -725,26 +725,27 @@ function renderAiSourceDiagnostics(config,workerPayload=null){
  const requested=Array.isArray(config)?config.filter(x=>x&&x.active):[];
  const payload=workerPayload&&typeof workerPayload==='object'?workerPayload:{};
  const result=payload.result&&typeof payload.result==='object'?payload.result:payload.data&&typeof payload.data==='object'?payload.data:payload;
- const explicit=[result.source_results,result.source_statuses,result.sources_checked,payload.source_results,payload.source_statuses].find(Array.isArray)||[];
+ const explicit=[result.diagnostics,result.source_results,result.source_statuses,result.sources_checked,payload.diagnostics,payload.source_results,payload.source_statuses].find(Array.isArray)||[];
  const citations=Array.isArray(result.sources)?result.sources:Array.isArray(payload.sources)?payload.sources:[];
  const hostOf=value=>{try{return new URL(typeof value==='string'?value:(value?.url||value?.uri||'')).hostname.toLowerCase().replace(/^www\\./,'');}catch(e){return '';}};
  const rows=requested.map(source=>{
   const host=hostOf(source.url);
-  const detail=explicit.find(item=>hostOf(item)===host||String(item?.name||'').toLowerCase()===String(source.name||'').toLowerCase());
+  const detail=explicit.find(item=>hostOf(item)===host||String(item?.domain||'').toLowerCase().replace(/^www\\./,'')===host||String(item?.source||item?.name||'').toLowerCase()===String(source.name||'').toLowerCase());
   const citation=citations.find(item=>hostOf(item)===host);
-  let status='Geen afzonderlijke status door Worker teruggestuurd';
-  let extra='De datamanager kan niet vaststellen of deze website daadwerkelijk is doorzocht.';
+  let status='Niet afzonderlijk gerapporteerd',extra='Worker heeft voor deze bron geen diagnose teruggestuurd.';
   if(detail){
-   const raw=String(detail.status||detail.result||'').toLowerCase();
-   if(detail.found===true||/found|success|gevonden|ok/.test(raw))status='Gevonden';
-   else if(detail.reachable===false||/unreachable|timeout|error|niet bereikbaar/.test(raw))status='Niet bereikbaar / fout';
-   else if(detail.found===false||/not_found|no_result|geen resultaat|not found/.test(raw))status='Doorzocht · geen resultaat';
-   extra=detail.message||detail.error||detail.title||'Status ontvangen van Worker';
+   const raw=String(detail.status||detail.search_status||detail.result||'').toLowerCase();
+   if(detail.accepted_pages>0||/found|success|gevonden|readable/.test(raw))status='Gevonden';
+   else if(/error|unreachable|timeout/.test(raw))status='Fout / niet bereikbaar';
+   else if(/not_found|no_results|no_result/.test(raw))status='Doorzocht · geen resultaat';
+   else if(raw==='skipped_manual_page_found')status='Overgeslagen · handmatige pagina gevonden';
+   extra='Zoekresultaten: '+Number(detail.search_results||0)+' · Kandidaten: '+Number(detail.candidates||0)+' · Pagina’s geopend: '+Number(detail.opened_pages||0)+' · Geaccepteerd: '+Number(detail.accepted_pages||0);
+   if(Array.isArray(detail.errors)&&detail.errors.length)extra+=' · '+detail.errors.join(' | ');
   }else if(citation){status='Bronverwijzing ontvangen';extra=citation.title||citation.url||source.url;}
-  return '<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px solid #edf1ed"><div><strong>'+esc(source.name)+'</strong><div style="font-size:11px;color:#718075;overflow-wrap:anywhere">'+esc(host||source.url)+'</div><div style="font-size:11px;color:#718075">'+esc(extra)+'</div></div><strong style="font-size:11px;text-align:right">'+esc(status)+'</strong></div>';
+  return '<div style="display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:9px 0;border-top:1px solid #edf1ed;min-width:0;overflow-wrap:anywhere"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px"><strong style="min-width:0">'+esc(source.name)+'</strong><strong style="font-size:11px;text-align:left;white-space:normal">'+esc(status)+'</strong></div><div style="font-size:11px;color:#718075;overflow-wrap:anywhere">'+esc(host||source.url)+'</div><div style="font-size:11px;color:#718075;overflow-wrap:anywhere">'+esc(extra)+'</div></div>';
  });
  box.style.display='block';
- box.innerHTML='<strong>Onderzoeksresultaten per bron</strong><div style="font-size:11px;color:#718075;margin:4px 0 6px">Aangevraagde actieve bronnen: '+requested.length+'. Alleen expliciet door de Worker gemelde statussen gelden als zoekresultaat.</div>'+(rows.join('')||'<div>Geen actieve bronnen meegestuurd.</div>');
+ box.innerHTML='<strong>Onderzoeksresultaten per bron</strong><div style="font-size:11px;color:#718075;margin:4px 0 6px">Actieve bronnen: '+requested.length+'. Statussen en aantallen komen rechtstreeks uit de Worker-diagnose.</div>'+(rows.join('')||'<div>Geen actieve bronnen meegestuurd.</div>');
 }
 
 function renderResearchReport(summary,evidence,sources){
