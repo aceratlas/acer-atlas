@@ -816,11 +816,12 @@ function showAiResearchReview(result,existingId,name,currentRecord=null){
   const val=item.value;
   const valueText=Array.isArray(val)?val.join('\n'):val&&typeof val==='object'?(val.nl||val.en||JSON.stringify(val)):val??'';
   const status=item.status==='confirmed'?'Bron gecontroleerd':item.status==='conflict'?'Bronnen spreken elkaar tegen':item.status==='check'?'Controleren':item.status==='unverified'?'Herkenning: bronbewijs niet bevestigd':'Niet gevonden';
+  const diagnostic=result.field_diagnostics?.[key]?.reason||'';
   const source=item.source?.url?'<a href="'+esc(item.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.source.name||'Bron openen')+'</a>':'Geen bron gevonden';
   const quote=item.quote?'<blockquote style="margin:6px 0;padding:8px 10px;background:#f3f6f2;border-left:3px solid #9caf9d;font-size:12px">'+esc(item.quote)+'</blockquote>':'';
   const canApprove=!!valueText&&item.status!=='not_found';
   const checkedByDefault=canApprove&&item.status!=='unverified'&&item.status!=='conflict';
-  return '<div class="detail-section" style="padding:12px 0"><div style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" data-ai-approve="'+esc(key)+'" '+(checkedByDefault?'checked':'')+' style="width:auto;margin-top:4px" '+(!canApprove?'disabled':'')+'><div style="flex:1;min-width:0"><b>'+esc(label)+'</b><div class="hint" style="margin:4px 0">'+status+' · '+source+'</div><textarea data-ai-value="'+esc(key)+'" rows="2" style="width:100%" '+(!canApprove?'disabled':'')+'>'+esc(valueText)+'</textarea>'+quote+'</div></div></div>';
+  return '<div class="detail-section" style="padding:12px 0"><div style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" data-ai-approve="'+esc(key)+'" '+(checkedByDefault?'checked':'')+' style="width:auto;margin-top:4px" '+(!canApprove?'disabled':'')+'><div style="flex:1;min-width:0"><b>'+esc(label)+'</b><div class="hint" style="margin:4px 0">'+status+' · '+source+'</div>'+(diagnostic?'<div class="hint" style="margin:2px 0 6px;color:#8a5b22">'+esc(diagnostic)+'</div>':'')+'<textarea data-ai-value="'+esc(key)+'" rows="2" style="width:100%" '+(!canApprove?'disabled':'')+'>'+esc(valueText)+'</textarea>'+quote+'</div></div></div>';
  }).join('');
  modal.classList.remove('hidden');
  modal.querySelector('#aiResearchReviewClose').onclick=()=>{modal.classList.add('hidden');pendingAiResearch=null;};
@@ -905,7 +906,7 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   const hasActiveCustom=sourceConfig.some(x=>x&&x.active&&x.url&&x.name);
   const configured=hasActiveCustom?sourceConfig:DEFAULT_AI_SOURCES;
   const sources=[{name:'Plantentuin Esveld',url:'https://www.esveld.nl/',active:true,priority:1},...configured.filter(x=>x&&x.active&&x.url&&x.name).slice(0,9)];
-  renderAiSourceDiagnostics(sources,null);
+  if(existingId)renderAiSourceDiagnostics(sources,null);else{if(sourceDiag){sourceDiag.style.display='none';sourceDiag.innerHTML='';}}
   setDiag('3/7 verzoek naar Cloudflare Worker',existingId?'bestaande cultivar · aanvullende bronnenonderzoek':'nieuwe cultivar · alleen productpagina-link');
   const requestStarted=Date.now();
   const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,sources,existing_record:current||undefined})});
