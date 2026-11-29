@@ -960,7 +960,7 @@ function researchBuildPrompt(name,pages,existing){
  "Je bent de onderzoeksredacteur van Acer Atlas. Onderzoek uitsluitend cultivar "+name+".",
  "Gebruik alleen de bronpagina's hieronder. Geen voorkennis, geen aannames en geen invulling op basis van de soort in het algemeen.",
  "BRONREGEL: "+(pages.every(p=>p.priority===1)?"Dit is uitsluitend Esveld-bewijs. Gebruik alleen expliciete gegevens van Esveld.":"Dit zijn uitsluitend aanvullende bronnen. Deze gegevens zijn alleen reservevoorstellen en mogen nooit een waarde van Esveld vervangen."),
- "Als Esveld en een andere bron elkaar tegenspreken, behoud de Esveld-waarde als voorstel en vermeld de afwijking in conflicts met beide bronverwijzingen en citaten.",
+ "Als deze extractie alleen aanvullende bronnen bevat, rapporteer afwijkende waarden alleen als mogelijke bronafwijking; bepaal niet zelf welke waarde wint. De code kiest later altijd Esveld als dat veld daar aantoonbaar is vermeld.",
  "Laat ieder niet aantoonbaar onderbouwd veld leeg. Hoogte na 10 jaar alleen als de bron expliciet 10 jaar noemt. Breedte mag een algemene breedtemaat zijn; zet die in width en verander die niet in een 10-jaarsmaat.",
  "Seizoenen moeten elk afzonderlijk uit een bron blijken. Noem geen veronderstelde herfstkleur of winterkenmerken.",
  "description: maximaal twee korte cultivar-specifieke zinnen, alleen op basis van ondersteunde kenmerken; niet verzinnen.",
