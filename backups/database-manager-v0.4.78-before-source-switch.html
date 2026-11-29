@@ -1,0 +1,1178 @@
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.78"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.78</title><style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.hero{background:#193b2e;color:#fff;padding:18px 20px;border-radius:0 0 22px 22px}
+.top{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#f7f6f0;color:#193b2e;font-size:27px;flex:0 0 42px}
+.brand h1{font-size:20px;line-height:1;margin:0;letter-spacing:.02em}
+.brand small{color:#d5e3d6;display:block;margin-top:6px;font-size:13px}
+.top-right{display:flex;align-items:center;gap:12px}
+.version{font-size:12px;font-weight:800;letter-spacing:.04em;color:#193b2e;background:#e5ecdf;border:1px solid #b8cdbb;border-radius:20px;padding:7px 11px;white-space:nowrap}
+.app-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d5e3d6;background:#e5ecdf;color:#193b2e;text-decoration:none;border-radius:20px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.app-link:hover,.app-link:focus-visible{background:#fff;outline:2px solid #d9e7ce;outline-offset:2px}
+.back-btn{display:none;border:1px solid #789381;background:transparent;color:#fff;border-radius:20px;padding:8px 13px;font-weight:700;white-space:nowrap}
+.back-btn.visible{display:inline-flex;align-items:center;gap:7px}
+.back-btn:hover,.back-btn:focus-visible{background:#315d46;outline:2px solid #d9e7ce;outline-offset:2px}
+.page{max-width:1080px;margin:24px auto;padding:0 18px 30px}
+.search-card,.detail-card,.tool-card{background:#fff;border:1px solid #dce4dc;border-radius:16px;padding:20px;box-shadow:0 2px 9px #2039200a}
+.search-card{max-width:760px;margin:7vh auto 0}
+.eyebrow{color:#6b796d;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.search-card h2{margin:6px 0 7px;font-size:26px;color:#20392b}
+.search-card p{margin:0 0 18px;color:#647168;font-size:14px}
+.search-wrap{position:relative}
+input,textarea,select{width:100%;border:1px solid #ccd7ce;border-radius:9px;padding:11px;background:#fff;color:#202820}
+#search{font-size:17px;padding:14px 15px;border-radius:12px}
+.suggestions{position:absolute;z-index:20;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid #cbd7cc;border-radius:12px;box-shadow:0 8px 22px #20392b20;max-height:360px;overflow:auto}
+.suggestions.hidden{display:none}
+.suggestion{padding:11px 13px;border-bottom:1px solid #edf1ed;cursor:pointer}
+.suggestion:last-child{border-bottom:0}
+.suggestion:hover,.suggestion.active{background:#edf4ed}
+.suggestion small{display:block;color:#718075;margin-top:2px}
+.suggestion-empty{padding:12px;color:#718075;font-size:13px}
+.stats{display:flex;gap:10px;margin:17px 0}
+.stat{background:#f0f5f0;padding:10px 13px;border-radius:10px;flex:1}
+.stat b{display:block;font-size:20px;color:#193b2e}
+.hint{font-size:12px;color:#69766c}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+button,.filebtn{border:1px solid #c8d4c9;background:#fff;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:650;color:#263c2d}
+button.primary{background:#294c36;color:white;border-color:#294c36}
+button.warn{color:#8b3b2b}
+.filebtn{display:inline-flex;align-items:center}
+.filebtn input{display:none}
+.hidden{display:none!important}
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.detail-head h2{font-size:28px;margin:3px 0 4px;color:#193b2e}
+.accepted{font-style:italic;color:#647168}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0}
+.summary-item{background:#f4f7f3;border-radius:11px;padding:12px;min-width:0}
+.summary-item small{display:block;color:#718075;font-size:11px;margin-bottom:4px}
+.summary-item strong{font-size:14px;overflow-wrap:anywhere}
+.detail-section{border-top:1px solid #e6ece6;padding:15px 0}
+.detail-section:first-child{border-top:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.section-head h3{font-size:16px;margin:0;color:#294c36}
+.section-preview{font-size:13px;color:#526156;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.edit-btn{padding:7px 11px;font-size:12px;background:#f4f7f3}
+.photo-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.photo-strip img{width:76px;height:76px;object-fit:cover;border-radius:9px;border:1px solid #dce4dc}
+.status{padding:10px 12px;border-radius:9px;background:#f0f5f0;margin:14px 0;font-size:13px}
+.danger{color:#a33}
+.footer{padding:8px 18px 22px;color:#647168;font-size:11px;max-width:1080px;margin:auto;text-align:center}
+.flyout-backdrop{position:fixed;inset:0;background:#14251dcc;z-index:50;display:flex;justify-content:flex-end}
+.flyout-backdrop.hidden{display:none}
+.flyout-panel{width:min(620px,100%);height:100%;overflow:auto;background:#fbfcfa;padding:20px;box-shadow:-10px 0 35px #0002}
+.flyout-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dce5dc;padding-bottom:13px;margin-bottom:12px}
+.flyout-head h3{margin:0;color:#193b2e}
+.flyout-close{font-size:22px;line-height:1;padding:6px 10px}
+.flyout-note{font-size:12px;color:#69766c;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5px}
+.section-nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.section-nav button{background:#f4f7f3}
+.section-nav button.active{background:#294c36;color:#fff;border-color:#294c36}
+.flyout-fields{padding-bottom:20px}
+.photo{border:1px solid #e0e7e0;padding:10px;border-radius:9px;margin:9px 0;background:#fff}
+.photohead{display:flex;justify-content:space-between;align-items:center}
+.photo-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.photo img{display:block}
+.photo-count{font-size:12px;color:#69766c}
+.bulk-upload{border:1px dashed #9db29f;border-radius:10px;padding:14px;background:#f5f8f4;margin:10px 0}
+.bulk-upload input{margin-top:8px}
+.flyout-empty{color:#69766c;font-size:13px;padding:22px 8px;text-align:center}
+.footer-version{font-weight:700;color:#435b49}
+
+.source-settings{background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+.source-settings h2{font-size:18px;color:#193b2e;margin:0 0 6px}
+.source-settings-intro{font-size:13px;color:#647168;line-height:1.5;margin:0 0 12px}
+.source-row{display:grid;grid-template-columns:minmax(130px,1fr) minmax(180px,2fr) auto;gap:9px;align-items:end;padding:10px 0;border-top:1px solid #edf1ed}
+.source-row label{margin:0 0 5px}
+.source-row input[type=checkbox]{width:auto}
+.source-row .source-active{display:flex;align-items:center;gap:6px;padding:10px 2px;font-size:12px;white-space:nowrap}
+.source-fixed{background:#f2f6f1;border-radius:9px;padding:10px}
+.source-fixed strong{display:block;color:#193b2e}
+.source-fixed small{color:#647168}
+.source-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:650px){.source-row{grid-template-columns:1fr}.source-row .source-active{padding:2px 0 8px}}
+
+@media(max-width:650px){.hero{padding:15px 13px}.brand h1{font-size:17px}.brand small{font-size:11px}.mark{width:37px;height:37px;flex-basis:37px;font-size:24px}.top-right{gap:6px}.version{font-size:10px;padding:6px 8px}.back-btn{font-size:12px;padding:7px 9px}.page{padding:0 12px 25px;margin:18px auto}.search-card,.detail-card,.tool-card{padding:15px}.search-card{margin-top:5vh}.search-card h2{font-size:23px}.summary-grid{grid-template-columns:1fr 1fr}.detail-head h2{font-size:24px}.grid2,.photo-fields{grid-template-columns:1fr}.flyout-panel{padding:14px}}
+
+.usage-card{background:#fff;border:1px solid #d8e1d6;border-radius:14px;padding:16px;margin:14px 0 18px;box-shadow:0 2px 8px #193b2e0a}
+.usage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.usage-title{font-weight:800;color:#193b2e}
+.usage-number{font-size:24px;font-weight:800;color:#193b2e;margin-top:8px}
+.usage-track{height:13px;background:#e8eee7;border-radius:99px;overflow:hidden;margin:10px 0}
+.usage-fill{height:100%;width:0;background:#38865b;border-radius:99px;transition:width .25s ease}
+.usage-fill.warn{background:#df941f}.usage-fill.full{background:#c83f36}
+.usage-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#536457}
+.usage-note{font-size:12px;color:#68756b;line-height:1.45;margin-top:10px}
+.usage-status{font-size:12px;color:#68756b}
+
+.processing-overlay{position:fixed;inset:0;z-index:1000;background:rgba(17,35,25,.62);display:flex;align-items:center;justify-content:center;padding:20px}.processing-overlay.hidden{display:none!important}.processing-box{width:min(440px,100%);background:#fff;border:1px solid #dce4dc;border-radius:18px;padding:24px;box-shadow:0 18px 60px #0004;text-align:center}.processing-spinner{width:42px;height:42px;border:4px solid #e3ebe3;border-top-color:#38865b;border-radius:50%;animation:aa-spin .8s linear infinite;margin:0 auto 15px}.processing-title{font-size:17px;font-weight:800;color:#193b2e}.processing-message{font-size:13px;color:#647168;margin-top:7px;line-height:1.5}.processing-track{height:8px;background:#e8eee7;border-radius:99px;overflow:hidden;margin-top:18px}.processing-track:after{content:"";display:block;height:100%;width:38%;background:#38865b;border-radius:99px;animation:aa-progress 1.5s ease-in-out infinite}@keyframes aa-spin{to{transform:rotate(360deg)}}@keyframes aa-progress{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}@media(prefers-reduced-motion:reduce){.processing-spinner,.processing-track:after{animation:none}}
+</style></head><body>
+<header class="hero">
+ <div class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.78</span></div>
+ </div>
+</header>
+<main class="page">
+ <section id="aiUsageCard" class="usage-card" aria-live="polite">
+  <div class="usage-head">
+   <div><div class="usage-title">Cloudflare AI-verbruik vandaag</div><div class="usage-status" id="aiUsageStatus">Verbruik wordt opgehaald…</div></div>
+   <button type="button" id="refreshAiUsage">Vernieuwen</button>
+  </div>
+  <div class="usage-number" id="aiUsageMain">— / 10.000 neuronen</div>
+  <div class="usage-track"><div class="usage-fill" id="aiUsageBar"></div></div>
+  <div class="usage-meta"><span id="aiUsagePercent">—%</span><span id="aiUsageRemaining">Resterend: —</span><span id="aiUsageReset">Reset: 00:00 UTC</span></div>
+  <div class="usage-note">Bron: Cloudflare Analytics. De gegevens kunnen door adaptieve steekproeven geschat zijn en zijn niet de officiële facturatiemeting. De dagteller wordt om 00:00 UTC gereset.</div>
+ </section>
+
+<div class="flyout-backdrop hidden" id="sourceSettingsBackdrop">
+ <section class="flyout-panel" role="dialog" aria-modal="true" aria-labelledby="sourceSettingsFlyoutTitle">
+  <div class="flyout-head"><div><div class="eyebrow">Datamanager instellingen</div><h3 id="sourceSettingsFlyoutTitle">AI-onderzoeksbronnen</h3></div><button type="button" class="flyout-close" id="closeSourceSettings" aria-label="Sluiten">×</button></div>
+  <p class="source-settings-intro">Beheer maximaal 10 websites. Esveld staat vast op nummer 1 en heeft altijd voorrang. De overige 9 plekken zijn instelbaar. De onderzoeksworker gebruikt deze lijst bij ieder onderzoek.</p>
+  <div class="source-settings" id="sourceSettings">
+  <div class="source-row">
+   <div class="source-fixed"><strong>1. Plantentuin Esveld</strong><small>Vaste hoofdbron · altijd actief · gegevens van Esveld worden niet door andere bronnen overschreven</small></div>
+   <div><label for="sourceEsveldUrl">Website</label><input id="sourceEsveldUrl" value="https://www.esveld.nl/" readonly aria-readonly="true"></div>
+   <div class="source-active"><input type="checkbox" checked disabled aria-label="Esveld altijd actief"><span>Vast actief</span></div>
+  </div>
+  <div id="sourceSettingsRows"></div>
+  <div class="source-actions">
+   <button type="button" class="primary" id="saveSourceSettings">Bronnen opslaan</button>
+   <button type="button" id="resetSourceSettings">Standaard herstellen</button>
+   <span class="hint" id="sourceSettingsStatus" role="status" aria-live="polite">Nog geen aangepaste bronnen opgeslagen.</span>
+  </div>
+  </div>
+ </section>
+</div>
+
+ <section id="searchPage" class="search-card">
+  <div class="eyebrow">Cultivar database</div>
+  <h2>Zoek een cultivar</h2>
+  <p>Typ een cultivarnaam en selecteer het juiste resultaat. Daarna opent de overzichtelijke cultivar-pagina.</p>
+  <div class="search-wrap"><input id="search" placeholder="Zoek op cultivarnaam of synoniem…" autocomplete="off" aria-label="Zoek cultivar"><div id="suggestions" class="suggestions hidden"></div></div>
+  <div class="stats"><div class="stat"><b id="count">—</b><span class="hint">cultivars in database</span></div><div class="stat"><b id="photosCount">—</b><span class="hint">gekoppelde foto’s</span></div><div class="stat"><b id="databaseVersion">—</b><span class="hint">databaseversie</span></div></div>
+  <div class="hint" id="nextVersion" style="margin-top:8px;font-weight:700">Volgende publicatie: wordt berekend na het laden van de database.</div>
+  <div class="toolbar">
+   <label class="filebtn">Database openen<input id="file" type="file" accept=".json,application/json"></label>
+   
+   <button class="primary" id="add">+ Nieuwe cultivar</button>
+  </div>
+  <div id="newCultivarPanel" class="tool-card hidden" style="margin-top:14px;padding:16px">
+   <b>Nieuwe cultivar toevoegen</b>
+   <p class="hint" style="margin-top:8px">Geef twee rechtstreekse productpagina-links op. Bron 1 is leidend; bron 2 vult alleen ontbrekende gegevens aan. Bij verschillen blijft bron 1 bepalend. Bron 2 is optioneel.</p>
+   <label for="cultivarSourceUrl">Bron 1 · leidend (verplicht)</label>
+   <input id="cultivarSourceUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://www.esveld.nl/…">
+   <label for="cultivarSourceUrl2">Bron 2 · aanvullend (optioneel)</label>
+   <input id="cultivarSourceUrl2" type="url" inputmode="url" autocomplete="url" placeholder="https://…">
+   <label for="cultivarGoogleSearchText">Aanvullende informatie uit Google (optioneel)</label>
+   <textarea id="cultivarGoogleSearchText" rows="5" maxlength="16000" placeholder="Plak hier de tekst van je Google-zoekresultaten. Maximaal 16.000 tekens."></textarea>
+   <p class="hint">Deze tekst vult alleen gegevens aan die in bron 1 en bron 2 ontbreken. Bron 1 blijft leidend, daarna bron 2 en vervolgens deze Google-tekst.</p>
+   <div id="detectedCultivarName" class="hint" role="status" aria-live="polite">De cultivarnaam verschijnt hier zodra je een productlink invoert.</div>
+   <input id="newCultivarName" type="hidden" value="">
+   <div id="newCultivarLinks" class="hidden" aria-hidden="true"></div><button id="addCultivarLink" type="button" class="hidden" aria-hidden="true" tabindex="-1">Verborgen compatibiliteit</button>
+
+   <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
+   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Geef bron 1 op en eventueel bron 2. De Worker haalt de naam uit bron 1. Bron 1 is leidend; bron 2 vult ontbrekende gegevens aan. Je keurt alle voorstellen goed voordat ze in het concept komen.</div>
+   <pre id="cultivarAiDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f2;border:1px solid #cbd8ca;border-radius:10px;padding:10px;margin-top:10px"></pre>
+   <div id="cultivarAiSourceDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;background:#fff;border:1px solid #dce4dc;border-radius:10px;padding:10px;margin-top:8px"></div>
+  </div>
+  <div class="toolbar"
+  </div>
+  <div class="toolbar"><button id="saveDraft">Concept opslaan</button><button id="export">JSON downloaden</button><button id="review">Snelle controle</button><button id="rawToggle" aria-expanded="false">Geavanceerde gegevens</button><span class="hint">Controleert lokaal op lege namen, dubbele ID’s en ontbrekende foto-URL’s. Publiceren gebeurt apart.</span></div>
+  <div id="rawWrap" class="hidden tool-card" style="margin-top:10px;padding:14px"><label>Volledige JSON (alle velden)</label><textarea id="raw" rows="18" spellcheck="false"></textarea><button id="applyRaw">JSON toepassen</button></div>
+  <div class="tool-card" style="margin-top:14px;padding:14px">
+   <b>Publiceren naar Acer Atlas</b>
+   <p class="hint">Publiceer de geladen database. De voortgang en resultaten verschijnen hieronder.</p>
+   <div class="toolbar"><button class="primary" id="uploadGithub">Database publiceren</button></div>
+   <label class="hint" style="display:flex;align-items:center;gap:8px;margin-top:10px"><input id="uploadPhotosToCloudflare" type="checkbox" checked style="width:auto;margin:0"> Ook foto’s naar Cloudflare uploaden (alleen foto’s die in de JSON zijn ingesloten)</label>
+   <p class="hint">Standaard aan: ingesloten foto’s worden tijdens publicatie naar Cloudflare geüpload. Zet het vinkje uit als je alleen de database wilt publiceren. Bestaande foto-URL’s worden niet opnieuw geüpload.</p>
+   <div class="hint" id="uploadInfo" role="status" aria-live="polite">Klaar om te publiceren. Na het starten zie je hier de foto-upload, database-upload en validatie.</div>
+   <div class="hint" id="draftInfo">Concept blijft op deze computer bewaard.</div>
+   <div class="status" id="status" role="status" aria-live="polite">Open de startdatabase of laad je eigen JSON-bestand. Selecteer daarna een cultivar om de gegevens te bekijken en te bewerken.</div>
+  </div>
+  <details class="tool-card" style="margin-top:14px;padding:14px">
+   <summary style="cursor:pointer;font-weight:700">Tokens en databaseback-ups</summary>
+   <div style="margin-top:12px">
+    <p class="hint">Tokens worden alleen lokaal in deze browser gebruikt. Een token wordt alleen blijvend op dit apparaat bewaard als je het bijbehorende vinkje aanzet. Let op: lokale opslag is niet versleuteld.</p>
+   <label for="cultivarAiKey">Cloudflare AI-sleutel</label><input id="cultivarAiKey" type="password" autocomplete="off" placeholder="Plak hier de ATLAS_WORKER_KEY" style="max-width:520px">
+   <div class="toolbar" style="align-items:center;gap:12px;margin-top:8px"><label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500"><input id="rememberCultivarAiKey" type="checkbox" style="width:auto;margin:0"> Sleutel op dit apparaat onthouden</label><button id="clearCultivarAiKey" type="button">Sleutel wissen</button></div>
+   <p class="hint">Standaard wordt de sleutel alleen deze browsersessie gebruikt. Met het vinkje wordt hij lokaal in deze browser bewaard (niet in de database of op GitHub). Gebruik dit alleen op een vertrouwd, persoonlijk apparaat.</p>
+    <div class="toolbar"><input id="githubToken" type="password" autocomplete="off" placeholder="GitHub-token" style="max-width:420px"><label style="margin:0;font-weight:500"><input id="rememberGithubToken" type="checkbox" style="width:auto;margin-right:6px">Onthoud token op dit apparaat</label><button id="clearGithubToken" type="button">Token wissen</button></div>
+    <div class="toolbar"><input id="photoApiToken" type="password" autocomplete="off" placeholder="Foto-API-token (Cloudflare)" style="max-width:420px"><label style="margin:0;font-weight:500"><input id="rememberPhotoApiToken" type="checkbox" style="width:auto;margin-right:6px">Onthoud Cloudflare-token op dit apparaat</label><button id="clearPhotoApiToken" type="button">Foto-token wissen</button></div>
+    <div class="tool-card" style="margin-top:14px;padding:14px">
+     <b>Databaseback-ups</b>
+     <p class="hint">De manager bewaart automatisch de vijf meest recente gepubliceerde databases in GitHub. Bij iedere publicatie schuiven de back-ups één plaats op.</p>
+     <div class="toolbar"><button class="primary" id="createBackup" type="button">Back-up maken</button><button id="refreshBackups" type="button">Back-ups vernieuwen</button><select id="backupSelect" aria-label="Kies een databaseback-up" style="min-width:220px;max-width:100%"><option value="">Back-ups laden…</option></select><button id="restoreBackup" type="button">Back-up herstellen en publiceren</button></div>
+     <div class="hint" id="backupInfo">Back-ups worden in de GitHub-repository bewaard en zijn daardoor ook op andere apparaten beschikbaar.</div>
+    </div>
+  <div class="tool-card" style="margin-top:14px;padding:14px">
+   <b>Beschikbare databaseback-ups</b>
+   <p class="hint">Hier zie je welke drie versies daadwerkelijk in GitHub zijn opgeslagen. De lijst wordt automatisch geladen en kan handmatig worden vernieuwd.</p>
+   <div id="backupOverview" class="hint" aria-live="polite">Back-ups worden geladen…</div>
+   <div class="toolbar"><button id="refreshBackupsVisible" type="button">Back-ups vernieuwen</button></div>
+  </div>
+   </div>
+  </details> </section>
+ <section id="detailPage" class="detail-card hidden">
+  <div class="tool-card" style="padding:14px;margin-bottom:14px">
+   <b>AI-cultivarcontrole · eigen invoer</b>
+   <label for="existingCultivarSourceText">Optie 1 · Brontekst plakken</label>
+   <textarea id="existingCultivarSourceText" rows="6" placeholder="Plak cultivar-informatie…"></textarea>
+   <label for="existingCultivarSourceUrl">Optie 2 · Eén bronlink</label>
+   <input id="existingCultivarSourceUrl" type="url" placeholder="https://…">
+   <div class="hint">Vul één van beide velden in. De Worker zoekt niet zelf.</div>
+  </div>
+  <div id="editor"><p class="hint">Selecteer eerst een cultivar.</p></div>
+ </section>
+</main>
+<div class="flyout-backdrop hidden" id="flyoutBackdrop">
+ <section class="flyout-panel" role="dialog" aria-modal="true" aria-labelledby="flyoutTitle">
+  <div class="flyout-head"><div><div class="eyebrow">Cultivar bewerken</div><h3 id="flyoutTitle">Onderdeel</h3></div><button type="button" class="flyout-close" id="flyoutClose" aria-label="Sluiten">×</button></div>
+  <div class="section-nav" id="flyoutNav"></div>
+  <div class="flyout-fields" id="flyoutFields"></div>
+  <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
+ </section>
+</div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.64</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
+<script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
+<script>
+let db=null, selected=null, suggestionIndex=-1, suggestionItems=[], activeFlyout='basis', pendingPhotos=[];
+const MANAGER_STATE_KEY='aa-db-manager-view-state';
+function showProcessing(title,message){const overlay=$('processingOverlay');if(!overlay)return;$('processingTitle').textContent=title||'Even geduld';$('processingMessage').textContent=message||'De Datamanager is bezig met verwerken.';overlay.classList.remove('hidden');}
+function hideProcessing(){ $('processingOverlay')?.classList.add('hidden'); }
+function managerFieldSnapshot(){const values={};document.querySelectorAll('#flyoutFields input:not([type=file]),#flyoutFields textarea,#flyoutFields select').forEach((el,i)=>{const key=el.id?'#'+el.id:el.dataset.photo?'photo:'+el.dataset.photo+':'+i:el.dataset.key?'key:'+el.dataset.key+':'+i:'field:'+i;values[key]=el.value;});return values;}
+function rememberManagerState(){try{const state={selected:selected||null,page:$('detailPage').classList.contains('hidden')?'search':'detail',search:$('search').value||'',scroll:window.scrollY||0,flyoutOpen:!$('flyoutBackdrop').classList.contains('hidden'),flyout:activeFlyout,flyoutScroll:$('flyoutPanel')?.scrollTop||0,fields:managerFieldSnapshot(),newCultivarOpen:!$('newCultivarPanel').classList.contains('hidden'),rawOpen:!$('rawWrap').classList.contains('hidden'),tokensOpen:document.querySelector('details.tool-card')?.open||false,aiPanelOpen:!$('aiUpdatePanel')?.classList.contains('hidden'),aiLinks:[...($('aiUpdateLinks')?.querySelectorAll('.ai-update-source-url')||[])].map(x=>x.value),newLinks:[...($('newCultivarLinks')?.querySelectorAll('.cultivar-source-url')||[])].map(x=>x.value),newName:$('newCultivarName')?.value||'',newNameManual:$('newCultivarName')?.dataset.manual||''};sessionStorage.setItem(MANAGER_STATE_KEY,JSON.stringify(state));}catch(e){}}
+function restoreManagerState(){let s;try{s=JSON.parse(sessionStorage.getItem(MANAGER_STATE_KEY)||'null')}catch(e){}if(!s)return;
+ if(s.page==='detail'&&s.selected&&db?.records.some(r=>String(r.id)===String(s.selected))){select(s.selected);if(s.flyoutOpen){showFlyout(s.flyout||'basis',false);Object.entries(s.fields||{}).forEach(([k,v])=>{let el=null;let m;if(k[0]==='#')el=$(k.slice(1));else if((m=k.match(/^photo:(.*):(\d+)$/)))el=$('flyoutFields').querySelectorAll('[data-photo="'+m[1]+'"]')[Number(m[2])];else if((m=k.match(/^key:(.*):(\d+)$/)))el=$('flyoutFields').querySelectorAll('[data-key="'+m[1]+'"]')[Number(m[2])];if(el)el.value=v;});try{captureFlyoutValues()}catch(e){}}if(s.aiPanelOpen)$('aiUpdatePanel')?.classList.remove('hidden');if(Array.isArray(s.aiLinks)&&$('aiUpdateLinks')){$('aiUpdateLinks').innerHTML='';s.aiLinks.slice(0,5).forEach((v,i)=>{const el=document.createElement('input');el.className='ai-update-source-url';el.type='url';el.placeholder=i===0?'Eerste bronlink':i===1?'Tweede bronlink':'Extra bronlink';el.value=v;$('aiUpdateLinks').appendChild(el);});}}
+ else{$('search').value=s.search||'';if(s.newCultivarOpen)$('newCultivarPanel').classList.remove('hidden');if(s.rawOpen)$('rawWrap').classList.remove('hidden');}
+ if(Array.isArray(s.newLinks)&&$('newCultivarLinks')){$('newCultivarLinks').innerHTML='';s.newLinks.slice(0,5).forEach((v,i)=>{const el=document.createElement('input');el.className='cultivar-source-url';el.type='url';el.placeholder=i===0?'Eerste bronlink':i===1?'Tweede bronlink':'Extra bronlink';el.value=v;$('newCultivarLinks').appendChild(el);});}
+ if($('newCultivarName')){$('newCultivarName').value=s.newName||'';$('newCultivarName').dataset.manual=s.newNameManual||'';}
+ const d=document.querySelector('details.tool-card');if(d)d.open=!!s.tokensOpen;requestAnimationFrame(()=>{window.scrollTo({top:Math.max(0,Number(s.scroll)||0),behavior:'auto'});if(s.flyoutOpen)$('flyoutPanel').scrollTop=Math.max(0,Number(s.flyoutScroll)||0);});}
+document.addEventListener('input',e=>{if(e.target.closest('main'))rememberManagerState();});document.addEventListener('change',e=>{if(e.target.closest('main'))rememberManagerState();});document.addEventListener('click',()=>setTimeout(rememberManagerState,0));window.addEventListener('scroll',rememberManagerState,{passive:true});window.addEventListener('pagehide',rememberManagerState);
+
+const $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x));
+const AI_SOURCE_SETTINGS_KEY='aa-ai-source-settings-v1';
+const DEFAULT_AI_SOURCES=[{name:'MrMaple',url:'https://mrmaple.com/',active:true,priority:2,domain:'mrmaple.com'},{name:'Baumschule Nielsen',url:'https://baumschule-nielsen.de/',active:true,priority:3,domain:'baumschule-nielsen.de'},{name:'The Maple Nursery (België)',url:'https://themaplenursery.com/',active:true,priority:4,domain:'themaplenursery.com'},...Array.from({length:6},(_,i)=>({name:'',url:'',active:false,priority:i+5}))];
+function readAiSourceSettings(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(AI_SOURCE_SETTINGS_KEY)||'null');
+  if(saved&&Array.isArray(saved.sources)){
+   const custom=saved.sources.filter(x=>x&&x.name&&x.url);
+   // Migreer een eerder opgeslagen lege configuratie naar de drie standaardbronnen.
+   if(!custom.length)return DEFAULT_AI_SOURCES.map(x=>({...x}));
+   return DEFAULT_AI_SOURCES.map((base,i)=>({...base,...(saved.sources[i]||{}),priority:i+2}));
+  }
+ }catch(e){}
+ return DEFAULT_AI_SOURCES.map(x=>({...x}));
+}
+function renderAiSourceSettings(){
+ const rows=$('sourceSettingsRows');if(!rows)return;
+ const sources=readAiSourceSettings();
+ rows.innerHTML=sources.map((source,i)=>'<div class="source-row" data-source-row="'+i+'">'+
+  '<div><label for="sourceName'+i+'">Bron '+(i+2)+' · Naam</label><input id="sourceName'+i+'" type="text" maxlength="80" placeholder="Bijv. MrMaple" value="'+esc(source.name||'')+'"></div>'+
+  '<div><label for="sourceUrl'+i+'">Websiteadres</label><input id="sourceUrl'+i+'" type="url" inputmode="url" placeholder="https://www.voorbeeld.nl/" value="'+esc(source.url||'')+'"></div>'+
+  '<label class="source-active"><input id="sourceActive'+i+'" type="checkbox" '+(source.active?'checked':'')+'><span>Actief</span></label>'+
+  '</div>').join('');
+}
+function saveAiSourceSettings(){
+ const sources=[];
+ const seen=new Set(['www.esveld.nl','esveld.nl']);
+ for(let i=0;i<9;i++){
+  const name=$('sourceName'+i).value.trim(),rawUrl=$('sourceUrl'+i).value.trim(),active=$('sourceActive'+i).checked;
+  if(!name&&!rawUrl&&!active){sources.push({name:'',url:'',active:false,priority:i+2});continue;}
+  if(!name||!rawUrl)throw new Error('Vul bij bron '+(i+2)+' zowel een naam als websiteadres in, of laat beide leeg.');
+  let url;try{url=new URL(rawUrl);}catch(e){throw new Error('Het websiteadres van bron '+(i+2)+' is ongeldig.');}
+  if(!['https:','http:'].includes(url.protocol))throw new Error('Gebruik bij bron '+(i+2)+' een http- of https-adres.');
+  const host=url.hostname.toLowerCase().replace(/^www\./,'');
+  if(seen.has(host))throw new Error('Deze website staat al in de bronnenlijst: '+host+'.');
+  seen.add(host);
+  sources.push({name,url:url.origin+'/',active,priority:i+2,domain:host});
+ }
+ const config={schema_version:1,updated_at:new Date().toISOString(),sources:[{name:'Plantentuin Esveld',url:'https://www.esveld.nl/',active:true,priority:1,domain:'esveld.nl',locked:true},...sources]};
+ localStorage.setItem(AI_SOURCE_SETTINGS_KEY,JSON.stringify(config));
+ $('sourceSettingsStatus').textContent='Opgeslagen in deze browser · '+config.sources.filter(x=>x.active).length+' actieve bronnen (inclusief Esveld).';
+}
+function resetAiSourceSettings(){
+ localStorage.removeItem(AI_SOURCE_SETTINGS_KEY);renderAiSourceSettings();
+ $('sourceSettingsStatus').textContent='Standaard hersteld: alleen Esveld staat vast actief.';
+}
+renderAiSourceSettings();
+$('saveSourceSettings')?.addEventListener('click',()=>{try{saveAiSourceSettings();}catch(e){$('sourceSettingsStatus').textContent=e.message;}});
+$('resetSourceSettings')?.addEventListener('click',resetAiSourceSettings);
+$('openSourceSettings')?.addEventListener('click',()=>{$('sourceSettingsBackdrop').classList.remove('hidden');});
+$('closeSourceSettings')?.addEventListener('click',()=>{$('sourceSettingsBackdrop').classList.add('hidden');});
+$('sourceSettingsBackdrop')?.addEventListener('click',e=>{if(e.target===$('sourceSettingsBackdrop'))$('sourceSettingsBackdrop').classList.add('hidden');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sourceSettingsBackdrop')?.classList.add('hidden');});
+const flyoutSections=[['naam','Naamgegevens'],['seizoenen','Kenmerken per seizoen'],['groei','Groei en standplaats'],['fotos','Foto’s'],['aanvullend','Bronnen en aanvullende informatie'],['herkomst','Herkomst en geschiedenis']];
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function count(){if(!db)return;$('count').textContent=db.records.length;$('photosCount').textContent=db.records.reduce((n,r)=>n+(Array.isArray(r.photos)?r.photos.length:0),0);}
+function syncMeta(){db.record_count=db.records.length;db.records_count=db.records.length;db.photo_count=db.records.reduce((n,r)=>n+(r.photos||[]).length,0);count();const v=(()=>{try{return readDatabaseVersion(db).value;}catch(e){return 'Onbekend';}})();if($('databaseVersion'))$('databaseVersion').textContent=v==='Onbekend'?v:'v'+v;if($('nextVersion')){try{$('nextVersion').textContent='Volgende publicatie: v'+nextDatabaseVersion(db)+' (wordt pas definitief bij upload)';}catch(e){$('nextVersion').textContent='Volgende publicatie: versie niet vast te stellen';}}}
+function closeSuggestions(){$('suggestions').classList.add('hidden');$('suggestions').innerHTML='';suggestionItems=[];suggestionIndex=-1;}
+function renderSuggestions(){
+ if(!db)return;const q=$('search').value.trim().toLocaleLowerCase('nl'),box=$('suggestions');
+ if(!q){closeSuggestions();return;}
+ const matches=db.records.filter(r=>[r.name,r.accepted_name,...(Array.isArray(r.synonyms)?r.synonyms:[])].some(v=>String(v||'').toLocaleLowerCase('nl').includes(q)))
+ .sort((a,b)=>{const an=String(a.name||'').toLocaleLowerCase('nl'),bn=String(b.name||'').toLocaleLowerCase('nl');return (an.startsWith(q)?0:1)-(bn.startsWith(q)?0:1)||an.localeCompare(bn,'nl');}).slice(0,15);
+ suggestionItems=matches;suggestionIndex=-1;
+ if(!matches.length){box.innerHTML='<div class="suggestion-empty">Geen cultivar gevonden.</div>';box.classList.remove('hidden');return;}
+ box.innerHTML=matches.map((r,i)=>`<div class="suggestion" role="option" aria-selected="false" data-suggestion-index="${i}"><b>${esc(r.name||'(naamloos)')}</b><small>${esc(r.accepted_name||r.species||'')} · ${(r.photos||[]).length} foto(’s)</small></div>`).join('');
+ box.querySelectorAll('[data-suggestion-index]').forEach(el=>el.onmousedown=e=>{e.preventDefault();const item=suggestionItems[Number(el.dataset.suggestionIndex)];if(item)select(item.id);});
+ box.classList.remove('hidden');
+}
+function moveSuggestion(delta){if(!suggestionItems.length)return;suggestionIndex=Math.max(0,Math.min(suggestionItems.length-1,suggestionIndex+delta));$('suggestions').querySelectorAll('[data-suggestion-index]').forEach((el,i)=>{el.classList.toggle('active',i===suggestionIndex);el.setAttribute('aria-selected',i===suggestionIndex?'true':'false');});$('suggestions').querySelector('[data-suggestion-index="'+suggestionIndex+'"]')?.scrollIntoView({block:'nearest'});}
+function select(id){if(!db)return;selected=id;closeSuggestions();$('searchPage').classList.add('hidden');$('detailPage').classList.remove('hidden');$('backBtn').classList.add('visible');activeFlyout='basis';renderEditor();$('status').textContent='Cultivar geopend. Gebruik de knoppen bij de onderdelen om gegevens te bewerken.';}
+function backToSearch(){closeFlyout();selected=null;$('detailPage').classList.add('hidden');$('searchPage').classList.remove('hidden');$('backBtn').classList.remove('visible');$('search').value='';$('search').focus();}
+function field(label,key,val,wide=false){return `<div ${wide?'style="grid-column:1/-1"':''}><label>${label}</label><input data-key="${key}" value="${esc(val??'')}"></div>`;}
+function preview(value){return esc(value||'Nog niet ingevuld');}
+function detailSection(id,title,summary){return `<div class="detail-section"><div class="section-head"><h3>${title}</h3><button class="edit-btn" type="button" data-edit="${id}">Bewerken</button></div><div class="section-preview">${summary}</div></div>`;}
+function renderEditor(){
+ const r=db?.records.find(x=>x.id===selected);if(!r)return;
+ r.photos=Array.isArray(r.photos)?r.photos:[];
+ const trait=typeof r.traits==='object'?(r.traits.nl||r.traits.en||''):r.traits;
+ const hist=typeof r.history==='object'?(r.history.nl||r.history.en||''):(r.history||'');
+ const photos=r.photos.slice(0,8).map(p=>p.url?`<img src="${esc(p.url)}" alt="Cultivarfoto" loading="lazy">`:'').join('');
+ $('editor').innerHTML=`
+  <div class="detail-head"><div><div class="eyebrow">Cultivaroverzicht</div><h2>${esc(r.name||'Naamloze cultivar')}</h2><div class="accepted">${esc(r.accepted_name||r.species||'')}</div></div><div class="detail-actions"><button type="button" id="aiUpdateCultivar">AI-worker uitvoeren</button><button class="warn" id="delete">Cultivar verwijderen</button><button class="primary" id="saveCultivar">Opslaan</button><button id="detailExport">JSON downloaden</button></div></div>
+  <div id="aiUpdatePanel" class="detail-section hidden" style="margin-top:12px">
+   <h3>Gericht AI-onderzoek</h3>
+   <p class="section-preview">De AI-worker doorzoekt de ingestelde websites. Esveld heeft voorrang. Je beoordeelt de voorstellen per veld; pas na jouw akkoord worden ze in het lokale concept gezet. Publiceren doe je afzonderlijk.</p>
+   <div class="tool-card" style="padding:12px;margin:10px 0">
+    <b>Bronvolgorde</b>
+    <p class="section-preview">1. Esveld · 2. MrMaple · 3. Maple Nursery Belgium · 4. Baumschule Nielsen · 5. overige betrouwbare bronnen.</p>
+   </div>
+   <details style="margin:10px 0">
+    <summary style="cursor:pointer;font-weight:700">Optionele bronlinks (voorlopig beschikbaar)</summary>
+    <p class="section-preview">Je kunt maximaal vijf bronlinks opgeven. De AI-worker zoekt zelfstandig; eigen bronlinks zijn niet nodig.</p>
+    <div id="aiUpdateLinks" style="display:grid;gap:8px">
+     <input class="ai-update-source-url" type="url" placeholder="Optionele bronlink (bijv. Esveld)" autocomplete="url">
+    </div>
+    <div class="toolbar"><button type="button" id="addAiUpdateLink">+ Link toevoegen</button></div>
+   </details>
+   <label for="aiUpdateResearchNotes">Geplakte brontekst (optioneel)</label>
+   <textarea id="aiUpdateResearchNotes" rows="5" placeholder="Plak hier de tekst van de kwekerijpagina of andere brontekst."></textarea>
+   <div class="detail-actions" style="margin-top:10px"><button type="button" id="aiRunUpdate" class="primary">Onderzoek starten</button><button type="button" id="aiCancelUpdate">Annuleren</button></div>
+  </div>
+  <div id="aiReviewPanel" class="detail-section hidden" style="display:none;margin-top:12px">
+   <h3 id="aiReviewTitle">AI-voorstel controleren</h3>
+   <p class="section-preview">Vergelijk per veld de huidige waarde met het AI-voorstel. Alleen aangevinkte velden worden overgenomen. Lege velden zijn alvast geselecteerd; bestaande gegevens niet.</p>
+   <div id="aiReviewList"></div>
+   <div class="detail-actions"><button type="button" id="aiReviewApply" class="primary">Geselecteerde wijzigingen toepassen</button><button type="button" id="aiReviewCancel">Annuleren</button></div>
+  </div>
+  <div class="summary-grid">
+   <div class="summary-item"><small>Soort</small><strong>${preview(r.species)}</strong></div>
+   <div class="summary-item"><small>Selector / introducteur</small><strong>${preview(r.selector_or_introducer?.nl||r.selector_or_introducer?.en)}</strong></div>
+   <div class="summary-item"><small>Introductiejaar</small><strong>${preview(r.introduction_year)}</strong></div>
+   <div class="summary-item"><small>Groep</small><strong>${preview(r.group==='unknown'?'Nog niet ingedeeld':r.group)}</strong></div>
+   <div class="summary-item"><small>Hoogte</small><strong>${preview(r.growth?.height||r.height||r.height_after_10_years||r.growth?.height_after_10_years)}</strong></div>
+   <div class="summary-item"><small>Aantal foto’s</small><strong>${r.photos.length}</strong></div>
+  </div>
+  ${detailSection('naam','Naamgegevens',`Cultivarnaam: ${esc(r.name||'')} · Botanische naam: ${esc(r.accepted_name||'')} · Soort: ${esc(r.species||'')} · Plantgroep: ${esc(r.plant_group||'')} · Groeivorm: ${esc(r.growth_habit||'')} · Synoniemen: ${esc(Array.isArray(r.synonyms)?r.synonyms.join(', '):r.synonyms||'')}`)}
+  ${detailSection('seizoenen','Kenmerken per seizoen',preview(JSON.stringify(r.seasonal_characteristics||{},null,2)))}
+  ${detailSection('groei','Groei en standplaats',preview(JSON.stringify({growth:r.growth||{},site:r.site||{}},null,2)))}
+  <div class="detail-section"><div class="section-head"><h3>Foto’s</h3><button class="edit-btn" type="button" data-edit="fotos">Foto’s beheren</button></div><div class="section-preview">${r.photos.length} foto(’s) gekoppeld · meerdere foto’s tegelijk toevoegen mogelijk.</div><div class="photo-strip">${photos}</div></div>
+  ${r.field_evidence?renderResearchReport(r.research_summary,r.field_evidence,r.sources):''}
+  ${detailSection('aanvullend','Bronnen en aanvullende informatie',preview(trait))}
+  ${detailSection('herkomst','Herkomst en geschiedenis',preview(hist))}
+  
+  <div class="status" id="detailStatus">Je bekijkt de cultivar. Bewerk een onderdeel en klik daarna op Opslaan om de volledige database centraal te publiceren.</div>`;
+ $('editor').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>showFlyout(b.dataset.edit));
+ $('delete').onclick=()=>{if(confirm('Deze cultivar uit het concept verwijderen?')){db.records=db.records.filter(x=>x.id!==selected);syncMeta();backToSearch();$('status').textContent='Cultivar verwijderd uit het lokale concept.';}};
+ $('detailExport').onclick=exportDatabase;
+ $('aiUpdateCultivar').onclick=async()=>{
+  const record=db?.records.find(x=>x.id===selected);if(!record)return;
+  try{await runAiCultivarOneButton(record.name||record.accepted_name,record.id,$('existingCultivarSourceText').value.trim(),$('existingCultivarSourceUrl').value.trim());}catch(e){$('detailStatus').textContent='AI-worker niet uitgevoerd: '+e.message;}
+ };
+ $('saveCultivar').onclick=async()=>{
+  const btn=$('saveCultivar');btn.disabled=true;
+  try{
+   if(!$('flyoutBackdrop').classList.contains('hidden'))captureFlyoutValues();
+   syncMeta();
+   await saveLocalDraft(db);
+   $('draftInfo').textContent='Lokaal concept opgeslagen op '+new Date().toLocaleString()+'. Nog niet gepubliceerd.';
+   $('status').textContent='Wijzigingen opgeslagen in het lokale databaseconcept. Je kunt nu een andere cultivar aanpassen. Publiceren doe je pas als je helemaal klaar bent.';
+   closeFlyout();
+   backToSearch();
+  }catch(e){alert('Opslaan mislukt: '+e.message);}
+  finally{btn.disabled=false;}
+ };
+}
+function panelMarkup(r,id){
+ const nd=r.name_data&&typeof r.name_data==='object'?r.name_data:{},growth=r.growth&&typeof r.growth==='object'?r.growth:{},site=r.site&&typeof r.site==='object'?r.site:{},seasons=r.seasonal_characteristics&&typeof r.seasonal_characteristics==='object'?r.seasonal_characteristics:{},displayValue=v=>v&&typeof v==='object'?(v.nl||v.en||''):v||'';
+ const panels={
+ naam:`<div class="grid2">${field('Cultivarnaam','name',r.name)}${field('Botanische naam','accepted_name',r.accepted_name)}${field('Soort','species',r.species)}${field('Plantgroep','plant_group',r.plant_group)}${field('Groeivorm','growth_habit',r.growth_habit)}${field('Selecteur / introducteur','selector_nl',r.selector_or_introducer?.nl)}</div><label>Synoniemen (één per regel)</label><textarea id="synonyms_text" rows="4">${esc(Array.isArray(r.synonyms)?r.synonyms.join('\n'):r.synonyms||'')}</textarea><label>Overige naamgegevens (JSON)</label><textarea id="name_data" rows="6" spellcheck="false">${esc(JSON.stringify(nd,null,2))}</textarea>`,
+ seizoenen:`<label>Voorjaar</label><textarea id="season_spring" rows="3">${esc(displayValue(seasons.spring))}</textarea><label>Zomer</label><textarea id="season_summer" rows="3">${esc(displayValue(seasons.summer))}</textarea><label>Herfst</label><textarea id="season_autumn" rows="3">${esc(displayValue(seasons.autumn))}</textarea><label>Winter</label><textarea id="season_winter" rows="3">${esc(displayValue(seasons.winter))}</textarea>`,
+ groei:`<div class="grid2">${field('Hoogte','growth.height',displayValue(growth.height||r.height||growth.height_after_10_years||r.height_after_10_years))}${field('Breedte','growth.width',displayValue(growth.width||r.width||growth.width_after_10_years||r.width_after_10_years))}${field('Groeisnelheid','growth_rate',displayValue(growth.growth_rate))}${field('Standplaats','site_position',displayValue(site.position))}${field('Bodem','site_soil',displayValue(site.soil))}${field('Klimaatzone / winterhardheid','site_climate_zone',displayValue(site.climate_zone))}</div><label>Overige groeigegevens (JSON)</label><textarea id="growth_extra" rows="5">${esc(JSON.stringify(Object.fromEntries(Object.entries(growth).filter(([k])=>!['height','width','height_after_10_years','width_after_10_years','growth_rate'].includes(k))),null,2))}</textarea><label>Overige standplaatsgegevens (JSON)</label><textarea id="site_extra" rows="5">${esc(JSON.stringify(Object.fromEntries(Object.entries(site).filter(([k])=>!['position','soil','climate_zone'].includes(k))),null,2))}</textarea>`,
+ herkomst:`<div class="grid2">${field('Introductiejaar','introduction_year',r.introduction_year)}${field('Herkomst','origin_nl',r.origin?.nl)}</div><label>Historische achtergrond</label><textarea id="history_nl" rows="4">${esc(r.history?.nl||r.historical_notes?.nl||'')}</textarea>`,
+ aanvullend:`<label>Kenmerken en aanvullende informatie</label><textarea id="traits_nl" rows="5">${esc(r.traits?.nl||'')}</textarea><p class="flyout-note">Bronvermeldingen (JSON)</p><textarea id="sources" rows="10" spellcheck="false">${esc(JSON.stringify(r.sources||[],null,2))}</textarea>`,
+ fotos:`<div class="photo-count">${r.photos.length} foto(’s) gekoppeld · geen maximum</div><div class="bulk-upload"><b>Meerdere foto’s tegelijk toevoegen</b><p class="flyout-note">Selecteer in één keer alle foto’s die bij deze cultivar horen.</p><input id="bulkPhotos" type="file" accept="image/*" multiple><p class="flyout-note" id="bulkPhotoStatus">Nieuwe rasterfoto’s worden automatisch verkleind en gecomprimeerd.</p></div><div id="photos">${r.photos.map((p,i)=>photoHtml(p,i)).join('')||'<div class="flyout-empty">Nog geen foto’s toegevoegd.</div>'}</div>`
+ };return panels[id]||'';
+}
+function captureFlyoutValues(){
+ const r=db?.records.find(x=>x.id===selected),f=$('flyoutFields');if(!r||!f)return;
+ f.querySelectorAll('[data-key]').forEach(el=>{const k=el.dataset.key;if(k==='selector_nl'){r.selector_or_introducer=r.selector_or_introducer&&typeof r.selector_or_introducer==='object'?r.selector_or_introducer:{};r.selector_or_introducer.nl=el.value;}else if(k==='origin_nl'){r.origin=r.origin&&typeof r.origin==='object'?r.origin:{};r.origin.nl=el.value;}else if(k==='growth.height'||k==='growth.width'||k==='growth_rate'){r.growth=r.growth&&typeof r.growth==='object'?r.growth:{};r.growth[k.split('.')[1]||k]=el.value;}else if(k==='site_position'||k==='site_soil'||k==='site_climate_zone'){r.site=r.site&&typeof r.site==='object'?r.site:{};r.site[{site_position:'position',site_soil:'soil',site_climate_zone:'climate_zone'}[k]]=el.value;}else{r[k]=el.value;}});
+ if($('synonyms_text'))r.synonyms=$('synonyms_text').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if($('name_data')){try{r.name_data=JSON.parse($('name_data').value||'{}');}catch(e){throw new Error('Naamgegevens bevat geen geldige JSON.');}}
+ if(['season_spring','season_summer','season_autumn','season_winter'].some(id=>$(id))){r.seasonal_characteristics=r.seasonal_characteristics&&typeof r.seasonal_characteristics==='object'?r.seasonal_characteristics:{};for(const [id,key] of [['season_spring','spring'],['season_summer','summer'],['season_autumn','autumn'],['season_winter','winter']])if($(id))r.seasonal_characteristics[key]=$(id).value;}
+ if($('growth_extra')){try{r.growth={...(r.growth||{}),...JSON.parse($('growth_extra').value||'{}')};}catch(e){throw new Error('Overige groeigegevens bevat geen geldige JSON.');}}
+ if($('site_extra')){try{r.site={...(r.site||{}),...JSON.parse($('site_extra').value||'{}')};}catch(e){throw new Error('Overige standplaatsgegevens bevat geen geldige JSON.');}}
+ if($('traits_nl')){r.traits=r.traits&&typeof r.traits==='object'?r.traits:{};r.traits.nl=$('traits_nl').value;}
+ if($('history_nl')){r.history=r.history&&typeof r.history==='object'?r.history:{};r.history.nl=$('history_nl').value;}
+ if($('sources')){try{r.sources=JSON.parse($('sources').value||'[]');}catch(e){throw new Error('Bronnen bevat geen geldige JSON.');}}
+ if($('photos'))r.photos=[...$('photos').querySelectorAll('.photo')].map(card=>{let p={};card.querySelectorAll('[data-photo]').forEach(el=>p[el.dataset.photo]=el.value);return p;});
+}
+function showFlyout(id,preserve=true){
+ if(preserve&&$('flyoutBackdrop')&&!$('flyoutBackdrop').classList.contains('hidden')){try{captureFlyoutValues();}catch(e){alert(e.message);return;}}
+ const r=db?.records.find(x=>x.id===selected);if(!r)return;
+ activeFlyout=id;$('flyoutTitle').textContent=flyoutSections.find(x=>x[0]===id)?.[1]||'Onderdeel';
+ $('flyoutNav').innerHTML=flyoutSections.map(([key,label])=>`<button type="button" data-flyout="${key}" class="${key===id?'active':''}">${label}</button>`).join('');
+ $('flyoutFields').innerHTML=panelMarkup(r,id);$('flyoutBackdrop').classList.remove('hidden');
+ $('flyoutNav').querySelectorAll('[data-flyout]').forEach(b=>b.onclick=()=>showFlyout(b.dataset.flyout,true));
+ if(id==='fotos'){
+  const bulk=$('bulkPhotos');if(bulk)bulk.onchange=async ev=>{
+   const files=[...(ev.target.files||[])];if(!files.length)return;
+   try{captureFlyoutValues();}catch(e){alert(e.message);return;}
+   const valid=files.filter(f=>f.type.startsWith('image/')),rejected=files.length-valid.length;
+   let added=0,failed=0;
+   $('bulkPhotoStatus').textContent=`${valid.length} foto(’s) worden ingelezen en waar mogelijk verkleind…`;
+   for(const file of valid){try{const data=await optimizeImageAsDataURL(file);r.photos.push({url:data,author:'',license:'',license_url:'',credit:'',season:'',date_taken:''});added++;}catch(e){console.error(e);failed++;}}
+   if(rejected||failed)alert(`${rejected+failed} bestand(en) konden niet worden toegevoegd. Controleer of het geldige afbeeldingsbestanden zijn.`);
+   showFlyout('fotos',false);$('status').textContent=`${added} foto(’s) toegevoegd aan het lokale concept. Nieuwe rasterfoto’s zijn gecomprimeerd en blijven volledig in de JSON opgeslagen.`;
+  };
+  $('photos')?.querySelectorAll('[data-main]').forEach(b=>b.onclick=()=>{try{captureFlyoutValues();}catch(e){alert(e.message);return;}const index=Number(b.dataset.main);if(!Number.isInteger(index)||index<0||index>=r.photos.length)return;const [chosen]=r.photos.splice(index,1);r.photos.unshift(chosen);showFlyout('fotos',false);$('status').textContent='Hoofdfoto ingesteld. De gekozen foto staat nu als eerste in de fotoreeks.';});
+  $('photos')?.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{try{captureFlyoutValues();}catch(e){alert(e.message);return;}r.photos.splice(+b.dataset.remove,1);showFlyout('fotos',false);});
+ }
+}
+function closeFlyout(){$('flyoutBackdrop').classList.add('hidden');}
+function readAsDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('Foto kon niet worden gelezen'));reader.readAsDataURL(file);});}
+async function optimizeImageAsDataURL(file){
+ // Animated GIFs and SVGs retain their original format; raster photos are resized and compressed before entering the database.
+ if(file.type==='image/gif'||file.type==='image/svg+xml')return await readAsDataURL(file);
+ const source=await readAsDataURL(file);
+ const img=new Image();
+ await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Afbeelding kon niet worden geopend'));img.src=source;});
+ const targetBytes=150*1024;let best=null;
+ for(const maxSide of [900,800,700,600]){
+  const scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+  const width=Math.max(1,Math.round(img.naturalWidth*scale)),height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas niet beschikbaar');ctx.drawImage(img,0,0,width,height);
+  for(const quality of [0.66,0.58,0.50,0.44]){
+   let blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',quality));
+   if(!blob||blob.type!=='image/webp'){
+    blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+    if(!blob)throw new Error('Afbeelding kon niet worden gecomprimeerd');
+   }
+   if(!best||blob.size<best.size)best=blob;
+   if(blob.size<=targetBytes)return await readAsDataURL(blob);
+  }
+ }
+ if(!best)throw new Error('Afbeelding kon niet worden gecomprimeerd');
+ return await readAsDataURL(best);
+}
+function photoHtml(p,i){
+ const isMain=i===0;
+ const preview=p.url?`<img src="${esc(p.url)}" alt="Foto ${i+1}" style="max-width:150px;max-height:110px;object-fit:contain;border-radius:6px;margin:8px 0">`:'';
+ return `<div class="photo" style="${isMain?'border:2px solid #527a58;background:#f4f8f2':''}"><div class="photohead"><b>Foto ${i+1} ${isMain?'· HOOFDFOTO':''}</b><div style="display:flex;gap:6px;flex-wrap:wrap">${isMain?'<span class="hint" style="font-weight:800;color:#294c36;padding:7px">★ Hoofdfoto</span>':`<button type="button" data-main="${i}">★ Als hoofdfoto instellen</button>`}<button type="button" class="warn" data-remove="${i}">Foto verwijderen</button></div></div><div>${preview}</div><span class="hint">${p.url&&p.url.startsWith('data:')?'Foto lokaal toegevoegd':(p.url?'Bestaande fotolink':'Nog geen foto geselecteerd')}</span><div class="photo-fields">${[['author','Fotograaf'],['license','Gebruikslicentie'],['license_url','Link naar licentie'],['credit','Fotocredit'],['season','Seizoen'],['date_taken','Datum foto']].map(([k,l])=>`<div><label>${l}</label><input data-photo="${k}" value="${esc(p[k]||'')}"></div>`).join('')}</div><input type="hidden" data-photo="url" value="${esc(p.url||'')}"></div>`;
+}
+function load(data){
+ if(!data||!Array.isArray(data.records))throw Error('JSON heeft geen records-array.');
+ db=clone(data);db.records.forEach(r=>{if(!Array.isArray(r.photos))r.photos=[];});
+ selected=null;syncMeta();backToSearch();$('status').textContent=`Database geladen: ${db.records.length} cultivars en ${db.photo_count||0} foto’s. Zoek hierboven een cultivar om te beginnen.`;
+}
+function openDraftStore(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject(new Error('Deze browser ondersteunt geen IndexedDB-opslag.'));return;}
+  const request=indexedDB.open('acer-atlas-manager',1);
+  request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('drafts'))request.result.createObjectStore('drafts');};
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error||new Error('Lokale conceptopslag kon niet worden geopend.'));
+ });
+}
+async function saveLocalDraft(data){
+ const database=await openDraftStore();
+ await new Promise((resolve,reject)=>{
+  const tx=database.transaction('drafts','readwrite');
+  tx.objectStore('drafts').put(data,'current');
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Lokale opslag mislukt.'));
+  tx.onabort=()=>reject(tx.error||new Error('Lokale opslag afgebroken.'));
+ });
+ database.close();
+}
+async function readLocalDraft(){
+ const database=await openDraftStore();
+ const value=await new Promise((resolve,reject)=>{
+  const tx=database.transaction('drafts','readonly'),request=tx.objectStore('drafts').get('current');
+  request.onsuccess=()=>resolve(request.result||null);
+  request.onerror=()=>reject(request.error||new Error('Lokaal concept kon niet worden gelezen.'));
+ });
+ database.close();return value;
+}
+function exportDatabase(){
+ if(!db)return alert('Laad eerst een database.');
+ let url=null,a=null;
+ try{
+  syncMeta();
+  const json=JSON.stringify(db);
+  const blob=new Blob([json],{type:'application/json;charset=utf-8'});
+  url=URL.createObjectURL(blob);
+  a=document.createElement('a');
+  a.href=url;
+  a.download='cultivar-database.json';
+  a.style.display='none';
+  document.body.appendChild(a);
+  a.click();
+  const exportedVersion=(()=>{try{return readDatabaseVersion(db).value;}catch(e){return 'onbekend';}})();$('status').textContent='Exporteren geslaagd. De databaseversie in het gedownloade bestand is '+(exportedVersion==='onbekend'?'onbekend':'v'+exportedVersion)+'.';
+  setTimeout(()=>{if(a?.parentNode)a.parentNode.removeChild(a);if(url)URL.revokeObjectURL(url);},60000);
+ }catch(e){
+  if(a?.parentNode)a.parentNode.removeChild(a);
+  if(url)URL.revokeObjectURL(url);
+  alert('Exporteren mislukt: '+(e?.message||String(e)));
+  $('status').textContent='JSON-export mislukt. Je lokale concept is niet gewijzigd.';
+ }
+}
+$('file').onchange=async e=>{try{if(e.target.files[0])load(JSON.parse(await e.target.files[0].text()));}catch(err){alert('Database kon niet worden geopend: '+err.message);}};
+async function loadLiveDatabase(){
+ const urls=['./cultivar-database.json?v=10.8.40','https://aceratlas.github.io/acer-atlas/cultivar-database.json?v=10.8.40'];
+ const failures=[];
+ for(const url of urls){
+  try{
+   const res=await fetch(url,{cache:'no-store'});
+   if(!res.ok)throw new Error('HTTP '+res.status);
+   const payload=await res.json();
+   if(!payload||!Array.isArray(payload.records)||payload.records.length===0)throw new Error('Geen records-array of database is leeg.');
+   if(payload.record_count!==undefined&&Number(payload.record_count)!==payload.records.length)throw new Error('Aantal records wijkt af: '+payload.records.length+' ontvangen, '+payload.record_count+' verwacht.');
+   load(payload);
+   $('draftInfo').textContent='Actuele database van GitHub geladen ('+payload.records.length+' cultivars).';
+   return;
+  }catch(error){failures.push(url+': '+(error.message||error));}
+ }
+ throw new Error('Database laden mislukt. '+failures.join(' | '));
+}
+$('search').oninput=renderSuggestions;
+$('search').onkeydown=e=>{if(e.key==='ArrowDown'&&suggestionItems.length){e.preventDefault();moveSuggestion(1);}else if(e.key==='ArrowUp'&&suggestionItems.length){e.preventDefault();moveSuggestion(-1);}else if(e.key==='Enter'&&suggestionItems.length){e.preventDefault();const item=suggestionItems[suggestionIndex<0?0:suggestionIndex];if(item)select(item.id);}else if(e.key==='Escape')closeSuggestions();};
+document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))closeSuggestions();});
+$('backBtn').onclick=backToSearch;
+function cultivarNameFromUrl(value){
+ try{
+  const url=new URL(value);if(!/^https?:$/.test(url.protocol))return '';
+  const parts=decodeURIComponent(url.pathname).split('/').filter(Boolean);
+  let slug=(parts[parts.length-1]||'').replace(/\.(html?|php|aspx?)$/i,'').replace(/[-_+]+/g,' ').replace(/\s+/g,' ').trim();
+  slug=slug.replace(/^(?:acer\s+)?(?:palmatum|shirasawanum|japonicum|circinatum|pensylvanicum|rubrum|griseum|buergerianum)\s+/i,'');
+  slug=slug.replace(/^(?:acer\s+)?/i,'').replace(/\b(?:product|products|shop|buy|item|details)\b/gi,'').trim();
+  if(!slug||/^(?:product|products|shop|catalog|category|index|default)$/i.test(slug))return '';
+  return slug.split(/\s+/).map(word=>word.charAt(0).toLocaleUpperCase('nl')+word.slice(1)).join(' ');
+ }catch(e){return '';}
+}
+function updateCultivarNameFromProductLink(){
+ const url=$('cultivarSourceUrl')?.value.trim()||'';
+ // De URL-slug is niet betrouwbaar genoeg om de cultivar te benoemen.
+ // De Worker haalt de naam uit de titel en inhoud van de productpagina.
+ $('newCultivarName').value='';
+ const preview=$('detectedCultivarName');
+ if(preview)preview.textContent=url?'De productpagina wordt opgehaald; de cultivarnaam wordt uit de paginatitel en inhoud gelezen.':'Plak een rechtstreekse productpagina-link.';
+ return $('newCultivarName').value;
+}
+$('cultivarSourceUrl').addEventListener('input',updateCultivarNameFromProductLink);
+$('cultivarSourceUrl').addEventListener('change',updateCultivarNameFromProductLink);
+$('add').onclick=()=>{if(!db){alert('Laad eerst een database.');return;}$('newCultivarPanel').classList.remove('hidden');$('cultivarSourceUrl').focus();};
+$('addCultivarLink').onclick=()=>{
+ const box=$('newCultivarLinks');
+ if(box.querySelectorAll('.cultivar-source-url').length>=5){$('newCultivarInfo').textContent='Je kunt maximaal vijf bronlinks toevoegen.';return;}
+ const input=document.createElement('input');input.className='cultivar-source-url';input.type='url';input.placeholder='Extra bronlink';input.autocomplete='url';box.appendChild(input);input.focus();
+};
+$('cancelNewCultivar').onclick=()=>{$('newCultivarPanel').classList.add('hidden');};
+const CULTIVAR_AI_WORKER='https://acer-cultivar.aceratlas-maple-6e9.workers.dev';
+function extractAiObject(payload){
+ let value=payload;
+ for(let depth=0;depth<5;depth++){
+  if(value&&typeof value==='object'){
+   if(Array.isArray(value))return value[0]||{};
+   if(value.choices?.[0]?.message?.content!==undefined){value=value.choices[0].message.content;continue;}
+   if(value.cultivar&&typeof value.cultivar==='object'){value=value.cultivar;continue;}
+   if(value.result!==undefined){value=value.result;continue;}
+   if(value.data!==undefined){value=value.data;continue;}
+   if(value.output!==undefined){value=value.output;continue;}
+   if(value.content!==undefined&&Object.keys(value).length<=4){value=value.content;continue;}
+   return value;
+  }
+  if(typeof value==='string'){
+   let raw=value.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+   try{value=JSON.parse(raw);continue;}catch(e){
+    const first=raw.indexOf('{'),last=raw.lastIndexOf('}');
+    if(first>=0&&last>first){try{value=JSON.parse(raw.slice(first,last+1));continue;}catch(ignore){}}
+    throw new Error('De AI-Worker gaf geen geldige JSON terug. Controleer of Worker 0.5.5 actief is.');
+   }
+  }
+  break;
+ }
+ throw new Error('De AI-Worker gaf geen herkenbare cultivar-gegevens terug.');
+}
+function asText(value){if(value===null||value===undefined)return '';if(typeof value==='string'||typeof value==='number')return String(value);return '';}
+function bilingual(value,nlKey,enKey){
+ if(value&&typeof value==='object')return {nl:asText(value.nl||value[nlKey]||value.dutch),en:asText(value.en||value[enKey]||value.english)};
+ return {nl:asText(value),en:''};
+}
+function normalizeCultivarMatch(value){
+ return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+}
+function isTrustedCultivarSource(item){
+ const rawUrl=typeof item==='string'?item:(item?.url||item?.uri||'');
+ if(!rawUrl)return false;
+ try{const url=new URL(rawUrl);return url.protocol==='https:'&&!url.username&&!url.password;}catch(e){return false;}
+}
+function filterAiCultivarSources(items){
+ const input=Array.isArray(items)?items:[];
+ const kept=[],rejected=[];
+ for(const item of input){
+  if(isTrustedCultivarSource(item))kept.push(item);
+  else rejected.push(item);
+ }
+ return {kept,rejected};
+}
+function mergeAiCultivar(target,source){
+ const isUnknown=value=>typeof value==='string'&&['onbekend','unknown','—','-','n/a','not known','not yet verified'].includes(value.trim().toLowerCase());
+ const pick=(...keys)=>{for(const key of keys){const value=source?.[key];if(value!==undefined&&value!==null&&value!==''&&!isUnknown(value))return value;}return undefined;};
+ const mergeBilingual=(current,incoming)=>{
+  if(incoming===undefined||incoming===null||incoming==='')return current;
+  if(typeof incoming!=='object'||Array.isArray(incoming))return {...(current&&typeof current==='object'?current:{}),nl:asText(incoming)};
+  const result={...(current&&typeof current==='object'?current:{})};
+  const nl=incoming.nl??incoming.dutch??incoming.nederlands;
+  const en=incoming.en??incoming.english;
+  if(nl!==undefined&&nl!==null&&nl!==''&&!isUnknown(nl))result.nl=asText(nl);
+  if(en!==undefined&&en!==null&&en!==''&&!isUnknown(en))result.en=asText(en);
+  return result;
+ };
+ const assign=(key,...aliases)=>{const value=pick(...aliases);if(value!==undefined)target[key]=value;};
+ assign('name','name','cultivar_name','cultivarName','cultivar');
+ assign('accepted_name','accepted_name','botanical_name','acceptedName');
+ assign('species','species','botanical_species');
+ assign('plant_group','plant_group','plantGroup','group');
+ const synonyms=pick('synonyms','synonym');
+ if(Array.isArray(synonyms))target.synonyms=[...new Set([...(Array.isArray(target.synonyms)?target.synonyms:[]),...synonyms.map(asText).filter(Boolean)])];
+ else if(typeof synonyms==='string')target.synonyms=[...new Set([...(Array.isArray(target.synonyms)?target.synonyms:[]),...synonyms.split(/[;,\\n]/).map(x=>x.trim()).filter(Boolean)])];
+ for(const [key,aliases] of Object.entries({
+  traits:['traits','characteristics','description'],
+  history:['history','historical_background','background'],
+  selector_or_introducer:['selector_or_introducer','selector','introducer','originator'],
+  origin:['origin','origin_country','country_of_origin']
+ })){
+  const value=pick(...aliases);if(value!==undefined)target[key]=mergeBilingual(target[key],value);
+ }
+ assign('introduction_year','introduction_year','introductionYear','year_introduced');
+ // Canonieke encyclopedievelden: seasonal_characteristics, growth en site.
+ const seasonSource=pick('seasonal_characteristics','seasons','foliage_by_season');
+ if(seasonSource&&typeof seasonSource==='object'){
+  const seasons={...(target.seasonal_characteristics||{})};
+  for(const [key,aliases] of Object.entries({spring:['spring','lente','voorjaar'],summer:['summer','zomer'],autumn:['autumn','fall','herfst'],winter:['winter']})){
+   const value=aliases.map(alias=>seasonSource[alias]).find(v=>v!==undefined&&v!==null&&v!==''&&!isUnknown(v));
+   if(value!==undefined)seasons[key]=mergeBilingual(seasons[key],value);
+  }
+  target.seasonal_characteristics=seasons;
+ }
+ const growthSource=pick('growth','growth_data','growthData')||{};
+ const growth={...(target.growth||{})};
+ const growthAliases={
+  height:['height','height_after_10_years','height_10_years','height_after_10_years_cm'],
+  width:['width','width_after_10_years','width_10_years','width_after_10_years_cm'],
+  growth_rate:['growth_rate','growthRate','growth_speed'],
+  branching:['branching'],crown_shape:['crown_shape'],mature_height:['mature_height'],mature_width:['mature_width']
+ };
+ for(const [key,aliases] of Object.entries(growthAliases)){
+  let value=aliases.map(alias=>growthSource?.[alias]).find(v=>v!==undefined&&v!==null&&v!==''&&!isUnknown(v));
+  if(value===undefined)value=pick(...aliases);
+  if(value===undefined&&key==='growth_rate')value=pick('growth_rate');
+  if(value!==undefined)growth[key]=key==='growth_rate'?mergeBilingual(growth[key],value):value;
+ }
+ if(Object.keys(growth).length)target.growth=growth;
+ const siteSource=pick('site','site_data','siteData')||{};
+ const site={...(target.site||{})};
+ const siteAliases={
+  position:['position','exposure','site_position'],
+  soil:['soil','soil_type','ground'],
+  climate_zone:['climate_zone','climateZone','hardiness','winter_hardiness'],
+  water:['water','water_needs','moisture'],
+  wind:['wind','wind_sensitivity'],
+  container_suitability:['container_suitability','pot_suitability'],
+  pruning:['pruning','pruning_advice'],
+  drainage:['drainage'],ph:['ph']
+ };
+ for(const [key,aliases] of Object.entries(siteAliases)){
+  let value=aliases.map(alias=>siteSource?.[alias]).find(v=>v!==undefined&&v!==null&&v!==''&&!isUnknown(v));
+  if(value===undefined)value=pick(...aliases);
+  if(value===undefined&&key==='climate_zone')value=pick('climate_zone');
+  if(value!==undefined)site[key]=mergeBilingual(site[key],value);
+ }
+ if(Object.keys(site).length)target.site=site;
+ const habit=pick('growth_habit','growth_form','habit');if(habit!==undefined)target.growth_habit=habit;
+ assign('foliage','foliage','leaf_colour','leaf_color');
+ assign('autumn_colour','autumn_colour','autumn_color','fall_color');
+ for(const [key,aliases] of Object.entries({
+  discoverer:['discoverer','discovered_by'],breeder:['breeder','breeder_name'],
+  flowers:['flowers','flower'],fruit:['fruit','fruits'],bark_and_twigs:['bark_and_twigs','bark','twigs']
+ })){const value=pick(...aliases);if(value!==undefined)target[key]=value;}
+ const fieldSources=pick('field_sources','fieldSources');
+ if(fieldSources&&typeof fieldSources==='object')target.field_sources={...(target.field_sources||{}),...fieldSources};
+ const fieldEvidence=pick('field_evidence','fieldEvidence');
+ if(fieldEvidence&&typeof fieldEvidence==='object')target.field_evidence={...(target.field_evidence||{}),...fieldEvidence};
+ const researchSummary=pick('research_summary','researchSummary');
+ if(researchSummary&&typeof researchSummary==='object')target.research_summary=researchSummary;
+ const conflicts=pick('conflicts');
+ if(Array.isArray(conflicts))target.conflicts=conflicts;
+ return target;
+}
+
+function renderAiSourceDiagnostics(config,workerPayload=null){
+ const box=$('cultivarAiSourceDiagnostics');if(!box)return;
+ const requested=Array.isArray(config)?config.filter(x=>x&&x.active):[];
+ const payload=workerPayload&&typeof workerPayload==='object'?workerPayload:{};
+ const result=payload.result&&typeof payload.result==='object'?payload.result:payload.data&&typeof payload.data==='object'?payload.data:payload;
+ const explicit=[result.diagnostics,result.source_results,result.source_statuses,result.sources_checked,payload.diagnostics,payload.source_results,payload.source_statuses].find(Array.isArray)||[];
+ const citations=Array.isArray(result.sources)?result.sources:Array.isArray(payload.sources)?payload.sources:[];
+ const hostOf=value=>{try{return new URL(typeof value==='string'?value:(value?.url||value?.uri||'')).hostname.toLowerCase().replace(/^www\\./,'');}catch(e){return '';}};
+ const rows=requested.map(source=>{
+  const host=hostOf(source.url);
+  const detail=explicit.find(item=>hostOf(item)===host||String(item?.domain||'').toLowerCase().replace(/^www\\./,'')===host||String(item?.source||item?.name||'').toLowerCase()===String(source.name||'').toLowerCase());
+  const citation=citations.find(item=>hostOf(item)===host);
+  let status='Niet afzonderlijk gerapporteerd',extra='Worker heeft voor deze bron geen diagnose teruggestuurd.';
+  if(detail){
+   const raw=String(detail.status||detail.search_status||detail.result||'').toLowerCase();
+   if(detail.found===true||Number(detail.accepted_pages||0)>0||['found','results_found_and_accepted','readable'].includes(raw))status='Gevonden';
+   else if(/error|unreachable|timeout/.test(raw))status='Fout / niet bereikbaar';
+   else if(detail.found===false||['not_found','no_results','no_result','results_found_but_not_accepted'].includes(raw))status='Doorzocht · geen resultaat';
+   else if(raw==='skipped_manual_page_found')status='Overgeslagen · handmatige pagina gevonden';
+   extra='Zoekresultaten: '+Number(detail.search_results||0)+' · Kandidaten: '+Number(detail.candidates||0)+' · Bekende links gecontroleerd: '+Number(detail.known_links_checked||0)+' · Pagina’s geopend: '+Number(detail.opened_pages||0)+' · Geaccepteerd: '+Number(detail.accepted_pages||0);
+   if(Array.isArray(detail.errors)&&detail.errors.length)extra+=' · '+detail.errors.join(' | ');
+  }else if(citation){status='Bronverwijzing ontvangen';extra=citation.title||citation.url||source.url;}
+  return '<div style="display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:9px 0;border-top:1px solid #edf1ed;min-width:0;overflow-wrap:anywhere"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px"><strong style="min-width:0">'+esc(source.name)+'</strong><strong style="font-size:11px;text-align:left;white-space:normal">'+esc(status)+'</strong></div><div style="font-size:11px;color:#718075;overflow-wrap:anywhere">'+esc(host||source.url)+'</div><div style="font-size:11px;color:#718075;overflow-wrap:anywhere">'+esc(extra)+'</div></div>';
+ });
+ box.style.display='block';
+ box.innerHTML='<strong>Onderzoeksresultaten per bron</strong><div style="font-size:11px;color:#718075;margin:4px 0 6px">Actieve bronnen: '+requested.length+'. Statussen en aantallen komen rechtstreeks uit de Worker-diagnose.</div>'+(rows.join('')||'<div>Geen actieve bronnen meegestuurd.</div>');
+}
+
+function renderResearchReport(summary,evidence,sources){
+ const list=Array.isArray(sources)?sources.filter(source=>source?.url&&!String(source.url).startsWith("user-input://")):[];
+ if(!list.length)return "";
+ return '<section class="tool-card" style="padding:13px;margin:10px 0"><h4 style="margin:0 0 8px;color:#294c36">Bronnen</h4><ol style="font-size:12px;padding-left:20px;margin:0">'+list.map(source=>'<li style="margin:5px 0"><a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.title||source.url)+'</a></li>').join("")+'</ol></section>';
+}
+
+const CULTIVAR_AI_KEY_STORAGE='aa-cultivar-ai-key';
+$('cultivarAiKey').value=localStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||sessionStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||'';
+$('rememberCultivarAiKey').checked=!!localStorage.getItem(CULTIVAR_AI_KEY_STORAGE);
+$('cultivarAiKey').addEventListener('input',()=>{const key=$('cultivarAiKey').value.trim();if($('rememberCultivarAiKey').checked){if(key)localStorage.setItem(CULTIVAR_AI_KEY_STORAGE,key);else localStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);}else{if(key)sessionStorage.setItem(CULTIVAR_AI_KEY_STORAGE,key);else sessionStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);}});
+$('rememberCultivarAiKey').onchange=()=>{const key=$('cultivarAiKey').value.trim();if($('rememberCultivarAiKey').checked){if(key)localStorage.setItem(CULTIVAR_AI_KEY_STORAGE,key);sessionStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);}else{localStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);if(key)sessionStorage.setItem(CULTIVAR_AI_KEY_STORAGE,key);}};
+
+// Dagelijks Cloudflare Workers AI-verbruik. Alleen zichtbaar in de datamanager.
+const AI_USAGE_WORKER='https://acer-cultivar.aceratlas-maple-6e9.workers.dev';
+async function refreshAiUsage(){
+ const status=$('aiUsageStatus'),button=$('refreshAiUsage');
+ if(!status)return;
+ const key=localStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||sessionStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||'';
+ if(!key){status.textContent='Vul eerst de bestaande ATLAS_WORKER_KEY in bij “Nieuwe cultivar voorbereiden” om het verbruik te bekijken.';return;}
+ if(button)button.disabled=true;
+ status.textContent='Verbruik wordt opgehaald…';
+ try{
+  const res=await fetch(AI_USAGE_WORKER+'/usage',{method:'GET',headers:{'Authorization':'Bearer '+key},cache:'no-store'});
+  const payload=await res.json();
+  if(!res.ok||!payload.success)throw new Error(payload.error||('HTTP '+res.status));
+  const used=Number(payload.used_neurons||0),limit=Number(payload.daily_limit||10000);
+  const pct=Math.max(0,Math.min(100,Number(payload.percentage??(used/limit*100))));
+  $('aiUsageMain').textContent=used.toLocaleString('nl-NL')+' / '+limit.toLocaleString('nl-NL')+' neuronen';
+  $('aiUsageBar').style.width=Math.min(100,pct)+'%';
+  $('aiUsageBar').classList.toggle('warn',pct>=80&&pct<100);
+  $('aiUsageBar').classList.toggle('full',pct>=100);
+  $('aiUsagePercent').textContent=pct.toLocaleString('nl-NL',{maximumFractionDigits:1})+'% gebruikt';
+  $('aiUsageRemaining').textContent='Resterend: '+Number(payload.remaining_neurons||0).toLocaleString('nl-NL');
+  $('aiUsageReset').textContent='Reset: 00:00 UTC';
+  status.textContent='Bijgewerkt · '+(payload.date_utc||'vandaag UTC')+(payload.estimated?' · geschatte Analytics-waarde':'');
+ }catch(error){status.textContent='Verbruik niet beschikbaar: '+error.message;}
+ finally{if(button)button.disabled=false;}
+}
+$('refreshAiUsage')?.addEventListener('click',refreshAiUsage);
+refreshAiUsage();
+setInterval(refreshAiUsage,5*60*1000);
+
+$('clearCultivarAiKey').onclick=()=>{localStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);sessionStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);$('cultivarAiKey').value='';$('rememberCultivarAiKey').checked=false;$('newCultivarInfo').textContent='Cloudflare AI-sleutel uit deze browser verwijderd.';};
+let pendingAiResearch=null;
+function showAiResearchReview(result,existingId,name,currentRecord=null){
+ const fields=result.fields||{};
+ const labels={
+  accepted_name:'Botanische naam',species:'Soort',synonyms:'Synoniemen',plant_group:'Plantgroep',
+  selector_or_introducer:'Selecteur / introducteur',introduction_year:'Introductiejaar',
+  height:'Hoogte',width:'Breedte',growth_rate:'Groeisnelheid',
+  growth_habit:'Groeivorm',climate_zone:'Klimaatzone',description:'Korte beschrijving',
+  'seasons.spring':'Voorjaar','seasons.summer':'Zomer','seasons.autumn':'Herfst','seasons.winter':'Winter'
+ };
+ pendingAiResearch={result,existingId,name,labels,currentRecord};
+ let modal=document.getElementById('aiResearchReview');
+ if(!modal){
+  modal=document.createElement('div');modal.id='aiResearchReview';modal.className='flyout-backdrop';
+  modal.innerHTML='<section class="flyout-panel" role="dialog" aria-modal="true" aria-labelledby="aiResearchReviewTitle"><div class="flyout-head"><div><div class="eyebrow">AI-onderzoek</div><h3 id="aiResearchReviewTitle">Voorstellen controleren</h3></div><button type="button" class="flyout-close" id="aiResearchReviewClose" aria-label="Sluiten">×</button></div><p class="flyout-note">Controleer ieder voorstel. Alleen aangevinkte en door jou goedgekeurde velden worden in het lokale concept verwerkt. Er wordt niets automatisch gepubliceerd.</p><div id="aiResearchReviewFields"></div><div class="toolbar"><button type="button" class="primary" id="aiResearchApprove">Goedgekeurde gegevens toepassen</button><button type="button" id="aiResearchReject">Alles afwijzen</button></div><p class="flyout-note" id="aiResearchReviewStatus" role="status"></p></section>';
+  document.body.appendChild(modal);
+ }
+ const host=modal.querySelector('#aiResearchReviewFields');
+ host.innerHTML=Object.entries(labels).map(([key,label])=>{
+  const item=fields[key]||{value:null,status:'not_found'};
+  const val=item.value;
+  const valueText=Array.isArray(val)?val.join('\n'):val&&typeof val==='object'?(val.nl||val.en||JSON.stringify(val)):val??'';
+  const status=item.status==='confirmed'?'Bron gecontroleerd':item.status==='conflict'?'Bronnen spreken elkaar tegen':item.status==='check'?'Controleren':item.status==='unverified'?'Herkenning: bronbewijs niet bevestigd':'Niet gevonden';
+  const diagnostic=result.field_diagnostics?.[key]?.reason||'';
+  const source=item.source?.url?'<a href="'+esc(item.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.source.name||'Bron openen')+'</a>':'Geen bron gevonden';
+  const quote=item.quote?'<blockquote style="margin:6px 0;padding:8px 10px;background:#f3f6f2;border-left:3px solid #9caf9d;font-size:12px">'+esc(item.quote)+'</blockquote>':'';
+  const canApprove=!!valueText&&item.status!=='not_found';
+  const checkedByDefault=canApprove&&item.status!=='unverified'&&item.status!=='conflict';
+  return '<div class="detail-section" style="padding:12px 0"><div style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" data-ai-approve="'+esc(key)+'" '+(checkedByDefault?'checked':'')+' style="width:auto;margin-top:4px" '+(!canApprove?'disabled':'')+'><div style="flex:1;min-width:0"><b>'+esc(label)+'</b><div class="hint" style="margin:4px 0">'+status+' · '+source+'</div>'+(diagnostic?'<div class="hint" style="margin:2px 0 6px;color:#8a5b22">'+esc(diagnostic)+'</div>':'')+'<textarea data-ai-value="'+esc(key)+'" rows="2" style="width:100%" '+(!canApprove?'disabled':'')+'>'+esc(valueText)+'</textarea>'+quote+'</div></div></div>';
+ }).join('');
+ modal.classList.remove('hidden');
+ modal.querySelector('#aiResearchReviewClose').onclick=()=>{modal.classList.add('hidden');pendingAiResearch=null;};
+ modal.querySelector('#aiResearchReject').onclick=()=>{modal.classList.add('hidden');pendingAiResearch=null;};
+ modal.querySelector('#aiResearchApprove').onclick=async()=>{
+  if(!pendingAiResearch)return;
+  const {result,existingId,name}=pendingAiResearch;
+  const selectedValues={};
+  host.querySelectorAll('[data-ai-approve]:checked').forEach(box=>{
+   const key=box.dataset.aiApprove,el=host.querySelector('[data-ai-value="'+CSS.escape(key)+'"]');
+   if(el&&el.value.trim())selectedValues[key]=el.value.trim();
+  });
+  if(!Object.keys(selectedValues).length){modal.querySelector('#aiResearchReviewStatus').textContent='Er zijn geen velden geselecteerd.';return;}
+  if(!db||!Array.isArray(db.records)){modal.querySelector('#aiResearchReviewStatus').textContent='De database is niet geladen. Er is niets gewijzigd.';return;}
+  let liveRecord=existingId?db.records.find(x=>String(x.id)===String(existingId)):null;
+  if(existingId&&!liveRecord&&pendingAiResearch.currentRecord&&String(pendingAiResearch.currentRecord.id)===String(existingId)){
+   db.records.push(clone(pendingAiResearch.currentRecord));
+   liveRecord=db.records[db.records.length-1];
+  }
+  if(existingId&&!liveRecord){modal.querySelector('#aiResearchReviewStatus').textContent='Het cultivarrecord ontbreekt in het lokale concept. Laad de actuele database opnieuw; er is niets gewijzigd.';return;}
+  let target=liveRecord?clone(liveRecord):{id:'cultivar-'+normalizeCultivarMatch(name).replace(/\s+/g,'-')+'-'+Date.now(),name,synonyms:[],photos:[],sources:[]};
+  const setBilingual=(key,value)=>{target[key]=target[key]&&typeof target[key]==='object'?target[key]:{};target[key].nl=value;};
+  for(const [key,value] of Object.entries(selectedValues)){
+   if(key==='synonyms')target.synonyms=value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+   else if(key==='selector_or_introducer')setBilingual('selector_or_introducer',value);
+   else if(key==='height')target.growth={...(target.growth||{}),height:value};
+   else if(key==='width')target.growth={...(target.growth||{}),width:value};
+   else if(key==='growth_rate')target.growth={...(target.growth||{}),growth_rate:value};
+   else if(key==='climate_zone')target.site={...(target.site||{}),climate_zone:value};
+   else if(key.startsWith('seasons.'))target.seasonal_characteristics={...(target.seasonal_characteristics||{}),[key.split('.')[1]]:value};
+   else if(key==='description')setBilingual('traits',value);
+   else target[key]=value;
+  }
+  target.sources=[...(target.sources||[]),...(result.sources||[])].filter((x,i,a)=>x?.url&&a.findIndex(y=>y?.url===x.url)===i);
+  target.field_evidence={...(target.field_evidence||{}),...(result.fields||{})};
+  target.conflicts=[...(target.conflicts||[]),...(result.conflicts||[])];
+  target.last_checked=new Date().toISOString().slice(0,10);
+  target.research_status='reviewed';
+  target.review_needed=false;
+  if(liveRecord){const i=db.records.findIndex(x=>String(x.id)===String(existingId));db.records[i]=target;}
+  else db.records.push(target);
+  syncMeta();await saveLocalDraft(db);
+  $('draftInfo').textContent='Goedgekeurde AI-gegevens lokaal opgeslagen als concept. Publiceren gebeurt apart.';
+  $('status').textContent=Object.keys(selectedValues).length+' goedgekeurde velden toegepast. Er is nog niets online gepubliceerd.';
+  modal.classList.add('hidden');pendingAiResearch=null;
+  if(existingId){selected=existingId;renderEditor();$('detailStatus').textContent='Goedgekeurde onderzoeksgegevens staan in het lokale concept. Nog niet gepubliceerd.';}
+  else{$('newCultivarPanel').classList.add('hidden');$('newCultivarName').value='';select(target.id);}
+ };
+}
+async function runAiCultivarOneButton(name, existingId=null, sourceText='', sourceUrl=''){
+ const workerKey=$('cultivarAiKey')?.value.trim()||localStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||sessionStorage.getItem(CULTIVAR_AI_KEY_STORAGE)||'';
+ if(!name&&!sourceUrl)throw new Error('Cultivarnaam of productpagina-link ontbreekt.');
+ if(String(sourceText).trim()&&!String(sourceUrl).trim())throw new Error('De nieuwe onderzoeksworker gebruikt bronlinks en zoekt zelf binnen de ingestelde websites. Laat brontekst leeg en geef eventueel een bronlink op.');
+ if(!workerKey)throw new Error('De ATLAS_WORKER_KEY ontbreekt. Vul deze in bij Tokens en databaseback-ups.');
+ const button=existingId?$('aiUpdateCultivar'):$('fetchCultivarInfo');
+ let diagnosticStage='start';
+ const diag=$('cultivarAiDiagnostics');
+ const setDiag=(stage,detail='')=>{
+  diagnosticStage=stage;
+  const line=new Date().toLocaleTimeString()+' · '+stage+(detail?' · '+detail:'');
+  console.info('[Acer Atlas AI]',line);
+  if(diag){diag.style.display='block';diag.textContent+=(diag.textContent?'\n':'')+line;}
+  const info=$('newCultivarInfo');if(info)info.textContent='AI-diagnose: '+stage+(detail?' — '+detail:'');
+ };
+ if(diag)diag.textContent='';
+ const sourceDiag=$('cultivarAiSourceDiagnostics');if(sourceDiag){sourceDiag.style.display='none';sourceDiag.innerHTML='';}
+ setDiag('1/7 gestart','cultivar: '+name);
+ if(button){button.disabled=true;button.textContent='Onderzoek bezig…';}
+ showProcessing('AI-onderzoek gestart','De opgegeven productpagina wordt gelezen. Bij een nieuwe cultivar worden geen andere websites doorzocht.');
+ try{
+  if($('rememberCultivarAiKey')?.checked)localStorage.setItem(CULTIVAR_AI_KEY_STORAGE,workerKey);else sessionStorage.setItem(CULTIVAR_AI_KEY_STORAGE,workerKey);
+  setDiag('2/7 online database ophalen');
+  const liveResponse=await fetch('https://aceratlas.github.io/acer-atlas/cultivar-database.json?aiworker='+Date.now(),{cache:'no-store'});
+  if(!liveResponse.ok)throw new Error('Actuele online database niet bereikbaar (HTTP '+liveResponse.status+').');
+  const liveDb=await liveResponse.json();
+  if(!Array.isArray(liveDb.records))throw new Error('Online database bevat geen geldige records.');
+  const current=existingId?liveDb.records.find(x=>String(x.id)===String(existingId)):null;
+  if(existingId&&!current)throw new Error('Cultivar bestaat niet meer in de actuele online database.');
+  if(!existingId&&name&&liveDb.records.some(x=>x.name&&normalizeCultivarMatch(x.name)===normalizeCultivarMatch(name)))throw new Error('Deze cultivar staat al in de online database. Open het bestaande record.');
+  const saved=JSON.parse(localStorage.getItem(AI_SOURCE_SETTINGS_KEY)||'{}');
+  const sourceConfig=Array.isArray(saved.sources)?saved.sources:[];
+  const hasActiveCustom=sourceConfig.some(x=>x&&x.active&&x.url&&x.name);
+  const configured=hasActiveCustom?sourceConfig:DEFAULT_AI_SOURCES;
+  const sources=[{name:'Plantentuin Esveld',url:'https://www.esveld.nl/',active:true,priority:1},...configured.filter(x=>x&&x.active&&x.url&&x.name).slice(0,9)];
+  if(existingId)renderAiSourceDiagnostics(sources,null);else{if(sourceDiag){sourceDiag.style.display='none';sourceDiag.innerHTML='';}}
+  setDiag('3/7 verzoek naar Cloudflare Worker',existingId?'bestaande cultivar · aanvullende bronnenonderzoek':'nieuwe cultivar · alleen productpagina-link');
+  const requestStarted=Date.now();
+  const secondarySourceUrl=existingId?'':String($('cultivarSourceUrl2')?.value||'').trim();
+  const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,source_url_2:secondarySourceUrl||undefined,google_search_text:existingId?'':String($('cultivarGoogleSearchText')?.value||'').trim()||undefined,sources,existing_record:current||undefined})});
+  setDiag('4/7 Worker antwoord ontvangen','HTTP '+response.status+' · '+(Date.now()-requestStarted)+' ms · content-type '+(response.headers.get('content-type')||'onbekend'));
+  const raw=await response.text();
+  setDiag('5/7 antwoord uitlezen','HTTP '+response.status+' · '+raw.length+' tekens');
+  let payload;try{payload=JSON.parse(raw);}catch{console.error('[Acer Atlas AI] Ongeldige JSON-response:',raw.slice(0,1200));throw new Error('Worker gaf geen geldige JSON terug (HTTP '+response.status+'). Eerste 300 tekens: '+raw.slice(0,300));}
+  if(!response.ok||payload.success!==true)throw new Error(payload.error||'AI-onderzoek mislukt (HTTP '+response.status+').');
+  const researchResult=payload.result&&typeof payload.result==='object'?payload.result:payload.data&&typeof payload.data==='object'?payload.data:payload;
+  if(payload.not_found||researchResult.not_found){
+   renderAiSourceDiagnostics(sources,payload);
+   setDiag('6/7 Worker meldt geen resultaat',payload.message||researchResult.message||'not_found');
+   $('newCultivarPanel').classList.remove('hidden');
+   $('newCultivarInfo').textContent=(payload.message||researchResult.message||'Cultivar niet gevonden op de ingestelde websites.')+' Controleer de naam of geef een directe bronlink op. Er is niets aan de database toegevoegd.';
+   return {not_found:true};
+  }
+  if(!researchResult.fields||typeof researchResult.fields!=='object')throw new Error('Workerresultaat bevat geen veldvoorstellen. Response-velden: '+Object.keys(researchResult||{}).join(', ')+'. Er is niets aan de database toegevoegd.');
+  renderAiSourceDiagnostics(sources,payload);
+  const fieldKeys=Object.keys(researchResult.fields);
+  const populated=fieldKeys.filter(k=>researchResult.fields[k]&&researchResult.fields[k].value!==null&&researchResult.fields[k].value!=='');
+  setDiag('6/7 veldvoorstellen gecontroleerd',fieldKeys.length+' velden · '+populated.length+' gevuld');
+  console.info('[Acer Atlas AI] Veldstatussen:',Object.fromEntries(fieldKeys.map(k=>[k,researchResult.fields[k]?.status||'geen status'])));
+  if(!populated.length)throw new Error('Worker gaf wel een fields-object terug, maar alle veldwaarden zijn leeg. Controleer de Worker-uitvoer.');
+  setDiag('7/7 beoordelingsvenster openen');
+  hideProcessing();
+  const detectedName=String(name||researchResult.name||researchResult.cultivar_name||researchResult.fields.accepted_name?.value||'').trim();
+  if(!existingId&&!detectedName)throw new Error('De Worker heeft geen cultivarnaam uit de productpagina teruggegeven. Controleer de productlink of Worker-uitvoer.');
+  if(!existingId&&liveDb.records.some(x=>x.name&&normalizeCultivarMatch(x.name)===normalizeCultivarMatch(detectedName)))throw new Error('De herkende cultivarnaam ('+detectedName+') staat al in de online database. Open het bestaande record.');
+  showAiResearchReview(researchResult,existingId,detectedName,current||null);
+  $('newCultivarInfo').textContent='Onderzoek afgerond. Controleer de voorgestelde gegevens in het beoordelingsvenster. Er wordt pas iets toegevoegd nadat je gegevens goedkeurt.';
+  return {review_required:true,fields:researchResult.fields};
+ }catch(error){
+  setDiag('AFGEBROKEN bij '+diagnosticStage,error?.message||String(error));
+  console.error('[Acer Atlas AI] Onderzoek afgebroken bij '+diagnosticStage,error);
+  throw error;
+ }finally{hideProcessing();if(button){button.disabled=false;button.textContent='AI-worker uitvoeren';}}
+}
+$('fetchCultivarInfo').onclick=async()=>{
+ const sourceText='';
+ const sourceUrl=$('cultivarSourceUrl').value.trim();
+ const name=updateCultivarNameFromProductLink();
+ if(!sourceUrl){$('newCultivarInfo').textContent='Plak eerst de rechtstreekse productpagina-link.';return;}
+
+ try{await runAiCultivarOneButton(name,null,sourceText,sourceUrl);}catch(e){
+  $('newCultivarPanel').classList.remove('hidden');
+  $('newCultivarInfo').textContent='AI-worker niet voltooid: '+(e?.message||'Onbekende fout')+'. Het invoervenster blijft open; er is niets aan de database toegevoegd.';
+  $('status').textContent='Nieuw cultivaronderzoek mislukt. Controleer de melding bij Nieuwe cultivar.';
+ }
+};
+$('saveDraft').onclick=async()=>{if(!db)return;try{await saveLocalDraft(db);$('draftInfo').textContent='Concept opgeslagen op '+new Date().toLocaleString();$('status').textContent='Concept lokaal opgeslagen in deze browser. Dit is geen cloudback-up en publiceert niets.';}catch(e){alert('Concept opslaan mislukt: '+e.message);}};
+$('export').onclick=exportDatabase;
+
+function bytesToBase64(bytes){let binary='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(binary);}
+function readDatabaseVersion(data){
+ const candidates=[data?.version,data?.database_version,data?.meta?.version,data?.metadata?.version];
+ for(const value of candidates){const m=String(value??'').trim().replace(/^v/i,'').match(/^(\d+)\.(\d+)\.(\d+)$/);if(m)return {value:m[0],parts:m};}
+ throw new Error('De database bevat geen geldige versie in het formaat x.y.z. Er is niets geüpload.');
+}
+function nextDatabaseVersion(data){
+ const current=readDatabaseVersion(data),m=current.parts;
+ return m[1]+'.'+m[2]+'.'+(Number(m[3])+1);
+}
+$('githubToken').value=localStorage.getItem('aa-github-token')||sessionStorage.getItem('aa-github-token')||'';
+$('rememberGithubToken').checked=!!localStorage.getItem('aa-github-token');
+const PHOTO_API_BASE='https://pi.aceratlas-maple-6e9.workers.dev';
+$('photoApiToken').value=localStorage.getItem('aa-photo-api-token')||sessionStorage.getItem('aa-photo-api-token')||'';
+$('rememberPhotoApiToken').checked=!!localStorage.getItem('aa-photo-api-token');
+$('photoApiToken').addEventListener('input',()=>{const t=$('photoApiToken').value.trim();if($('rememberPhotoApiToken').checked){if(t)localStorage.setItem('aa-photo-api-token',t);else localStorage.removeItem('aa-photo-api-token');}else sessionStorage.setItem('aa-photo-api-token',t);});
+$('rememberPhotoApiToken').onchange=()=>{const t=$('photoApiToken').value.trim();if($('rememberPhotoApiToken').checked){if(t)localStorage.setItem('aa-photo-api-token',t);}else localStorage.removeItem('aa-photo-api-token');};
+$('clearPhotoApiToken').onclick=()=>{localStorage.removeItem('aa-photo-api-token');sessionStorage.removeItem('aa-photo-api-token');$('photoApiToken').value='';$('rememberPhotoApiToken').checked=false;$('uploadInfo').textContent='Cloudflare-fototoken uit deze browser verwijderd.';};
+async function uploadDataPhotosToR2(data,token){
+ const photos=data.records.flatMap(record=>(record.photos||[]).map((photo,index)=>({record,photo,index})).filter(x=>typeof x.photo.url==='string'&&x.photo.url.startsWith('data:')));
+ if(!photos.length)return {uploaded:0,kept:0};
+ if(!token)throw new Error('Vul eerst de Foto-API-token van Cloudflare in. De nieuwe foto staat nog alleen in het lokale concept.');
+ let uploaded=0,kept=0;
+ for(const item of photos){
+  const {record,photo,index}=item;
+  const blob=await (await fetch(photo.url)).blob();
+  const type=blob.type||photo.url.slice(5,photo.url.indexOf(';'));
+  if(!['image/webp','image/jpeg','image/png'].includes(type)){kept++;continue;}
+  const ext=type==='image/jpeg'?'jpg':type==='image/png'?'png':'webp';
+  const slug=String(record.id||record.name||'cultivar').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'cultivar';
+  const key='cultivars/'+slug+'/'+Date.now()+'-'+(index+1)+'.'+ext;
+  const response=await fetch(PHOTO_API_BASE+'/upload/'+key,{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':type},body:blob});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.success)throw new Error('Foto upload mislukt voor '+(record.name||slug)+': '+(result.error||response.status));
+  photo.url=PHOTO_API_BASE+'/photo/'+key;
+  uploaded++;
+ }
+ return {uploaded,kept};
+}
+
+$('clearGithubToken').onclick=()=>{localStorage.removeItem('aa-github-token');sessionStorage.removeItem('aa-github-token');$('githubToken').value='';$('rememberGithubToken').checked=false;$('uploadInfo').textContent='Token uit deze browser verwijderd.';};
+$('rememberGithubToken').onchange=()=>{if($('rememberGithubToken').checked){const t=$('githubToken').value.trim();if(t)localStorage.setItem('aa-github-token',t);}else localStorage.removeItem('aa-github-token');};
+
+const BACKUP_PATHS=['database-backups/backup-1.json','database-backups/backup-2.json','database-backups/backup-3.json','database-backups/backup-4.json','database-backups/backup-5.json'];
+function githubHeaders(token){return {'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};}
+async function githubSha(path,token){
+ const res=await fetch('https://api.github.com/repos/aceratlas/acer-atlas/contents/'+path+'?ref=main',{headers:githubHeaders(token)});
+ if(res.status===404)return null;
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error(data.message||'GitHub kon '+path+' niet controleren.');
+ return data.sha||null;
+}
+async function githubRaw(path){
+ const res=await fetch('https://raw.githubusercontent.com/aceratlas/acer-atlas/main/'+path+'?ts='+Date.now(),{cache:'no-store'});
+ if(res.status===404)return null;
+ if(!res.ok)throw new Error('Back-upbestand niet leesbaar: '+path+' ('+res.status+').');
+ return await res.text();
+}
+async function githubWrite(path,content,message,token){
+ const sha=await githubSha(path,token);
+ const encoded=bytesToBase64(new TextEncoder().encode(content));
+ const res=await fetch('https://api.github.com/repos/aceratlas/acer-atlas/contents/'+path,{method:'PUT',headers:githubHeaders(token),body:JSON.stringify({message,content:encoded,branch:'main',...(sha?{sha}:{})})});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error(data.message||'GitHub kon back-up niet opslaan: '+path);
+ return data;
+}
+async function rotateDatabaseBackups(token){
+ const live=await fetch('./cultivar-database.json?backup='+Date.now(),{cache:'no-store'});
+ if(!live.ok)throw new Error('De huidige online database kon niet worden gelezen; er is niets gepubliceerd.');
+ const liveText=await live.text();
+ const liveDb=JSON.parse(liveText);
+ const liveVersion=readDatabaseVersion(liveDb).value;
+ const existing=[];
+ for(const path of BACKUP_PATHS){const raw=await githubRaw(path);if(raw)existing.push(raw);}
+ const unique=new Map();
+ for(const raw of [liveText,...existing]){
+  const version=readDatabaseVersion(JSON.parse(raw)).value;
+  if(!unique.has(version))unique.set(version,raw);
+ }
+ const compare=(a,b)=>{
+  const aa=a.split('.').map(Number),bb=b.split('.').map(Number);
+  for(let i=0;i<Math.max(aa.length,bb.length);i++){const d=(bb[i]||0)-(aa[i]||0);if(d)return d;}
+  return 0;
+ };
+ const snapshots=[...unique.entries()].sort((a,b)=>compare(a[0],b[0])).slice(0,3);
+ for(let i=0;i<snapshots.length;i++){
+  await githubWrite(BACKUP_PATHS[i],snapshots[i][1],'Acer Atlas database back-up v'+snapshots[i][0]+' (positie '+(i+1)+')',token);
+ }
+ return {version:liveVersion,count:snapshots.length};
+}
+async function refreshBackupList(){
+ const sel=$('backupSelect');sel.innerHTML='<option value="">Back-ups laden…</option>';
+ const overview=$('backupOverview');if(overview)overview.textContent='Back-ups worden opgehaald uit GitHub…';
+ try{
+  const entries=[];
+  for(let i=0;i<5;i++){
+   const raw=await githubRaw(BACKUP_PATHS[i]);
+   if(raw){const data=JSON.parse(raw);entries.push({path:BACKUP_PATHS[i],version:readDatabaseVersion(data).value,index:i+1});}
+  }
+  sel.innerHTML=entries.length?'<option value="">Selecteer een back-up…</option>':'<option value="">Nog geen back-ups beschikbaar</option>';
+  for(const e of entries){const o=document.createElement('option');o.value=e.path;o.textContent='Back-up '+e.index+' · database v'+e.version;sel.appendChild(o);}
+  const summary=entries.length?entries.map(e=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 10px;margin:6px 0;background:#f0f5f0;border-radius:8px"><strong>Back-up '+e.index+'</strong><span>Database v'+e.version+'</span><code>'+e.path+'</code></div>').join(''):'Er zijn nog geen back-ups gevonden.';
+  if(overview)overview.innerHTML=summary;
+  $('backupInfo').textContent=entries.length+' van maximaal 5 back-ups beschikbaar. Opgeslagen in GitHub.';
+ }catch(e){sel.innerHTML='<option value="">Back-ups niet beschikbaar</option>';$('backupInfo').textContent='Back-ups laden mislukt: '+e.message;if(overview)overview.textContent='Back-ups laden mislukt: '+e.message;}
+}
+$('refreshBackups').onclick=refreshBackupList;
+$('createBackup').onclick=async()=>{
+ const btn=$('createBackup');
+ const token=$('githubToken').value.trim()||localStorage.getItem('aa-github-token')||sessionStorage.getItem('aa-github-token');
+ if(!token){alert('Voer eerst je GitHub-token in om een back-up op te slaan.');return;}
+ btn.disabled=true;btn.textContent='Back-up maken…';
+ $('backupInfo').textContent='De huidige online database wordt veiliggesteld…';
+ try{
+  const result=await rotateDatabaseBackups(token);
+  $('backupInfo').textContent='Back-up gemaakt van online database v'+result.version+'. '+result.count+' van maximaal 5 back-upversies veiliggesteld.';
+  await refreshBackupList();
+  alert('Back-up gemaakt van database v'+result.version+'.');
+ }catch(e){
+  $('backupInfo').textContent='Back-up maken mislukt: '+e.message;
+  alert('Back-up maken mislukt: '+e.message);
+ }finally{btn.disabled=false;btn.textContent='Back-up maken';}
+};
+$('refreshBackupsVisible').onclick=refreshBackupList;
+let restorePublishPending=false;
+$('restoreBackup').onclick=async()=>{
+ const path=$('backupSelect').value;
+ if(!path)return alert('Selecteer eerst een beschikbare back-up.');
+ const token=$('githubToken').value.trim()||localStorage.getItem('aa-github-token')||sessionStorage.getItem('aa-github-token');
+ if(!token)return alert('Voer eerst je GitHub-token in.');
+ const btn=$('restoreBackup');btn.disabled=true;
+ try{
+  const raw=await githubRaw(path);if(!raw)throw new Error('De geselecteerde back-up bestaat niet meer.');
+  const restored=JSON.parse(raw);const backupVersion=readDatabaseVersion(restored).value;
+  if(!Array.isArray(restored.records)||!restored.records.length)throw new Error('De back-up bevat geen geldige cultivargegevens.');
+  const liveResponse=await fetch('./cultivar-database.json?restorecheck='+Date.now(),{cache:'no-store'});
+  if(!liveResponse.ok)throw new Error('De huidige online database kon niet worden gecontroleerd. Er is niets hersteld.');
+  const liveDatabase=await liveResponse.json();
+  const liveVersion=readDatabaseVersion(liveDatabase).value;
+  const publishVersion=nextDatabaseVersion(liveDatabase);
+  if(!confirm('Back-up v'+backupVersion+' herstellen als nieuwe database v'+publishVersion+'? De huidige online database v'+liveVersion+' wordt eerst veiliggesteld. De back-up wordt dus niet onder een oud of dubbel versienummer gepubliceerd.'))return;
+  restored.version=publishVersion;
+  db=restored;syncMeta();await saveLocalDraft(db);
+  $('backupInfo').textContent='Back-up v'+backupVersion+' geladen. Wordt als nieuwe database v'+publishVersion+' gepubliceerd…';
+  restorePublishPending=true;
+  $('uploadGithub').click();
+ }catch(e){restorePublishPending=false;alert('Herstellen mislukt: '+e.message);$('backupInfo').textContent='Herstellen mislukt: '+e.message;}
+ finally{btn.disabled=false;}
+};
+
+$('uploadGithub').onclick=async()=>{
+ if(!db)return alert('Laad eerst de database.');
+ const isRestore=restorePublishPending;restorePublishPending=false;
+ const token=$('githubToken').value.trim()||localStorage.getItem('aa-github-token')||sessionStorage.getItem('aa-github-token');
+ if(!token){alert('Voer eerst je GitHub-token in.');$('githubToken').focus();return;}
+ if(!isRestore&&!confirm('De volledige database wordt naar GitHub geüpload. GitHub controleert het bestand, maakt eerst een back-up van de huidige database en publiceert daarna de nieuwe versie. Doorgaan?'))return;
+ const btn=$('uploadGithub');btn.disabled=true;btn.textContent='Bezig met uploaden…';
+ try{
+  if($('rememberGithubToken').checked)localStorage.setItem('aa-github-token',token);else{localStorage.removeItem('aa-github-token');sessionStorage.setItem('aa-github-token',token);}
+  if(!$('flyoutBackdrop').classList.contains('hidden'))captureFlyoutValues();
+  syncMeta();const uploadDb=clone(db);const currentVersion=readDatabaseVersion(uploadDb).value;if(!isRestore)uploadDb.version=nextDatabaseVersion(uploadDb);const photoToken=$('photoApiToken').value.trim()||localStorage.getItem('aa-photo-api-token')||sessionStorage.getItem('aa-photo-api-token')||'';if(photoToken){sessionStorage.setItem('aa-photo-api-token',photoToken);if($('rememberPhotoApiToken').checked)localStorage.setItem('aa-photo-api-token',photoToken);else localStorage.removeItem('aa-photo-api-token');}const photoResult=$('uploadPhotosToCloudflare').checked?await uploadDataPhotosToR2(uploadDb,photoToken):{uploaded:0,kept:0,skipped:true};
+  const backupResult=await rotateDatabaseBackups(token);
+  $('backupInfo').textContent='Back-up gemaakt van online database v'+backupResult.version+'. '+backupResult.count+' van maximaal 5 versies veiliggesteld.';
+  const raw=JSON.stringify(uploadDb);
+  const bytes=new TextEncoder().encode(raw);
+  const encoded=bytesToBase64(bytes);
+  const path='incoming/cultivar-database.json';
+  const headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
+  const get=await fetch('https://api.github.com/repos/aceratlas/acer-atlas/contents/'+path,{headers});
+  let sha=null;if(get.ok){const current=await get.json();sha=current.sha;}else if(get.status!==404){const err=await get.json().catch(()=>({}));throw new Error(err.message||'GitHub kon de bestaande upload niet controleren.');}
+  const put=await fetch('https://api.github.com/repos/aceratlas/acer-atlas/contents/'+path,{method:'PUT',headers,body:JSON.stringify({message:'Upload Acer Atlas database v'+uploadDb.version,content:encoded,branch:'main',...(sha?{sha}:{})})});
+  const result=await put.json().catch(()=>({}));
+  if(!put.ok)throw new Error(result.message||'GitHub heeft de upload geweigerd ('+put.status+').');
+  db=uploadDb;syncMeta();try{await saveLocalDraft(db);}catch(draftError){$('draftInfo').textContent='Publicatie is ontvangen, maar het lokale concept kon niet worden bijgewerkt: '+draftError.message;}
+  $('uploadInfo').textContent=isRestore?'Herstel ontvangen door GitHub: back-upinhoud gepubliceerd als database v'+uploadDb.version+'. '+(photoResult.skipped?'Foto-upload overgeslagen; fotoverwijzingen ongewijzigd':photoResult.uploaded+' foto(’s) naar R2 geüpload'+(photoResult.kept?'; '+photoResult.kept+' niet-ondersteunde foto(’s) blijven in de JSON':''))+'. Commit: '+(result.commit?.sha||'aangemaakt')+'.':'Upload ontvangen door GitHub. Database v'+currentVersion+' → v'+uploadDb.version+' wordt nu automatisch gevalideerd en gepubliceerd. '+(photoResult.skipped?'Foto-upload overgeslagen; fotoverwijzingen ongewijzigd':photoResult.uploaded+' foto(’s) naar R2 geüpload'+(photoResult.kept?'; '+photoResult.kept+' niet-ondersteunde foto(’s) blijven in de JSON':''))+'. Commit: '+(result.commit?.sha||'aangemaakt')+'.';
+  $('status').textContent='Upload naar incoming geslaagd. GitHub Actions voert nu de validatie en publicatie uit.';
+ }catch(e){$('uploadInfo').textContent='Upload mislukt: '+e.message;alert('Upload mislukt: '+e.message);}
+ finally{btn.disabled=false;btn.textContent='Database publiceren';}
+};
+
+$('review').onclick=()=>{if(!db)return;syncMeta();const issues=[],ids=new Set();db.records.forEach((r,i)=>{if(!r.name?.trim())issues.push(`Record ${i+1}: naam ontbreekt`);if(ids.has(r.id))issues.push(`Dubbel ID: ${r.id}`);ids.add(r.id);(r.photos||[]).forEach((p,j)=>{if(!p.url?.trim())issues.push(`${r.name}: foto ${j+1} heeft geen URL`);});});$('status').innerHTML=issues.length?`<b class="danger">Controle: ${issues.length} aandachtspunt(en)</b><br>${issues.slice(0,30).map(esc).join('<br>')}`:`<b>Controle geslaagd.</b><br>${db.records.length} cultivars · ${db.photo_count} foto’s · geen lege namen of dubbele ID’s gevonden.<br>Dit is nog geen publicatie.`;};
+$('rawToggle').onclick=()=>{$('rawWrap').classList.toggle('hidden');$('raw').value=db?JSON.stringify(db,null,2):'';};
+$('applyRaw').onclick=()=>{try{load(JSON.parse($('raw').value));$('rawWrap').classList.add('hidden');}catch(e){alert('Ongeldige JSON: '+e.message);}};
+$('apply').onclick=()=>{try{captureFlyoutValues();}catch(e){alert(e.message);return;}syncMeta();closeFlyout();renderEditor();$('status').textContent='Wijzigingen toegepast in het concept. Klik op Opslaan om ze naar de centrale database te publiceren.';};
+$('cancelFlyout').onclick=closeFlyout;$('flyoutClose').onclick=closeFlyout;
+$('flyoutBackdrop').addEventListener('mousedown',e=>{if(e.target===$('flyoutBackdrop'))closeFlyout();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
+(async()=>{
+ try{await loadLiveDatabase();}catch(e){$('status').textContent='Live database kon niet automatisch worden geladen. Open cultivar-database.json handmatig. '+e.message;}
+ try{
+  const liveDb=db;
+  const draft=await readLocalDraft();
+  if(draft&&Array.isArray(draft.records)&&draft.records.length>0){
+   const liveParts=readDatabaseVersion(liveDb).parts, draftParts=readDatabaseVersion(draft).parts;
+   const liveNum=liveParts.slice(1).reduce((n,v)=>n*1000+Number(v),Number(liveParts[1]));
+   const draftNum=draftParts.slice(1).reduce((n,v)=>n*1000+Number(v),Number(draftParts[1]));
+   if(draftNum>=liveNum){
+    load(draft);
+    $('draftInfo').textContent='Lokaal concept v'+readDatabaseVersion(draft).value+' geladen. '+(draftNum===liveNum?'Dit concept heeft dezelfde databaseversie als online; eventuele lokale wijzigingen blijven behouden.':'Dit concept is nieuwer dan de online database en is daarom behouden.');
+   }else{
+    $('draftInfo').textContent='Online database v'+readDatabaseVersion(liveDb).value+' is nieuwer dan het lokale concept v'+readDatabaseVersion(draft).value+'. De manager gebruikt de nieuwste online database; het oudere concept is niet overschreven.';
+   }
+  }else{
+   const legacy=localStorage.getItem('aa-db-manager-draft');
+   if(legacy){try{const parsed=JSON.parse(legacy);if(parsed&&Array.isArray(parsed.records)&&parsed.records.length>0){await saveLocalDraft(parsed);localStorage.removeItem('aa-db-manager-draft');$('draftInfo').textContent='Oud lokaal concept veilig overgezet naar browseropslag. De online database blijft actief.';}else{$('draftInfo').textContent='Leeg oud lokaal concept genegeerd; online database blijft actief.';localStorage.removeItem('aa-db-manager-draft');}}catch(e){$('draftInfo').textContent='Oud lokaal concept kon niet worden overgezet: '+e.message;}}
+  }
+ }catch(e){$('draftInfo').textContent='Lokaal concept kon niet worden gecontroleerd: '+e.message;}
+  try{await refreshBackupList();}catch(e){}
+ restoreManagerState();
+})();
+</script></body></html>
