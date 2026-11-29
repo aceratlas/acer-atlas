@@ -164,17 +164,17 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   </div>
   <div id="newCultivarPanel" class="tool-card hidden" style="margin-top:14px;padding:16px">
    <b>Nieuwe cultivar voorbereiden</b>
-   <p class="hint" style="margin-top:8px">Vul de cultivarnaam in en lever zelf de informatie aan: plak tekst óf geef één bronlink op. De Worker zoekt zelf binnen de ingestelde websites.</p>
+   <p class="hint" style="margin-top:8px">Vul de cultivarnaam in. De Worker zoekt via Brave Search binnen de ingestelde websites.</p>
    <label for="newCultivarName">Cultivarnaam (verplicht)</label><input id="newCultivarName" placeholder="Bijv. Acer palmatum Sango-kaku" autocomplete="off">
-   <label for="cultivarSourceText">Optie 1 · Brontekst plakken</label>
-   <textarea id="cultivarSourceText" rows="8" placeholder="Plak hier de cultivar-informatie uit bijvoorbeeld Google of Esveld…"></textarea>
+   <label for="cultivarSourceText">Brontekst plakken is niet nodig</label>
+   <p class="hint">De Worker zoekt zelf via Brave Search binnen uitsluitend de ingestelde websites. Gebruik alleen de URL hieronder als een productpagina niet wordt gevonden.</p>
    <div class="hint">Een extra bronlink is optioneel. De Worker doorzoekt daarnaast altijd de ingestelde websites.</div>
    <label for="cultivarSourceUrl">Optie 2 · Eén bronlink</label>
    <input id="cultivarSourceUrl" type="url" placeholder="https://www.esveld.nl/…">
    <div id="newCultivarLinks" class="hidden" aria-hidden="true"></div><button id="addCultivarLink" type="button" class="hidden" aria-hidden="true" tabindex="-1">Verborgen compatibiliteit</button>
 
    <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
-   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in. Een extra bronlink is optioneel; de Worker zoekt zelf binnen de ingestelde websites. Je controleert ieder voorstel voordat het in het concept komt.</div>
+   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in. De Worker doorzoekt eerst Esveld en daarna de overige ingestelde websites. Je controleert ieder voorstel voordat het in het concept komt.</div>
   </div>
   <div class="toolbar"
   </div>
@@ -857,6 +857,7 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,sources,existing_record:current||undefined})});
   const raw=await response.text();let payload;try{payload=JSON.parse(raw);}catch{throw new Error('Worker gaf geen geldige JSON terug (HTTP '+response.status+').');}
   if(!response.ok||payload.success!==true)throw new Error(payload.error||'AI-onderzoek mislukt (HTTP '+response.status+').');
+  if(payload.not_found){$('newCultivarInfo').textContent=payload.message+' Controleer de URL en start het onderzoek opnieuw.';return {not_found:true};}
   if(!payload.fields||typeof payload.fields!=='object')throw new Error('Workerresultaat bevat geen veldvoorstellen.');
   hideProcessing();showAiResearchReview(payload,existingId,name,current||null);
   return {review_required:true,fields:payload.fields};
@@ -864,10 +865,10 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
 }
 $('fetchCultivarInfo').onclick=async()=>{
  const name=$('newCultivarName').value.trim();
- const sourceText=$('cultivarSourceText').value.trim();
+ const sourceText='';
  const sourceUrl=$('cultivarSourceUrl').value.trim();
  if(!name){$('newCultivarInfo').textContent='Vul eerst de cultivarnaam in.';return;}
- if(sourceText&&sourceUrl){$('newCultivarInfo').textContent='Gebruik maximaal één extra bronlink. De worker zoekt zelf in de ingestelde websites; brontekst plakken is niet nodig.';return;}
+ if(sourceText){$('newCultivarInfo').textContent='Plak geen brontekst; de Worker haalt gegevens rechtstreeks van de ingestelde websites.';return;}
  try{await runAiCultivarOneButton(name,null,sourceText,sourceUrl);}catch(e){$('newCultivarInfo').textContent='AI-worker niet voltooid: '+e.message;}
 };
 $('saveDraft').onclick=async()=>{if(!db)return;try{await saveLocalDraft(db);$('draftInfo').textContent='Concept opgeslagen op '+new Date().toLocaleString();$('status').textContent='Concept lokaal opgeslagen in deze browser. Dit is geen cloudback-up en publiceert niets.';}catch(e){alert('Concept opslaan mislukt: '+e.message);}};
