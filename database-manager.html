@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.68"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.68</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.69"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.69</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.68</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.69</span></div>
  </div>
 </header>
 <main class="page">
@@ -163,18 +163,16 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    <button class="primary" id="add">+ Nieuwe cultivar</button>
   </div>
   <div id="newCultivarPanel" class="tool-card hidden" style="margin-top:14px;padding:16px">
-   <b>Nieuwe cultivar voorbereiden</b>
-   <p class="hint" style="margin-top:8px">Vul de cultivarnaam in. De Worker zoekt via Brave Search binnen de ingestelde websites.</p>
-   <label for="newCultivarName">Cultivarnaam (verplicht)</label><input id="newCultivarName" placeholder="Bijv. Acer palmatum Sango-kaku" autocomplete="off">
-   <label for="cultivarSourceText">Brontekst plakken is niet nodig</label>
-   <p class="hint">De Worker zoekt zelf via Brave Search binnen uitsluitend de ingestelde websites. Gebruik alleen de URL hieronder als een productpagina niet wordt gevonden.</p>
-   <div class="hint">Een extra bronlink is optioneel. De Worker doorzoekt daarnaast altijd de ingestelde websites.</div>
-   <label for="cultivarSourceUrl">Optie 2 · Eén bronlink</label>
-   <input id="cultivarSourceUrl" type="url" placeholder="https://www.esveld.nl/…">
+   <b>Nieuwe cultivar toevoegen</b>
+   <p class="hint" style="margin-top:8px">Plak de rechtstreekse productpagina-link. Acer Atlas haalt de cultivarnaam uit de URL en gebruikt de link als eerste onderzoeksbron. Je hoeft geen cultivarnaam apart in te voeren.</p>
+   <label for="cultivarSourceUrl">Productpagina-link (verplicht)</label>
+   <input id="cultivarSourceUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://www.esveld.nl/…">
+   <div id="detectedCultivarName" class="hint" role="status" aria-live="polite">De cultivarnaam verschijnt hier zodra je een productlink invoert.</div>
+   <input id="newCultivarName" type="hidden" value="">
    <div id="newCultivarLinks" class="hidden" aria-hidden="true"></div><button id="addCultivarLink" type="button" class="hidden" aria-hidden="true" tabindex="-1">Verborgen compatibiliteit</button>
 
    <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
-   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in. De Worker doorzoekt eerst Esveld en daarna de overige ingestelde websites. Je controleert ieder voorstel voordat het in het concept komt.</div>
+   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Geef een rechtstreekse productpagina-link op. De naam wordt uit de link afgeleid; daarna controleert de Worker de andere ingestelde bronnen. Je keurt alle voorstellen goed voordat ze in het concept komen.</div>
    <pre id="cultivarAiDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f2;border:1px solid #cbd8ca;border-radius:10px;padding:10px;margin-top:10px"></pre>
    <div id="cultivarAiSourceDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;background:#fff;border:1px solid #dce4dc;border-radius:10px;padding:10px;margin-top:8px"></div>
   </div>
@@ -557,23 +555,26 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))close
 $('backBtn').onclick=backToSearch;
 function cultivarNameFromUrl(value){
  try{
-  const url=new URL(value);const parts=decodeURIComponent(url.pathname).split('/').filter(Boolean);
-  let slug=(parts[parts.length-1]||'').replace(/\.(html?|php)$/i,'').replace(/[-_]+/g,' ').trim();
-  slug=slug.replace(/^acer\s+(palmatum|shirasawanum|japonicum|circinatum|pensylvanicum|rubrum|griseum|buergerianum)\s+/i,'');
-  slug=slug.replace(/^acer\s+/i,'').replace(/\b(product|products|shop|buy)\b/gi,'').trim();
-  if(!slug)return '';
+  const url=new URL(value);if(!/^https?:$/.test(url.protocol))return '';
+  const parts=decodeURIComponent(url.pathname).split('/').filter(Boolean);
+  let slug=(parts[parts.length-1]||'').replace(/\.(html?|php|aspx?)$/i,'').replace(/[-_+]+/g,' ').replace(/\s+/g,' ').trim();
+  slug=slug.replace(/^(?:acer\s+)?(?:palmatum|shirasawanum|japonicum|circinatum|pensylvanicum|rubrum|griseum|buergerianum)\s+/i,'');
+  slug=slug.replace(/^(?:acer\s+)?/i,'').replace(/\b(?:product|products|shop|buy|item|details)\b/gi,'').trim();
+  if(!slug||/^(?:product|products|shop|catalog|category|index|default)$/i.test(slug))return '';
   return slug.split(/\s+/).map(word=>word.charAt(0).toLocaleUpperCase('nl')+word.slice(1)).join(' ');
  }catch(e){return '';}
 }
-function updateCultivarNameFromFirstLink(){
- const first=$('newCultivarLinks').querySelector('.cultivar-source-url');
- const name=cultivarNameFromUrl(first?.value||'');
- const field=$('newCultivarName');
- if(name&&!field.dataset.manual)field.value=name;
+function updateCultivarNameFromProductLink(){
+ const url=$('cultivarSourceUrl')?.value.trim()||'';
+ const name=cultivarNameFromUrl(url);
+ $('newCultivarName').value=name;
+ const preview=$('detectedCultivarName');
+ if(preview)preview.textContent=name?'Herkenbare cultivarnaam uit de link: '+name:'Vul een rechtstreekse productpagina-link in waarvan de cultivarnaam uit de URL kan worden afgeleid.';
+ return name;
 }
-$('newCultivarName').addEventListener('input',()=>{$('newCultivarName').dataset.manual='1';});
-$('newCultivarLinks').addEventListener('input',e=>{if(e.target.matches('.cultivar-source-url')&&e.target=== $('newCultivarLinks').querySelector('.cultivar-source-url')){delete $('newCultivarName').dataset.manual;updateCultivarNameFromFirstLink();}});
-$('add').onclick=()=>{if(!db){alert('Laad eerst een database.');return;}$('newCultivarPanel').classList.remove('hidden');$('newCultivarName').focus();};
+$('cultivarSourceUrl').addEventListener('input',updateCultivarNameFromProductLink);
+$('cultivarSourceUrl').addEventListener('change',updateCultivarNameFromProductLink);
+$('add').onclick=()=>{if(!db){alert('Laad eerst een database.');return;}$('newCultivarPanel').classList.remove('hidden');$('cultivarSourceUrl').focus();};
 $('addCultivarLink').onclick=()=>{
  const box=$('newCultivarLinks');
  if(box.querySelectorAll('.cultivar-source-url').length>=5){$('newCultivarInfo').textContent='Je kunt maximaal vijf bronlinks toevoegen.';return;}
@@ -938,11 +939,11 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
  }finally{hideProcessing();if(button){button.disabled=false;button.textContent='AI-worker uitvoeren';}}
 }
 $('fetchCultivarInfo').onclick=async()=>{
- const name=$('newCultivarName').value.trim();
  const sourceText='';
  const sourceUrl=$('cultivarSourceUrl').value.trim();
- if(!name){$('newCultivarInfo').textContent='Vul eerst de cultivarnaam in.';return;}
- if(sourceText){$('newCultivarInfo').textContent='Plak geen brontekst; de Worker haalt gegevens rechtstreeks van de ingestelde websites.';return;}
+ const name=updateCultivarNameFromProductLink();
+ if(!sourceUrl){$('newCultivarInfo').textContent='Plak eerst de rechtstreekse productpagina-link.';return;}
+ if(!name){$('newCultivarInfo').textContent='Ik kan de cultivarnaam niet uit deze URL halen. Gebruik de rechtstreekse productpagina waarvan de URL de cultivarnaam bevat.';return;}
  try{await runAiCultivarOneButton(name,null,sourceText,sourceUrl);}catch(e){
   $('newCultivarPanel').classList.remove('hidden');
   $('newCultivarInfo').textContent='AI-worker niet voltooid: '+(e?.message||'Onbekende fout')+'. Het invoervenster blijft open; er is niets aan de database toegevoegd.';
