@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.73"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.73</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.74"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.74</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.73</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.74</span></div>
  </div>
 </header>
 <main class="page">
@@ -900,7 +900,7 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   if(!Array.isArray(liveDb.records))throw new Error('Online database bevat geen geldige records.');
   const current=existingId?liveDb.records.find(x=>String(x.id)===String(existingId)):null;
   if(existingId&&!current)throw new Error('Cultivar bestaat niet meer in de actuele online database.');
-  if(!existingId&&liveDb.records.some(x=>normalizeCultivarMatch(x.name)===normalizeCultivarMatch(name)))throw new Error('Deze cultivar staat al in de online database. Open het bestaande record.');
+  if(!existingId&&name&&liveDb.records.some(x=>x.name&&normalizeCultivarMatch(x.name)===normalizeCultivarMatch(name)))throw new Error('Deze cultivar staat al in de online database. Open het bestaande record.');
   const saved=JSON.parse(localStorage.getItem(AI_SOURCE_SETTINGS_KEY)||'{}');
   const sourceConfig=Array.isArray(saved.sources)?saved.sources:[];
   const hasActiveCustom=sourceConfig.some(x=>x&&x.active&&x.url&&x.name);
@@ -932,7 +932,10 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   if(!populated.length)throw new Error('Worker gaf wel een fields-object terug, maar alle veldwaarden zijn leeg. Controleer de Worker-uitvoer.');
   setDiag('7/7 beoordelingsvenster openen');
   hideProcessing();
-  showAiResearchReview(researchResult,existingId,name,current||null);
+  const detectedName=String(name||researchResult.name||researchResult.cultivar_name||researchResult.fields.accepted_name?.value||'').trim();
+  if(!existingId&&!detectedName)throw new Error('De Worker heeft geen cultivarnaam uit de productpagina teruggegeven. Controleer de productlink of Worker-uitvoer.');
+  if(!existingId&&liveDb.records.some(x=>x.name&&normalizeCultivarMatch(x.name)===normalizeCultivarMatch(detectedName)))throw new Error('De herkende cultivarnaam ('+detectedName+') staat al in de online database. Open het bestaande record.');
+  showAiResearchReview(researchResult,existingId,detectedName,current||null);
   $('newCultivarInfo').textContent='Onderzoek afgerond. Controleer de voorgestelde gegevens in het beoordelingsvenster. Er wordt pas iets toegevoegd nadat je gegevens goedkeurt.';
   return {review_required:true,fields:researchResult.fields};
  }catch(error){
