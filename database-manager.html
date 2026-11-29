@@ -759,7 +759,7 @@ setInterval(refreshAiUsage,5*60*1000);
 
 $('clearCultivarAiKey').onclick=()=>{localStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);sessionStorage.removeItem(CULTIVAR_AI_KEY_STORAGE);$('cultivarAiKey').value='';$('rememberCultivarAiKey').checked=false;$('newCultivarInfo').textContent='Cloudflare AI-sleutel uit deze browser verwijderd.';};
 let pendingAiResearch=null;
-function showAiResearchReview(result,existingId,name){
+function showAiResearchReview(result,existingId,name,currentRecord=null){
  const fields=result.fields||{};
  const labels={
   accepted_name:'Botanische naam',species:'Soort',synonyms:'Synoniemen',plant_group:'Plantgroep',
@@ -768,7 +768,7 @@ function showAiResearchReview(result,existingId,name){
   growth_habit:'Groeivorm',climate_zone:'Klimaatzone',description:'Korte beschrijving',
   'seasons.spring':'Voorjaar','seasons.summer':'Zomer','seasons.autumn':'Herfst','seasons.winter':'Winter'
  };
- pendingAiResearch={result,existingId,name,labels};
+ pendingAiResearch={result,existingId,name,labels,currentRecord};
  let modal=document.getElementById('aiResearchReview');
  if(!modal){
   modal=document.createElement('div');modal.id='aiResearchReview';modal.className='flyout-backdrop';
@@ -798,8 +798,13 @@ function showAiResearchReview(result,existingId,name){
    if(el&&el.value.trim())selectedValues[key]=el.value.trim();
   });
   if(!Object.keys(selectedValues).length){modal.querySelector('#aiResearchReviewStatus').textContent='Er zijn geen velden geselecteerd.';return;}
-  const liveRecord=existingId?db?.records.find(x=>String(x.id)===String(existingId)):null;
-  if(existingId&&!liveRecord){modal.querySelector('#aiResearchReviewStatus').textContent='Het cultivarrecord is niet meer beschikbaar. Er is niets gewijzigd.';return;}
+  if(!db||!Array.isArray(db.records)){modal.querySelector('#aiResearchReviewStatus').textContent='De database is niet geladen. Er is niets gewijzigd.';return;}
+  let liveRecord=existingId?db.records.find(x=>String(x.id)===String(existingId)):null;
+  if(existingId&&!liveRecord&&pendingAiResearch.currentRecord&&String(pendingAiResearch.currentRecord.id)===String(existingId)){
+   db.records.push(clone(pendingAiResearch.currentRecord));
+   liveRecord=db.records[db.records.length-1];
+  }
+  if(existingId&&!liveRecord){modal.querySelector('#aiResearchReviewStatus').textContent='Het cultivarrecord ontbreekt in het lokale concept. Laad de actuele database opnieuw; er is niets gewijzigd.';return;}
   let target=liveRecord?clone(liveRecord):{id:'cultivar-'+normalizeCultivarMatch(name).replace(/\s+/g,'-')+'-'+Date.now(),name,synonyms:[],photos:[],sources:[]};
   const setBilingual=(key,value)=>{target[key]=target[key]&&typeof target[key]==='object'?target[key]:{};target[key].nl=value;};
   for(const [key,value] of Object.entries(selectedValues)){
@@ -853,7 +858,7 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   const raw=await response.text();let payload;try{payload=JSON.parse(raw);}catch{throw new Error('Worker gaf geen geldige JSON terug (HTTP '+response.status+').');}
   if(!response.ok||payload.success!==true)throw new Error(payload.error||'AI-onderzoek mislukt (HTTP '+response.status+').');
   if(!payload.fields||typeof payload.fields!=='object')throw new Error('Workerresultaat bevat geen veldvoorstellen.');
-  hideProcessing();showAiResearchReview(payload,existingId,name);
+  hideProcessing();showAiResearchReview(payload,existingId,name,current||null);
   return {review_required:true,fields:payload.fields};
  }finally{hideProcessing();if(button){button.disabled=false;button.textContent='AI-worker uitvoeren';}}
 }
