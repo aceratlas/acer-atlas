@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.67"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.67</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.68"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.68</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.67</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.68</span></div>
  </div>
 </header>
 <main class="page">
@@ -735,11 +735,11 @@ function renderAiSourceDiagnostics(config,workerPayload=null){
   let status='Niet afzonderlijk gerapporteerd',extra='Worker heeft voor deze bron geen diagnose teruggestuurd.';
   if(detail){
    const raw=String(detail.status||detail.search_status||detail.result||'').toLowerCase();
-   if(detail.accepted_pages>0||/found|success|gevonden|readable/.test(raw))status='Gevonden';
+   if(detail.found===true||Number(detail.accepted_pages||0)>0||['found','results_found_and_accepted','readable'].includes(raw))status='Gevonden';
    else if(/error|unreachable|timeout/.test(raw))status='Fout / niet bereikbaar';
-   else if(/not_found|no_results|no_result/.test(raw))status='Doorzocht · geen resultaat';
+   else if(detail.found===false||['not_found','no_results','no_result','results_found_but_not_accepted'].includes(raw))status='Doorzocht · geen resultaat';
    else if(raw==='skipped_manual_page_found')status='Overgeslagen · handmatige pagina gevonden';
-   extra='Zoekresultaten: '+Number(detail.search_results||0)+' · Kandidaten: '+Number(detail.candidates||0)+' · Pagina’s geopend: '+Number(detail.opened_pages||0)+' · Geaccepteerd: '+Number(detail.accepted_pages||0);
+   extra='Zoekresultaten: '+Number(detail.search_results||0)+' · Kandidaten: '+Number(detail.candidates||0)+' · Bekende links gecontroleerd: '+Number(detail.known_links_checked||0)+' · Pagina’s geopend: '+Number(detail.opened_pages||0)+' · Geaccepteerd: '+Number(detail.accepted_pages||0);
    if(Array.isArray(detail.errors)&&detail.errors.length)extra+=' · '+detail.errors.join(' | ');
   }else if(citation){status='Bronverwijzing ontvangen';extra=citation.title||citation.url||source.url;}
   return '<div style="display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:9px 0;border-top:1px solid #edf1ed;min-width:0;overflow-wrap:anywhere"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px"><strong style="min-width:0">'+esc(source.name)+'</strong><strong style="font-size:11px;text-align:left;white-space:normal">'+esc(status)+'</strong></div><div style="font-size:11px;color:#718075;overflow-wrap:anywhere">'+esc(host||source.url)+'</div><div style="font-size:11px;color:#718075;overflow-wrap:anywhere">'+esc(extra)+'</div></div>';
