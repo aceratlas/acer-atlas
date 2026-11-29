@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.76"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.76</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.78"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.78</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.76</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.78</span></div>
  </div>
 </header>
 <main class="page">
@@ -407,7 +407,7 @@ function panelMarkup(r,id){
  const panels={
  naam:`<div class="grid2">${field('Cultivarnaam','name',r.name)}${field('Botanische naam','accepted_name',r.accepted_name)}${field('Soort','species',r.species)}${field('Plantgroep','plant_group',r.plant_group)}${field('Groeivorm','growth_habit',r.growth_habit)}${field('Selecteur / introducteur','selector_nl',r.selector_or_introducer?.nl)}</div><label>Synoniemen (één per regel)</label><textarea id="synonyms_text" rows="4">${esc(Array.isArray(r.synonyms)?r.synonyms.join('\n'):r.synonyms||'')}</textarea><label>Overige naamgegevens (JSON)</label><textarea id="name_data" rows="6" spellcheck="false">${esc(JSON.stringify(nd,null,2))}</textarea>`,
  seizoenen:`<label>Voorjaar</label><textarea id="season_spring" rows="3">${esc(displayValue(seasons.spring))}</textarea><label>Zomer</label><textarea id="season_summer" rows="3">${esc(displayValue(seasons.summer))}</textarea><label>Herfst</label><textarea id="season_autumn" rows="3">${esc(displayValue(seasons.autumn))}</textarea><label>Winter</label><textarea id="season_winter" rows="3">${esc(displayValue(seasons.winter))}</textarea>`,
- groei:`<div class="grid2">${field('Hoogte','growth.height',displayValue(growth.height||r.height||growth.height_after_10_years||r.height_after_10_years))}${field('Breedte','growth.width',displayValue(growth.width||r.width||growth.width_after_10_years||r.width_after_10_years))}${field('Groeisnelheid','growth_rate',displayValue(growth.growth_rate))}${field('Standplaats','site_position',displayValue(site.position))}${field('Bodem','site_soil',displayValue(site.soil))}${field('Klimaatzone / winterhardheid','site_climate_zone',displayValue(site.climate_zone))}</div><label>Overige groeigegevens (JSON)</label><textarea id="growth_extra" rows="5">${esc(JSON.stringify(Object.fromEntries(Object.entries(growth).filter(([k])=>!['height_after_10_years','width_after_10_years','growth_rate'].includes(k))),null,2))}</textarea><label>Overige standplaatsgegevens (JSON)</label><textarea id="site_extra" rows="5">${esc(JSON.stringify(Object.fromEntries(Object.entries(site).filter(([k])=>!['position','soil','climate_zone'].includes(k))),null,2))}</textarea>`,
+ groei:`<div class="grid2">${field('Hoogte','growth.height',displayValue(growth.height||r.height||growth.height_after_10_years||r.height_after_10_years))}${field('Breedte','growth.width',displayValue(growth.width||r.width||growth.width_after_10_years||r.width_after_10_years))}${field('Groeisnelheid','growth_rate',displayValue(growth.growth_rate))}${field('Standplaats','site_position',displayValue(site.position))}${field('Bodem','site_soil',displayValue(site.soil))}${field('Klimaatzone / winterhardheid','site_climate_zone',displayValue(site.climate_zone))}</div><label>Overige groeigegevens (JSON)</label><textarea id="growth_extra" rows="5">${esc(JSON.stringify(Object.fromEntries(Object.entries(growth).filter(([k])=>!['height','width','height_after_10_years','width_after_10_years','growth_rate'].includes(k))),null,2))}</textarea><label>Overige standplaatsgegevens (JSON)</label><textarea id="site_extra" rows="5">${esc(JSON.stringify(Object.fromEntries(Object.entries(site).filter(([k])=>!['position','soil','climate_zone'].includes(k))),null,2))}</textarea>`,
  herkomst:`<div class="grid2">${field('Introductiejaar','introduction_year',r.introduction_year)}${field('Herkomst','origin_nl',r.origin?.nl)}</div><label>Historische achtergrond</label><textarea id="history_nl" rows="4">${esc(r.history?.nl||r.historical_notes?.nl||'')}</textarea>`,
  aanvullend:`<label>Kenmerken en aanvullende informatie</label><textarea id="traits_nl" rows="5">${esc(r.traits?.nl||'')}</textarea><p class="flyout-note">Bronvermeldingen (JSON)</p><textarea id="sources" rows="10" spellcheck="false">${esc(JSON.stringify(r.sources||[],null,2))}</textarea>`,
  fotos:`<div class="photo-count">${r.photos.length} foto(’s) gekoppeld · geen maximum</div><div class="bulk-upload"><b>Meerdere foto’s tegelijk toevoegen</b><p class="flyout-note">Selecteer in één keer alle foto’s die bij deze cultivar horen.</p><input id="bulkPhotos" type="file" accept="image/*" multiple><p class="flyout-note" id="bulkPhotoStatus">Nieuwe rasterfoto’s worden automatisch verkleind en gecomprimeerd.</p></div><div id="photos">${r.photos.map((p,i)=>photoHtml(p,i)).join('')||'<div class="flyout-empty">Nog geen foto’s toegevoegd.</div>'}</div>`
@@ -678,8 +678,8 @@ function mergeAiCultivar(target,source){
  const growthSource=pick('growth','growth_data','growthData')||{};
  const growth={...(target.growth||{})};
  const growthAliases={
-  height_after_10_years:['height_after_10_years','height_10_years','height_after_10_years_cm'],
-  width_after_10_years:['width_after_10_years','width_10_years','width_after_10_years_cm'],
+  height:['height','height_after_10_years','height_10_years','height_after_10_years_cm'],
+  width:['width','width_after_10_years','width_10_years','width_after_10_years_cm'],
   growth_rate:['growth_rate','growthRate','growth_speed'],
   branching:['branching'],crown_shape:['crown_shape'],mature_height:['mature_height'],mature_width:['mature_width']
  };
