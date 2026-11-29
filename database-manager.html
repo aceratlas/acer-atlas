@@ -246,7 +246,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.64</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.81</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -547,21 +547,31 @@ function exportDatabase(){
 }
 $('file').onchange=async e=>{try{if(e.target.files[0])load(JSON.parse(await e.target.files[0].text()));}catch(err){alert('Database kon niet worden geopend: '+err.message);}};
 async function loadLiveDatabase(){
- const urls=['./cultivar-database.json?v=10.8.40','https://aceratlas.github.io/acer-atlas/cultivar-database.json?v=10.8.40'];
+ const stamp=Date.now();
+ const urls=[
+  './cultivar-database.json?manager='+stamp,
+  'https://aceratlas.github.io/acer-atlas/cultivar-database.json?manager='+stamp,
+  'https://raw.githubusercontent.com/aceratlas/acer-atlas/main/cultivar-database.json?manager='+stamp
+ ];
  const failures=[];
  for(const url of urls){
   try{
-   const res=await fetch(url,{cache:'no-store'});
+   const res=await fetch(url,{cache:'no-store',redirect:'follow'});
    if(!res.ok)throw new Error('HTTP '+res.status);
-   const payload=await res.json();
+   const text=await res.text();
+   if(!text.trim())throw new Error('Leeg antwoord ontvangen.');
+   let payload;try{payload=JSON.parse(text);}catch(parseError){throw new Error('Antwoord is geen geldige JSON: '+parseError.message);}
    if(!payload||!Array.isArray(payload.records)||payload.records.length===0)throw new Error('Geen records-array of database is leeg.');
-   if(payload.record_count!==undefined&&Number(payload.record_count)!==payload.records.length)throw new Error('Aantal records wijkt af: '+payload.records.length+' ontvangen, '+payload.record_count+' verwacht.');
+   const actualCount=payload.records.length;
+   const declaredCount=payload.record_count??payload.records_count;
+   const countWarning=declaredCount!==undefined&&Number(declaredCount)!==actualCount
+    ?' Let op: metadata vermeldt '+declaredCount+' records; er zijn '+actualCount+' records ingelezen. De records zelf zijn behouden.':'';
    load(payload);
-   $('draftInfo').textContent='Actuele database van GitHub geladen ('+payload.records.length+' cultivars).';
+   $('draftInfo').textContent='Actuele database geladen via '+(url.includes('raw.githubusercontent.com')?'GitHub Raw':'GitHub Pages')+' ('+actualCount+' cultivars).'+countWarning;
    return;
-  }catch(error){failures.push(url+': '+(error.message||error));}
+  }catch(error){failures.push(url.split('?')[0]+': '+(error.message||error));}
  }
- throw new Error('Database laden mislukt. '+failures.join(' | '));
+ throw new Error('Database laden mislukt. Pogingen: '+failures.join(' | '));
 }
 $('search').oninput=renderSuggestions;
 $('search').onkeydown=e=>{if(e.key==='ArrowDown'&&suggestionItems.length){e.preventDefault();moveSuggestion(1);}else if(e.key==='ArrowUp'&&suggestionItems.length){e.preventDefault();moveSuggestion(-1);}else if(e.key==='Enter'&&suggestionItems.length){e.preventDefault();const item=suggestionItems[suggestionIndex<0?0:suggestionIndex];if(item)select(item.id);}else if(e.key==='Escape')closeSuggestions();};
