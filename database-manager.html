@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.59"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.59</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.60"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.60</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -84,7 +84,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 .flyout-empty{color:#69766c;font-size:13px;padding:22px 8px;text-align:center}
 .footer-version{font-weight:700;color:#435b49}
 
-.source-settings{background:#fff;border:1px solid #d8e1d6;border-radius:14px;padding:16px;margin:14px 0 18px;box-shadow:0 2px 8px #193b2e0a}
+.source-settings{background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
 .source-settings h2{font-size:18px;color:#193b2e;margin:0 0 6px}
 .source-settings-intro{font-size:13px;color:#647168;line-height:1.5;margin:0 0 12px}
 .source-row{display:grid;grid-template-columns:minmax(130px,1fr) minmax(180px,2fr) auto;gap:9px;align-items:end;padding:10px 0;border-top:1px solid #edf1ed}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.59</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.60</span></div>
  </div>
 </header>
 <main class="page">
@@ -135,7 +135,6 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="flyout-head"><div><div class="eyebrow">Datamanager instellingen</div><h3 id="sourceSettingsFlyoutTitle">AI-onderzoeksbronnen</h3></div><button type="button" class="flyout-close" id="closeSourceSettings" aria-label="Sluiten">×</button></div>
   <p class="source-settings-intro">Beheer maximaal 10 websites. Esveld staat vast op nummer 1 en heeft altijd voorrang. De overige 9 plekken zijn instelbaar. De nieuwe Worker wordt later aan deze lijst gekoppeld.</p>
   <div class="source-settings" id="sourceSettings">
-  <h2 id="sourceSettingsTitle">AI-onderzoeksbronnen</h2>
   <div class="source-row">
    <div class="source-fixed"><strong>1. Plantentuin Esveld</strong><small>Vaste hoofdbron · altijd actief · gegevens van Esveld worden niet door andere bronnen overschreven</small></div>
    <div><label for="sourceEsveldUrl">Website</label><input id="sourceEsveldUrl" value="https://www.esveld.nl/" readonly aria-readonly="true"></div>
@@ -234,7 +233,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.59</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.60</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
