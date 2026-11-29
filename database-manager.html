@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.79"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.79</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.80"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.80</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.78</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.80</span></div>
  </div>
 </header>
 <main class="page">
@@ -133,7 +133,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <div class="flyout-backdrop hidden" id="sourceSettingsBackdrop">
  <section class="flyout-panel" role="dialog" aria-modal="true" aria-labelledby="sourceSettingsFlyoutTitle">
   <div class="flyout-head"><div><div class="eyebrow">Datamanager instellingen</div><h3 id="sourceSettingsFlyoutTitle">AI-onderzoeksbronnen</h3></div><button type="button" class="flyout-close" id="closeSourceSettings" aria-label="Sluiten">×</button></div>
-  <p class="source-settings-intro">Beheer maximaal 10 websites. Esveld staat vast op nummer 1 en heeft altijd voorrang. De overige 9 plekken zijn instelbaar. De onderzoeksworker gebruikt deze lijst bij ieder onderzoek.</p>
+  <p class="source-settings-intro">Beheer maximaal 12 websites. De eerste drie bronnen staan vast; de overige 9 plekken zijn instelbaar. De onderzoeksworker gebruikt deze lijst bij ieder onderzoek.</p>
   <div class="source-settings" id="sourceSettings">
   <div class="source-row">
    <div class="source-fixed"><strong>1. Junker's Nursery</strong><small>Vaste hoofdbron · cultivarbeschrijvingen en kenmerken</small></div>
@@ -190,8 +190,6 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Geef bron 1 op en eventueel bron 2. De Worker haalt de naam uit bron 1. Bron 1 is leidend; bron 2 vult ontbrekende gegevens aan. Je keurt alle voorstellen goed voordat ze in het concept komen.</div>
    <pre id="cultivarAiDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f2;border:1px solid #cbd8ca;border-radius:10px;padding:10px;margin-top:10px"></pre>
    <div id="cultivarAiSourceDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;background:#fff;border:1px solid #dce4dc;border-radius:10px;padding:10px;margin-top:8px"></div>
-  </div>
-  <div class="toolbar"
   </div>
   <div class="toolbar"><button id="saveDraft">Concept opslaan</button><button id="export">JSON downloaden</button><button id="review">Snelle controle</button><button id="rawToggle" aria-expanded="false">Geavanceerde gegevens</button><span class="hint">Controleert lokaal op lege namen, dubbele ID’s en ontbrekende foto-URL’s. Publiceren gebeurt apart.</span></div>
   <div id="rawWrap" class="hidden tool-card" style="margin-top:10px;padding:14px"><label>Volledige JSON (alle velden)</label><textarea id="raw" rows="18" spellcheck="false"></textarea><button id="applyRaw">JSON toepassen</button></div>
@@ -273,10 +271,11 @@ function readAiSourceSettings(){
  try{
   const saved=JSON.parse(localStorage.getItem(AI_SOURCE_SETTINGS_KEY)||'null');
   if(saved&&Array.isArray(saved.sources)){
-   const custom=saved.sources.filter(x=>x&&x.name&&x.url);
-   // Migreer een eerder opgeslagen lege configuratie naar de drie standaardbronnen.
-   if(!custom.length)return DEFAULT_AI_SOURCES.map(x=>({...x}));
-   return DEFAULT_AI_SOURCES.map((base,i)=>({...base,...(saved.sources[i]||{}),priority:i+2}));
+   // Schema 1 begon met de vaste Esveld-bron; schema 2 begint met drie vaste bronnen.
+   // Neem uitsluitend de door de gebruiker instelbare bronnen over en behoud hun volgorde.
+   const custom=saved.schema_version>=2?saved.sources.slice(3):saved.sources.slice(1);
+   if(!custom.some(x=>x&&x.name&&x.url))return DEFAULT_AI_SOURCES.map(x=>({...x}));
+   return DEFAULT_AI_SOURCES.map((base,i)=>({...base,...(custom[i]||{}),priority:i+4}));
   }
  }catch(e){}
  return DEFAULT_AI_SOURCES.map(x=>({...x}));
@@ -285,7 +284,7 @@ function renderAiSourceSettings(){
  const rows=$('sourceSettingsRows');if(!rows)return;
  const sources=readAiSourceSettings();
  rows.innerHTML=sources.map((source,i)=>'<div class="source-row" data-source-row="'+i+'">'+
-  '<div><label for="sourceName'+i+'">Bron '+(i+2)+' · Naam</label><input id="sourceName'+i+'" type="text" maxlength="80" placeholder="Bijv. MrMaple" value="'+esc(source.name||'')+'"></div>'+
+  '<div><label for="sourceName'+i+'">Bron '+(i+4)+' · Naam</label><input id="sourceName'+i+'" type="text" maxlength="80" placeholder="Bijv. MrMaple" value="'+esc(source.name||'')+'"></div>'+
   '<div><label for="sourceUrl'+i+'">Websiteadres</label><input id="sourceUrl'+i+'" type="url" inputmode="url" placeholder="https://www.voorbeeld.nl/" value="'+esc(source.url||'')+'"></div>'+
   '<label class="source-active"><input id="sourceActive'+i+'" type="checkbox" '+(source.active?'checked':'')+'><span>Actief</span></label>'+
   '</div>').join('');
@@ -306,7 +305,7 @@ function saveAiSourceSettings(){
  }
  const config={schema_version:2,updated_at:new Date().toISOString(),sources:[{name:"Junker's Nursery",url:'https://www.junker.co.uk/catalogue_acer_palmatum_cultivars.htm',active:true,priority:1,domain:'junker.co.uk',locked:true},{name:'NC State Plant Toolbox',url:'https://plants.ces.ncsu.edu/plants/acer-palmatum/',active:true,priority:2,domain:'plants.ces.ncsu.edu',locked:true},{name:'The Maple Society',url:'https://maplesociety.org/maple-home-2/common-area/cultivar-area/cultivar-classification-and-key/',active:true,priority:3,domain:'maplesociety.org',locked:true},...sources]};
  localStorage.setItem(AI_SOURCE_SETTINGS_KEY,JSON.stringify(config));
- $('sourceSettingsStatus').textContent='Opgeslagen in deze browser · '+config.sources.filter(x=>x.active).length+' actieve bronnen (inclusief Esveld).';
+ $('sourceSettingsStatus').textContent='Opgeslagen in deze browser · '+config.sources.filter(x=>x.active).length+' actieve bronnen.';
 }
 function resetAiSourceSettings(){
  localStorage.removeItem(AI_SOURCE_SETTINGS_KEY);renderAiSourceSettings();
