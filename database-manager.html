@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.64"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.64</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.65"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.65</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.61</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.65</span></div>
  </div>
 </header>
 <main class="page">
@@ -176,6 +176,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
    <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in. De Worker doorzoekt eerst Esveld en daarna de overige ingestelde websites. Je controleert ieder voorstel voordat het in het concept komt.</div>
    <pre id="cultivarAiDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f2;border:1px solid #cbd8ca;border-radius:10px;padding:10px;margin-top:10px"></pre>
+   <div id="cultivarAiSourceDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;background:#fff;border:1px solid #dce4dc;border-radius:10px;padding:10px;margin-top:8px"></div>
   </div>
   <div class="toolbar"
   </div>
@@ -254,11 +255,14 @@ document.addEventListener('input',e=>{if(e.target.closest('main'))rememberManage
 
 const $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x));
 const AI_SOURCE_SETTINGS_KEY='aa-ai-source-settings-v1';
-const DEFAULT_AI_SOURCES=Array.from({length:9},(_,i)=>({name:'',url:'',active:false,priority:i+2}));
+const DEFAULT_AI_SOURCES=[{name:'MrMaple',url:'https://mrmaple.com/',active:true,priority:2,domain:'mrmaple.com'},{name:'Baumschule Nielsen',url:'https://baumschule-nielsen.de/',active:true,priority:3,domain:'baumschule-nielsen.de'},{name:'The Maple Nursery (België)',url:'https://themaplenursery.com/',active:true,priority:4,domain:'themaplenursery.com'},...Array.from({length:6},(_,i)=>({name:'',url:'',active:false,priority:i+5}))];
 function readAiSourceSettings(){
  try{
   const saved=JSON.parse(localStorage.getItem(AI_SOURCE_SETTINGS_KEY)||'null');
   if(saved&&Array.isArray(saved.sources)){
+   const custom=saved.sources.filter(x=>x&&x.name&&x.url);
+   // Migreer een eerder opgeslagen lege configuratie naar de drie standaardbronnen.
+   if(!custom.length)return DEFAULT_AI_SOURCES.map(x=>({...x}));
    return DEFAULT_AI_SOURCES.map((base,i)=>({...base,...(saved.sources[i]||{}),priority:i+2}));
   }
  }catch(e){}
@@ -716,6 +720,33 @@ function mergeAiCultivar(target,source){
  return target;
 }
 
+function renderAiSourceDiagnostics(config,workerPayload=null){
+ const box=$('cultivarAiSourceDiagnostics');if(!box)return;
+ const requested=Array.isArray(config)?config.filter(x=>x&&x.active):[];
+ const payload=workerPayload&&typeof workerPayload==='object'?workerPayload:{};
+ const result=payload.result&&typeof payload.result==='object'?payload.result:payload.data&&typeof payload.data==='object'?payload.data:payload;
+ const explicit=[result.source_results,result.source_statuses,result.sources_checked,payload.source_results,payload.source_statuses].find(Array.isArray)||[];
+ const citations=Array.isArray(result.sources)?result.sources:Array.isArray(payload.sources)?payload.sources:[];
+ const hostOf=value=>{try{return new URL(typeof value==='string'?value:(value?.url||value?.uri||'')).hostname.toLowerCase().replace(/^www\\./,'');}catch(e){return '';}};
+ const rows=requested.map(source=>{
+  const host=hostOf(source.url);
+  const detail=explicit.find(item=>hostOf(item)===host||String(item?.name||'').toLowerCase()===String(source.name||'').toLowerCase());
+  const citation=citations.find(item=>hostOf(item)===host);
+  let status='Geen afzonderlijke status door Worker teruggestuurd';
+  let extra='De datamanager kan niet vaststellen of deze website daadwerkelijk is doorzocht.';
+  if(detail){
+   const raw=String(detail.status||detail.result||'').toLowerCase();
+   if(detail.found===true||/found|success|gevonden|ok/.test(raw))status='Gevonden';
+   else if(detail.reachable===false||/unreachable|timeout|error|niet bereikbaar/.test(raw))status='Niet bereikbaar / fout';
+   else if(detail.found===false||/not_found|no_result|geen resultaat|not found/.test(raw))status='Doorzocht · geen resultaat';
+   extra=detail.message||detail.error||detail.title||'Status ontvangen van Worker';
+  }else if(citation){status='Bronverwijzing ontvangen';extra=citation.title||citation.url||source.url;}
+  return '<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px solid #edf1ed"><div><strong>'+esc(source.name)+'</strong><div style="font-size:11px;color:#718075;overflow-wrap:anywhere">'+esc(host||source.url)+'</div><div style="font-size:11px;color:#718075">'+esc(extra)+'</div></div><strong style="font-size:11px;text-align:right">'+esc(status)+'</strong></div>';
+ });
+ box.style.display='block';
+ box.innerHTML='<strong>Onderzoeksresultaten per bron</strong><div style="font-size:11px;color:#718075;margin:4px 0 6px">Aangevraagde actieve bronnen: '+requested.length+'. Alleen expliciet door de Worker gemelde statussen gelden als zoekresultaat.</div>'+(rows.join('')||'<div>Geen actieve bronnen meegestuurd.</div>');
+}
+
 function renderResearchReport(summary,evidence,sources){
  const list=Array.isArray(sources)?sources.filter(source=>source?.url&&!String(source.url).startsWith("user-input://")):[];
  if(!list.length)return "";
@@ -851,6 +882,7 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   const info=$('newCultivarInfo');if(info)info.textContent='AI-diagnose: '+stage+(detail?' — '+detail:'');
  };
  if(diag)diag.textContent='';
+ const sourceDiag=$('cultivarAiSourceDiagnostics');if(sourceDiag){sourceDiag.style.display='none';sourceDiag.innerHTML='';}
  setDiag('1/7 gestart','cultivar: '+name);
  if(button){button.disabled=true;button.textContent='Onderzoek bezig…';}
  showProcessing('AI-onderzoek gestart','De ingestelde websites worden doorzocht. Esveld krijgt altijd voorrang.');
@@ -866,8 +898,10 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   if(!existingId&&liveDb.records.some(x=>normalizeCultivarMatch(x.name)===normalizeCultivarMatch(name)))throw new Error('Deze cultivar staat al in de online database. Open het bestaande record.');
   const saved=JSON.parse(localStorage.getItem(AI_SOURCE_SETTINGS_KEY)||'{}');
   const sourceConfig=Array.isArray(saved.sources)?saved.sources:[];
-  const sources=[{name:'Plantentuin Esveld',url:'https://www.esveld.nl/',active:true,priority:1},...sourceConfig.filter(x=>x&&x.active&&x.url&&x.name).slice(0,9)];
-  setDiag('3/7 verzoek naar Cloudflare Worker','actieve bronnen: '+sources.length);
+  const configured=sourceConfig.length?sourceConfig:DEFAULT_AI_SOURCES;
+  const sources=[{name:'Plantentuin Esveld',url:'https://www.esveld.nl/',active:true,priority:1},...configured.filter(x=>x&&x.active&&x.url&&x.name).slice(0,9)];
+  renderAiSourceDiagnostics(sources,null);
+  setDiag('3/7 verzoek naar Cloudflare Worker','actieve bronnen: '+sources.length+' · '+sources.map(x=>x.name).join(', '));
   const requestStarted=Date.now();
   const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,sources,existing_record:current||undefined})});
   setDiag('4/7 Worker antwoord ontvangen','HTTP '+response.status+' · '+(Date.now()-requestStarted)+' ms · content-type '+(response.headers.get('content-type')||'onbekend'));
@@ -877,12 +911,14 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   if(!response.ok||payload.success!==true)throw new Error(payload.error||'AI-onderzoek mislukt (HTTP '+response.status+').');
   const researchResult=payload.result&&typeof payload.result==='object'?payload.result:payload.data&&typeof payload.data==='object'?payload.data:payload;
   if(payload.not_found||researchResult.not_found){
+   renderAiSourceDiagnostics(sources,payload);
    setDiag('6/7 Worker meldt geen resultaat',payload.message||researchResult.message||'not_found');
    $('newCultivarPanel').classList.remove('hidden');
    $('newCultivarInfo').textContent=(payload.message||researchResult.message||'Cultivar niet gevonden op de ingestelde websites.')+' Controleer de naam of geef een directe bronlink op. Er is niets aan de database toegevoegd.';
    return {not_found:true};
   }
   if(!researchResult.fields||typeof researchResult.fields!=='object')throw new Error('Workerresultaat bevat geen veldvoorstellen. Response-velden: '+Object.keys(researchResult||{}).join(', ')+'. Er is niets aan de database toegevoegd.');
+  renderAiSourceDiagnostics(sources,payload);
   const fieldKeys=Object.keys(researchResult.fields);
   const populated=fieldKeys.filter(k=>researchResult.fields[k]&&researchResult.fields[k].value!==null&&researchResult.fields[k].value!=='');
   setDiag('6/7 veldvoorstellen gecontroleerd',fieldKeys.length+' velden · '+populated.length+' gevuld');
