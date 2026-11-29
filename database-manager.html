@@ -168,13 +168,13 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    <label for="newCultivarName">Cultivarnaam (verplicht)</label><input id="newCultivarName" placeholder="Bijv. Acer palmatum Sango-kaku" autocomplete="off">
    <label for="cultivarSourceText">Optie 1 · Brontekst plakken</label>
    <textarea id="cultivarSourceText" rows="8" placeholder="Plak hier de cultivar-informatie uit bijvoorbeeld Google of Esveld…"></textarea>
-   <div class="hint">Gebruik tekst óf een bronlink. Niet allebei.</div>
+   <div class="hint">Een extra bronlink is optioneel. De Worker doorzoekt daarnaast altijd de ingestelde websites.</div>
    <label for="cultivarSourceUrl">Optie 2 · Eén bronlink</label>
    <input id="cultivarSourceUrl" type="url" placeholder="https://www.esveld.nl/…">
    <div id="newCultivarLinks" class="hidden" aria-hidden="true"></div><button id="addCultivarLink" type="button" class="hidden" aria-hidden="true" tabindex="-1">Verborgen compatibiliteit</button>
 
    <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
-   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in en kies één invoermethode. De Worker zoekt zelf binnen de ingestelde websites. Je controleert ieder voorstel voordat het in het concept komt.</div>
+   <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in. Een extra bronlink is optioneel; de Worker zoekt zelf binnen de ingestelde websites. Je controleert ieder voorstel voordat het in het concept komt.</div>
   </div>
   <div class="toolbar"
   </div>
@@ -862,7 +862,7 @@ $('fetchCultivarInfo').onclick=async()=>{
  const sourceText=$('cultivarSourceText').value.trim();
  const sourceUrl=$('cultivarSourceUrl').value.trim();
  if(!name){$('newCultivarInfo').textContent='Vul eerst de cultivarnaam in.';return;}
- if(Boolean(sourceText)===Boolean(sourceUrl)){$('newCultivarInfo').textContent='Vul brontekst in óf één bronlink. Gebruik niet beide tegelijk.';return;}
+ if(sourceText&&sourceUrl){$('newCultivarInfo').textContent='Gebruik maximaal één extra bronlink. De worker zoekt zelf in de ingestelde websites; brontekst plakken is niet nodig.';return;}
  try{await runAiCultivarOneButton(name,null,sourceText,sourceUrl);}catch(e){$('newCultivarInfo').textContent='AI-worker niet voltooid: '+e.message;}
 };
 $('saveDraft').onclick=async()=>{if(!db)return;try{await saveLocalDraft(db);$('draftInfo').textContent='Concept opgeslagen op '+new Date().toLocaleString();$('status').textContent='Concept lokaal opgeslagen in deze browser. Dit is geen cloudback-up en publiceert niets.';}catch(e){alert('Concept opslaan mislukt: '+e.message);}};
