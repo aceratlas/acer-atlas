@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.70"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.70</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.71"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.71</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.70</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.71</span></div>
  </div>
 </header>
 <main class="page">
@@ -888,7 +888,7 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
  const sourceDiag=$('cultivarAiSourceDiagnostics');if(sourceDiag){sourceDiag.style.display='none';sourceDiag.innerHTML='';}
  setDiag('1/7 gestart','cultivar: '+name);
  if(button){button.disabled=true;button.textContent='Onderzoek bezig…';}
- showProcessing('AI-onderzoek gestart','De ingestelde websites worden doorzocht. Esveld krijgt altijd voorrang.');
+ showProcessing('AI-onderzoek gestart','De opgegeven productpagina wordt gelezen. Bij een nieuwe cultivar worden geen andere websites doorzocht.');
  try{
   if($('rememberCultivarAiKey')?.checked)localStorage.setItem(CULTIVAR_AI_KEY_STORAGE,workerKey);else sessionStorage.setItem(CULTIVAR_AI_KEY_STORAGE,workerKey);
   setDiag('2/7 online database ophalen');
@@ -905,7 +905,7 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   const configured=hasActiveCustom?sourceConfig:DEFAULT_AI_SOURCES;
   const sources=[{name:'Plantentuin Esveld',url:'https://www.esveld.nl/',active:true,priority:1},...configured.filter(x=>x&&x.active&&x.url&&x.name).slice(0,9)];
   renderAiSourceDiagnostics(sources,null);
-  setDiag('3/7 verzoek naar Cloudflare Worker','actieve bronnen: '+sources.length+' · '+sources.map(x=>x.name).join(', '));
+  setDiag('3/7 verzoek naar Cloudflare Worker',existingId?'bestaande cultivar · aanvullende bronnenonderzoek':'nieuwe cultivar · alleen productpagina-link');
   const requestStarted=Date.now();
   const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,sources,existing_record:current||undefined})});
   setDiag('4/7 Worker antwoord ontvangen','HTTP '+response.status+' · '+(Date.now()-requestStarted)+' ms · content-type '+(response.headers.get('content-type')||'onbekend'));
