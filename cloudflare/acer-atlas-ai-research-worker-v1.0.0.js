@@ -40,9 +40,10 @@ function safeUrl(value){
 }
 function allowedHost(host,root){return host===root||host.endsWith("."+root);}
 function normalizeSources(input){
- const list=Array.isArray(input)?input:[];
- const esveld={name:"Plantentuin Esveld",url:"https://esveld.nl/",active:true,priority:1};
- const extras=list.filter(x=>x&&x.active&&String(x.url||"").trim()).slice(0,9).map((x,i)=>{
+ const list=Array.isArray(input)?input:(Array.isArray(input?.sources)?input.sources:[]);
+ const esveld={name:"Plantentuin Esveld",url:"https://www.esveld.nl/",host:"esveld.nl",active:true,priority:1};
+ const configured=list.filter(x=>x&&x.active&&String(x.url||"").trim()&&!/esveld\\.nl$/i.test(new URL(x.url).hostname)).slice(0,9);
+ const extras=configured.map((x,i)=>{
   const u=safeUrl(x.url);
   return {name:String(x.name||u.hostname).slice(0,80),url:u.origin+"/",host:u.hostname.toLowerCase(),active:true,priority:i+2};
  });
