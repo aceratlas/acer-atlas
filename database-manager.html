@@ -847,7 +847,7 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   diagnosticStage=stage;
   const line=new Date().toLocaleTimeString()+' · '+stage+(detail?' · '+detail:'');
   console.info('[Acer Atlas AI]',line);
-  if(diag){diag.style.display='block';diag.textContent+=(diag.textContent?'\\n':'')+line;}
+  if(diag){diag.style.display='block';diag.textContent+=(diag.textContent?'\n':'')+line;}
   const info=$('newCultivarInfo');if(info)info.textContent='AI-diagnose: '+stage+(detail?' — '+detail:'');
  };
  if(diag)diag.textContent='';
