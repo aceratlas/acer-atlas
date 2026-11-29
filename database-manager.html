@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.75"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.75</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.76"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.76</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.75</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.76</span></div>
  </div>
 </header>
 <main class="page">
@@ -169,6 +169,9 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    <input id="cultivarSourceUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://www.esveld.nl/…">
    <label for="cultivarSourceUrl2">Bron 2 · aanvullend (optioneel)</label>
    <input id="cultivarSourceUrl2" type="url" inputmode="url" autocomplete="url" placeholder="https://…">
+   <label for="cultivarGoogleSearchText">Aanvullende informatie uit Google (optioneel)</label>
+   <textarea id="cultivarGoogleSearchText" rows="5" maxlength="16000" placeholder="Plak hier de tekst van je Google-zoekresultaten. Maximaal 16.000 tekens."></textarea>
+   <p class="hint">Deze tekst vult alleen gegevens aan die in bron 1 en bron 2 ontbreken. Bron 1 blijft leidend, daarna bron 2 en vervolgens deze Google-tekst.</p>
    <div id="detectedCultivarName" class="hint" role="status" aria-live="polite">De cultivarnaam verschijnt hier zodra je een productlink invoert.</div>
    <input id="newCultivarName" type="hidden" value="">
    <div id="newCultivarLinks" class="hidden" aria-hidden="true"></div><button id="addCultivarLink" type="button" class="hidden" aria-hidden="true" tabindex="-1">Verborgen compatibiliteit</button>
@@ -912,7 +915,7 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   setDiag('3/7 verzoek naar Cloudflare Worker',existingId?'bestaande cultivar · aanvullende bronnenonderzoek':'nieuwe cultivar · alleen productpagina-link');
   const requestStarted=Date.now();
   const secondarySourceUrl=existingId?'':String($('cultivarSourceUrl2')?.value||'').trim();
-  const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,source_url_2:secondarySourceUrl||undefined,sources,existing_record:current||undefined})});
+  const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,source_url_2:secondarySourceUrl||undefined,google_search_text:existingId?'':String($('cultivarGoogleSearchText')?.value||'').trim()||undefined,sources,existing_record:current||undefined})});
   setDiag('4/7 Worker antwoord ontvangen','HTTP '+response.status+' · '+(Date.now()-requestStarted)+' ms · content-type '+(response.headers.get('content-type')||'onbekend'));
   const raw=await response.text();
   setDiag('5/7 antwoord uitlezen','HTTP '+response.status+' · '+raw.length+' tekens');
