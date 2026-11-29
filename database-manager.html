@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.63"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.63</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.64"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.64</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -175,6 +175,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 
    <div class="toolbar"><button class="primary" id="fetchCultivarInfo" type="button">AI-worker uitvoeren</button><button id="prepareCultivar" type="button" class="hidden">Alleen cultivar met bronnen aanmaken</button><button id="cancelNewCultivar" type="button">Annuleren</button></div>
    <div class="hint" id="newCultivarInfo" role="status" aria-live="polite">Vul een cultivarnaam in. De Worker doorzoekt eerst Esveld en daarna de overige ingestelde websites. Je controleert ieder voorstel voordat het in het concept komt.</div>
+   <pre id="cultivarAiDiagnostics" class="hint" role="status" aria-live="polite" style="display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f2;border:1px solid #cbd8ca;border-radius:10px;padding:10px;margin-top:10px"></pre>
   </div>
   <div class="toolbar"
   </div>
@@ -233,7 +234,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.63</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.64</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -840,10 +841,22 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
  if(String(sourceText).trim()&&!String(sourceUrl).trim())throw new Error('De nieuwe onderzoeksworker gebruikt bronlinks en zoekt zelf binnen de ingestelde websites. Laat brontekst leeg en geef eventueel een bronlink op.');
  if(!workerKey)throw new Error('De ATLAS_WORKER_KEY ontbreekt. Vul deze in bij Tokens en databaseback-ups.');
  const button=existingId?$('aiUpdateCultivar'):$('fetchCultivarInfo');
+ let diagnosticStage='start';
+ const diag=$('cultivarAiDiagnostics');
+ const setDiag=(stage,detail='')=>{
+  diagnosticStage=stage;
+  const line=new Date().toLocaleTimeString()+' · '+stage+(detail?' · '+detail:'');
+  console.info('[Acer Atlas AI]',line);
+  if(diag){diag.style.display='block';diag.textContent+=(diag.textContent?'\\n':'')+line;}
+  const info=$('newCultivarInfo');if(info)info.textContent='AI-diagnose: '+stage+(detail?' — '+detail:'');
+ };
+ if(diag)diag.textContent='';
+ setDiag('1/7 gestart','cultivar: '+name);
  if(button){button.disabled=true;button.textContent='Onderzoek bezig…';}
  showProcessing('AI-onderzoek gestart','De ingestelde websites worden doorzocht. Esveld krijgt altijd voorrang.');
  try{
   if($('rememberCultivarAiKey')?.checked)localStorage.setItem(CULTIVAR_AI_KEY_STORAGE,workerKey);else sessionStorage.setItem(CULTIVAR_AI_KEY_STORAGE,workerKey);
+  setDiag('2/7 online database ophalen');
   const liveResponse=await fetch('https://aceratlas.github.io/acer-atlas/cultivar-database.json?aiworker='+Date.now(),{cache:'no-store'});
   if(!liveResponse.ok)throw new Error('Actuele online database niet bereikbaar (HTTP '+liveResponse.status+').');
   const liveDb=await liveResponse.json();
@@ -854,20 +867,36 @@ async function runAiCultivarOneButton(name, existingId=null, sourceText='', sour
   const saved=JSON.parse(localStorage.getItem(AI_SOURCE_SETTINGS_KEY)||'{}');
   const sourceConfig=Array.isArray(saved.sources)?saved.sources:[];
   const sources=[{name:'Plantentuin Esveld',url:'https://www.esveld.nl/',active:true,priority:1},...sourceConfig.filter(x=>x&&x.active&&x.url&&x.name).slice(0,9)];
+  setDiag('3/7 verzoek naar Cloudflare Worker','actieve bronnen: '+sources.length);
+  const requestStarted=Date.now();
   const response=await fetch(CULTIVAR_AI_WORKER+'/research',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+workerKey},body:JSON.stringify({name,mode:existingId?'selected':'new',source_url:String(sourceUrl||'').trim()||undefined,sources,existing_record:current||undefined})});
-  const raw=await response.text();let payload;try{payload=JSON.parse(raw);}catch{throw new Error('Worker gaf geen geldige JSON terug (HTTP '+response.status+').');}
+  setDiag('4/7 Worker antwoord ontvangen','HTTP '+response.status+' · '+(Date.now()-requestStarted)+' ms · content-type '+(response.headers.get('content-type')||'onbekend'));
+  const raw=await response.text();
+  setDiag('5/7 antwoord uitlezen','HTTP '+response.status+' · '+raw.length+' tekens');
+  let payload;try{payload=JSON.parse(raw);}catch{console.error('[Acer Atlas AI] Ongeldige JSON-response:',raw.slice(0,1200));throw new Error('Worker gaf geen geldige JSON terug (HTTP '+response.status+'). Eerste 300 tekens: '+raw.slice(0,300));}
   if(!response.ok||payload.success!==true)throw new Error(payload.error||'AI-onderzoek mislukt (HTTP '+response.status+').');
   const researchResult=payload.result&&typeof payload.result==='object'?payload.result:payload.data&&typeof payload.data==='object'?payload.data:payload;
   if(payload.not_found||researchResult.not_found){
+   setDiag('6/7 Worker meldt geen resultaat',payload.message||researchResult.message||'not_found');
    $('newCultivarPanel').classList.remove('hidden');
    $('newCultivarInfo').textContent=(payload.message||researchResult.message||'Cultivar niet gevonden op de ingestelde websites.')+' Controleer de naam of geef een directe bronlink op. Er is niets aan de database toegevoegd.';
    return {not_found:true};
   }
-  if(!researchResult.fields||typeof researchResult.fields!=='object')throw new Error('Workerresultaat bevat geen veldvoorstellen. De ontvangen reactie is niet verwerkt; er is niets aan de database toegevoegd.');
+  if(!researchResult.fields||typeof researchResult.fields!=='object')throw new Error('Workerresultaat bevat geen veldvoorstellen. Response-velden: '+Object.keys(researchResult||{}).join(', ')+'. Er is niets aan de database toegevoegd.');
+  const fieldKeys=Object.keys(researchResult.fields);
+  const populated=fieldKeys.filter(k=>researchResult.fields[k]&&researchResult.fields[k].value!==null&&researchResult.fields[k].value!=='');
+  setDiag('6/7 veldvoorstellen gecontroleerd',fieldKeys.length+' velden · '+populated.length+' gevuld');
+  console.info('[Acer Atlas AI] Veldstatussen:',Object.fromEntries(fieldKeys.map(k=>[k,researchResult.fields[k]?.status||'geen status'])));
+  if(!populated.length)throw new Error('Worker gaf wel een fields-object terug, maar alle veldwaarden zijn leeg. Controleer de Worker-uitvoer.');
+  setDiag('7/7 beoordelingsvenster openen');
   hideProcessing();
   showAiResearchReview(researchResult,existingId,name,current||null);
   $('newCultivarInfo').textContent='Onderzoek afgerond. Controleer de voorgestelde gegevens in het beoordelingsvenster. Er wordt pas iets toegevoegd nadat je gegevens goedkeurt.';
   return {review_required:true,fields:researchResult.fields};
+ }catch(error){
+  setDiag('AFGEBROKEN bij '+diagnosticStage,error?.message||String(error));
+  console.error('[Acer Atlas AI] Onderzoek afgebroken bij '+diagnosticStage,error);
+  throw error;
  }finally{hideProcessing();if(button){button.disabled=false;button.textContent='AI-worker uitvoeren';}}
 }
 $('fetchCultivarInfo').onclick=async()=>{
