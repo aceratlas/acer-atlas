@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.58"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.58</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.59"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.59</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.58</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.59</span></div>
  </div>
 </header>
 <main class="page">
@@ -130,9 +130,12 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="usage-note">Bron: Cloudflare Analytics. De gegevens kunnen door adaptieve steekproeven geschat zijn en zijn niet de officiële facturatiemeting. De dagteller wordt om 00:00 UTC gereset.</div>
  </section>
 
- <section id="sourceSettings" class="source-settings" aria-labelledby="sourceSettingsTitle">
+<div class="flyout-backdrop hidden" id="sourceSettingsBackdrop">
+ <section class="flyout-panel" role="dialog" aria-modal="true" aria-labelledby="sourceSettingsFlyoutTitle">
+  <div class="flyout-head"><div><div class="eyebrow">Datamanager instellingen</div><h3 id="sourceSettingsFlyoutTitle">AI-onderzoeksbronnen</h3></div><button type="button" class="flyout-close" id="closeSourceSettings" aria-label="Sluiten">×</button></div>
+  <p class="source-settings-intro">Beheer maximaal 10 websites. Esveld staat vast op nummer 1 en heeft altijd voorrang. De overige 9 plekken zijn instelbaar. De nieuwe Worker wordt later aan deze lijst gekoppeld.</p>
+  <div class="source-settings" id="sourceSettings">
   <h2 id="sourceSettingsTitle">AI-onderzoeksbronnen</h2>
-  <p class="source-settings-intro">Beheer maximaal 10 websites. Esveld staat vast op nummer 1 en heeft altijd voorrang. De overige 9 plekken zijn instelbaar. De nieuwe Worker wordt later aan deze lijst gekoppeld; deze stap richt eerst het bronnenbeheer in.</p>
   <div class="source-row">
    <div class="source-fixed"><strong>1. Plantentuin Esveld</strong><small>Vaste hoofdbron · altijd actief · gegevens van Esveld worden niet door andere bronnen overschreven</small></div>
    <div><label for="sourceEsveldUrl">Website</label><input id="sourceEsveldUrl" value="https://www.esveld.nl/" readonly aria-readonly="true"></div>
@@ -144,7 +147,9 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    <button type="button" id="resetSourceSettings">Standaard herstellen</button>
    <span class="hint" id="sourceSettingsStatus" role="status" aria-live="polite">Nog geen aangepaste bronnen opgeslagen.</span>
   </div>
+  </div>
  </section>
+</div>
 
  <section id="searchPage" class="search-card">
   <div class="eyebrow">Cultivar database</div>
@@ -229,7 +234,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><span class="footer-version">Acer Atlas Datamanager v0.4.58</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.59</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -293,6 +298,10 @@ function resetAiSourceSettings(){
 renderAiSourceSettings();
 $('saveSourceSettings')?.addEventListener('click',()=>{try{saveAiSourceSettings();}catch(e){$('sourceSettingsStatus').textContent=e.message;}});
 $('resetSourceSettings')?.addEventListener('click',resetAiSourceSettings);
+$('openSourceSettings')?.addEventListener('click',()=>{$('sourceSettingsBackdrop').classList.remove('hidden');});
+$('closeSourceSettings')?.addEventListener('click',()=>{$('sourceSettingsBackdrop').classList.add('hidden');});
+$('sourceSettingsBackdrop')?.addEventListener('click',e=>{if(e.target===$('sourceSettingsBackdrop'))$('sourceSettingsBackdrop').classList.add('hidden');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sourceSettingsBackdrop')?.classList.add('hidden');});
 const flyoutSections=[['naam','Naamgegevens'],['seizoenen','Kenmerken per seizoen'],['groei','Groei en standplaats'],['fotos','Foto’s'],['aanvullend','Bronnen en aanvullende informatie'],['herkomst','Herkomst en geschiedenis']];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function count(){if(!db)return;$('count').textContent=db.records.length;$('photosCount').textContent=db.records.reduce((n,r)=>n+(Array.isArray(r.photos)?r.photos.length:0),0);}
