@@ -1,6 +1,6 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.188",
+  "version": "8.2.189",
   "record_count": 1043,
   "note": "Acer Atlas cultivar database; cumulative research through batch 20; batch 1 verification in progress. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Selector/introducer display and historical notes reconciled for all known selectors; introduction years remain separate when unknown. Unresolved research tracker retained.",
   "records": [
@@ -2941,8 +2941,8 @@
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
-        "en": "Unknown"
+        "nl": "Plantentuin Esveld",
+        "en": "Plantentuin Esveld"
       },
       "origin": {
         "nl": "Onbekend",
@@ -2963,6 +2963,11 @@
           "title": "RHS Plant Profile — Acer palmatum ‘Seiryû’",
           "url": "https://www.rhs.org.uk/plants/91611/acer-palmatum-seiry%C3%BB/details",
           "supports": "broadly columnar habit, deeply incised light-green leaves and orange/yellow/red autumn colour"
+        },
+        {
+          "title": "Plantentuin Esveld — Acer palmatum ‘Seiryu’",
+          "url": "https://esveld.nl/a/product/acer-palmatum-seiryu/",
+          "supports": "Introductie door Plantentuin Esveld; opgaande groei, fijn ingesneden groen blad, bladverliezendheid en herfstkleur. De pagina noemt geen introductiejaar."
         }
       ],
       "historical_notes": {
@@ -2987,7 +2992,8 @@
       "seasonal_characteristics": {
         "spring": "Fijn ingesneden, frisgroen blad.",
         "summer": "Groen blad; opgaande groei voor een dissectum-type.",
-        "autumn": "Geel met rode tinten."
+        "autumn": "Geel met rode tinten.",
+        "winter": "Bladverliezend."
       },
       "growth": {
         "height_after_10_years": "Onbekend",
@@ -3373,7 +3379,8 @@
       "seasonal_characteristics": {
         "spring": "Wijnrood, glimmend en bolstaand.",
         "summer": "Wijnrood.",
-        "autumn": "Niet specifiek beschreven in de geraadpleegde passage."
+        "autumn": "Niet specifiek beschreven in de geraadpleegde passage.",
+        "winter": "Bladverliezend."
       },
       "growth": {
         "height_after_10_years": "circa 3 m na 10 jaar",
@@ -3437,10 +3444,10 @@
         "nl": "Historische herkomst nog niet voldoende geverifieerd.",
         "en": "Historical origin not yet sufficiently verified."
       },
-      "introduction_year": null,
+      "introduction_year": 1967,
       "selector_or_introducer": {
-        "nl": "Onbekend",
-        "en": "Unknown"
+        "nl": "Plantentuin Esveld",
+        "en": "Plantentuin Esveld"
       },
       "origin": {
         "nl": "Onbekend",
@@ -3497,7 +3504,8 @@
       "seasonal_characteristics": {
         "spring": "Bronsgroen.",
         "summer": "Bronsgroen; lijnvormig blad.",
-        "autumn": "Oranje."
+        "autumn": "Oranje.",
+        "winter": "Bladverliezend."
       },
       "growth": {
         "height_after_10_years": "circa 1,5 m na 10 jaar",
@@ -4234,7 +4242,7 @@
         "nl": "Historische herkomst nog niet voldoende geverifieerd.",
         "en": "Historical origin not yet sufficiently verified."
       },
-      "introduction_year": null,
+      "introduction_year": 1930,
       "selector_or_introducer": {
         "nl": "Onbekend",
         "en": "Unknown"
@@ -4296,7 +4304,8 @@
       "seasonal_characteristics": {
         "spring": "Wijnrood.",
         "summer": "Wijnrood; behoud van kleur wordt beschreven als kenmerk.",
-        "autumn": "Niet specifiek beschreven in de geraadpleegde passage."
+        "autumn": "Niet specifiek beschreven in de geraadpleegde passage.",
+        "winter": "Bladverliezend."
       },
       "growth": {
         "height_after_10_years": "circa 4 m na 10 jaar",
