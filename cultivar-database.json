@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.193",
+  "version": "8.2.194",
   "record_count": 1043,
-  "note": "Version 8.2.193: continued first-105 cultivar review; three additional direct Esveld profiles added, source-attributed placeholder text neutralized, malformed source-name fragments corrected, duplicate source URLs checked.",
+  "note": "Version 8.2.194: continued first-105 cultivar review; Amber Ghost and Germaine's Gyration enriched from direct Esveld profiles; possible Allen's Gold/Alan's Gold name mismatch flagged without merging; remaining source-attribution fragments neutralized.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -3279,7 +3279,7 @@
         "en": "Boomachtige struik met bol, glimmend wijnrood blad en opstaande vruchten. Ontstaan als toevalszaailing in het Rotterdamse arboretum Trompenburg; De cultivar werd geïntroduceerd in 1975. Hoogte na 10 jaar circa 3 m."
       },
       "history": {
-        "nl": "Ontstaan als toevalszaailing in het Trompenburg Arboretum in Rotterdam. De bolstaande bladeren worden in de bron toegeschreven aan de kruising met Acer shirasawanum. In 1975 in de handel geïntroduceerd.",
+        "nl": "Ontstaan als toevalszaailing in het Trompenburg Arboretum in Rotterdam. De bolstaande bladeren worden in verband gebracht met de kruising met Acer shirasawanum. In 1975 in de handel geïntroduceerd.",
         "en": "The cultivar was selected by the Trompenburg Arboretum in the Netherlands. It is a cross between Acer palmatum and Acer shirasawanum."
       },
       "introduction_year": 1975,
@@ -5129,7 +5129,7 @@
       ],
       "group": "unknown",
       "traits": {
-        "nl": "Dwergvorm met bijzonder gespikkeld witbont blad. Het blad is groen met witte en roze spikkels; Het voorjaar is bijzonder spectaculair. Hoogte na 10 jaar circa 1,5 meter.",
+        "nl": "Dwergvorm met bijzonder gespikkeld witbont blad. Het blad is groen met witte en roze spikkels; de voorjaarskleur is bijzonder opvallend. Hoogte na 10 jaar circa 1,5 m.",
         "en": "Traits not yet individually verified."
       },
       "history": {
@@ -6216,7 +6216,7 @@
       ],
       "group": "unknown",
       "traits": {
-        "nl": "Brede struik met rood tot roze blad en roze bladnerven; de bijzondere bladkleur is vooral in het voorjaar opvallend. Dat ‘Aka-shigitatsu-sawa’ en ‘Beni-shigatatsu-sawa’ dezelfde cultivar aanduiden.",
+        "nl": "Brede struik met rood tot roze blad en roze bladnerven; de bijzondere bladkleur is vooral in het voorjaar opvallend. ‘Aka-shigitatsu-sawa’ en ‘Beni-shigatatsu-sawa’ worden als namen voor dezelfde cultivar gebruikt.",
         "en": "Broad shrub with red to pink foliage and pink leaf veins; the distinctive foliage colour is especially notable in spring. That ‘Aka-shigitatsu-sawa’ and ‘Beni-shigatatsu-sawa’ refer to the same cultivar."
       },
       "history": {
@@ -6277,7 +6277,7 @@
       "seasonal_characteristics": {
         "spring": "Rood tot roze blad met roze nerven; bijzonder opvallend in het voorjaar.",
         "summer": "De cultivar heeft de bladkleur als rood/roze, zonder een afzonderlijke zomerkleur te specificeren.",
-        "autumn": "Niet gespecificeerd in het geraadpleegde -profiel."
+        "autumn": "Niet vastgesteld."
       },
       "growth": {
         "height_after_10_years": "2 m (Esveld)",
@@ -6422,7 +6422,7 @@
       "seasonal_characteristics": {
         "spring": "Kersenrood jong voorjaarsblad.",
         "summer": "Blad verkleurt later naar groen.",
-        "autumn": "redelijk tot goede herfstkleuren, maar specificeert de kleur niet."
+        "autumn": "Redelijk tot goede herfstkleur; exacte tint niet vastgesteld."
       },
       "growth": {
         "height_after_10_years": "1.5 m (Esveld)",
@@ -6922,9 +6922,9 @@
       "plant_group": "Aureum-groep; hybride-oorsprong als waarschijnlijk vermeld",
       "growth_habit": "opgaand",
       "seasonal_characteristics": {
-        "spring": "Geelgroen; jonge groei kan warmer geel zijn volgens.",
+        "spring": "Geelgroen; jonge groei kan warmer geel uitlopen.",
         "summer": "Geelgroen.",
-        "autumn": "redelijk tot goed; beschrijft oranje-rood."
+        "autumn": "Redelijk tot goede herfstkleur; oranje-rood."
       },
       "growth": {
         "height_after_10_years": "circa 200 cm na 10 jaar",
@@ -7387,8 +7387,8 @@
       "plant_group": "Shirasawanum-groep (voorlopig)",
       "growth_habit": "Onbekend",
       "seasonal_characteristics": {
-        "spring": "Meer bronskleurig jong blad dan bij ‘Moonrise’ volgens de geraadpleegde specialistische bron.",
-        "summer": "Meer geelgroen dan ‘Moonrise’ volgens dezelfde bron.",
+        "spring": "Meer bronskleurig jong blad dan bij ‘Moonrise’.",
+        "summer": "Meer geelgroen blad dan bij ‘Moonrise’.",
         "autumn": "Onbekend; onvoldoende betrouwbaar vastgelegd."
       },
       "growth": {
@@ -7441,6 +7441,11 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Plantentuin Esveld — Acer palmatum ‘Alan’s Gold’",
+          "url": "https://esveld.nl/a/product/acer-palmatum-alans-gold/",
+          "supports": "Mogelijke naamvariant; niet gebruikt als bewijs voor Allen's Gold totdat identiteit/synonymie is bevestigd."
         }
       ],
       "historical_notes": {
@@ -7479,7 +7484,18 @@
       "photos": [],
       "data_completeness": "name only; traits pending",
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "field_evidence": {
+        "name_identity_review_2026_11_30": {
+          "status": "possible_name_variant_unresolved",
+          "database_name": "Allen's Gold",
+          "source_name": "Alan's Gold",
+          "note": "Niet samengevoegd en geen kenmerken overgenomen zonder bewijs dat beide namen dezelfde cultivar aanduiden.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-alans-gold/"
+          ]
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-amagi-shigure",
@@ -7488,7 +7504,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Kleinblijvende, langzaam groeiende Japanse esdoorn met opvallend donker generfde bladeren. Het blad loopt roze uit, verkleurt daarna rood en paars; de herfstkleuren omvatten oranje, rood en paars. Beschrijft een sterk reticulaat bladpatroon met dieppaarse nerven.",
+        "nl": "Kleinblijvende, langzaam groeiende Japanse esdoorn met opvallend donker generfde bladeren. Het blad loopt roze uit, verkleurt daarna rood en paars; de herfstkleuren omvatten oranje, rood en paars. De bladnerven vormen een sterk reticulair patroon.",
         "en": "A small, slow-growing Japanese maple with prominently dark-veined leaves. Foliage emerges pink, then changes through red and purple; autumn colours include orange, red and purple. The foliage has a strongly reticulated pattern with deep purple veining."
       },
       "history": {
@@ -7754,13 +7770,13 @@
       "name": "Amber Ghost",
       "accepted_name": "Acer palmatum 'Amber Ghost'",
       "synonyms": [],
-      "group": "unknown",
+      "group": "Reticulatum-groep",
       "traits": {
-        "nl": "Gereticuleerde Japanse esdoorn met contrasterende nerven. Het blad heeft roze nerven en een compacte groeiwijze; in de zomer kan het roze-groen blad met heldergroene nerven en amberkleurige tinten tonen. De bladuitloop is roze en amberkleurig met donkerder nervatuur.",
+        "nl": "Compacte Japanse esdoorn met bronsroze blad en contrasterende nerven. Behoort tot de Reticulatum-groep en trekt vooral in het voorjaar de aandacht. Hoogte na 10 jaar circa 2 m.",
         "en": "Reticulated Japanese maple with contrasting venation. The cultivar has pink-veined foliage and a compact habit; pink-green leaves with bright green veins and amber summer tones have also been described."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Onderdeel van de Ghost-serie die is geselecteerd door Talon Buchholz. Een exact introductiejaar is niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
@@ -7816,9 +7832,10 @@
         },
         {
           "name": "Plantentuin Esveld",
-          "title": "Plantentuin Esveld — Acer palmatum “Amber Ghost”",
+          "title": "Plantentuin Esveld — cultivarprofiel",
           "url": "https://esveld.nl/a/product/acer-palmatum-amber-ghost/",
-          "evidence_scope": "cultivar-specific profile"
+          "evidence_scope": "cultivar-specific profile",
+          "supports": "Reticulatum-groep, bronsroze blad met contrasterende nerven, compacte groei, hoogte/breedte en selectie door Talon Buchholz."
         },
         {
           "name": "The Maple Nursery",
@@ -7848,17 +7865,17 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Reticulatum Group",
-      "growth_habit": "bushy, rounded",
+      "plant_group": "Reticulatum-groep",
+      "growth_habit": "compact",
       "seasonal_characteristics": {
-        "spring": "Roze tot amberkleurig, met contrasterende groene/donkere nerven (bronnen beschrijven nuanceverschillen)",
-        "summer": "Amberkleurig; reticulatie blijft zichtbaar",
-        "autumn": "Rood en oranje"
+        "spring": "Bronsroze blad met contrasterende nerven; vooral in het voorjaar opvallend.",
+        "summer": "Roze generfd blad; verdere zomerkleur niet afzonderlijk gespecificeerd.",
+        "autumn": "Redelijk tot goede herfstkleur; exacte tint niet gespecificeerd."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Dawes Arboretum beschrijft de groei als krachtig/opgaand",
+        "height_after_10_years": "circa 2 m na 10 jaar",
+        "width_after_10_years": "75–100 cm",
+        "growth_rate": "Niet vermeld",
         "height": "Esveld: 1.5–2 m; The Maple Nursery: tot circa 2 m; Dawes Arboretum: circa 3 m in 10 jaar",
         "width": "Esveld: 0.75–1 m; The Maple Nursery: tot circa 1.5 m; Dawes Arboretum: circa 2.4 m in 10 jaar"
       },
@@ -8008,11 +8025,20 @@
             "url": "https://www.junker.co.uk/acer4_palmatum.htm"
           },
           "quote": "bright purple new bark"
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct Esveld-profiel gecontroleerd; selecteur en Reticulatum-groep bevestigd.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-amber-ghost/"
+          ]
         }
       },
       "conflicts": [],
       "research_status": "reviewed_with_direct_profile",
-      "research_note_batch2": "Esveld, The Maple Nursery en Dawes Arboretum geven cultivar-specifieke informatie. Afmetingen verschillen sterk tussen bronnen; waarden zijn niet tot één getal samengevoegd."
+      "research_note_batch2": "Esveld, The Maple Nursery en Dawes Arboretum geven cultivar-specifieke informatie. Afmetingen verschillen sterk tussen bronnen; waarden zijn niet tot één getal samengevoegd.",
+      "esveld_review_status": "direct-profile-reviewed",
+      "research_mode": "review_existing"
     },
     {
       "id": "cultivar-acer-palmatum-anne-irene",
@@ -8372,7 +8398,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Opgaande Japanse esdoorn met karakteristieke kurkachtige, gegroefde bast op oudere stam en takken. Het blad is groen en vijflobbig; de herfstkleur wordt door de bronnen beschreven als geel-oranje tot rood.",
+        "nl": "Opgaande Japanse esdoorn met karakteristieke kurkachtige, gegroefde bast op oudere stam en takken. Het blad is groen en vijflobbig; de herfstkleur varieert van geel en oranje tot rood.",
         "en": "Upright Japanese maple with distinctive corky, fissured bark on older trunks and branches. Leaves are green and five-lobed; sources describe autumn colour from yellow-orange to red."
       },
       "history": {
@@ -8469,7 +8495,7 @@
       "seasonal_characteristics": {
         "spring": "Niet specifiek beschreven in de geraadpleegde profielen",
         "summer": "Groen",
-        "autumn": "Geel, oranje en rood (bronafhankelijke nuance)",
+        "autumn": "Geel, oranje tot rood.",
         "winter": "Kurkachtige, ruwe bast op oudere stam en takken"
       },
       "growth": {
@@ -10667,9 +10693,9 @@
       "name": "Germaine's Gyration",
       "accepted_name": "Acer palmatum 'Germaine's Gyration'",
       "synonyms": [],
-      "group": "unknown",
+      "group": "Dissectum-groep",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Grootbladige, krachtig groeiende Dissectum-cultivar met bronsgroen blad. Hoogte na 10 jaar circa 1,5 m.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -10695,6 +10721,11 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://www.esveld.nl/htmldia/a/acpggy.htm",
+          "supports": "Grootbladige en sterk groeiende Dissectum-cultivar, bronsgroene bladkleur, hoogte na 10 jaar en winterhardheid."
         }
       ],
       "historical_notes": {
@@ -10703,7 +10734,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Germaine's Gyration'",
@@ -10712,17 +10743,17 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "plant_group": "Dissectum-groep",
+      "growth_habit": "krachtig groeiend, grootbladig en spreidend",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Bronsgroen blad; aparte voorjaarskleur niet vermeld.",
+        "summer": "Bronsgroen.",
+        "autumn": "Niet afzonderlijk beschreven."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 1,5 m na 10 jaar",
+        "width_after_10_years": "Niet vermeld",
+        "growth_rate": "Krachtig groeiend"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -10737,7 +10768,19 @@
         "wes"
       ],
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "esveld_review_status": "direct-profile-reviewed",
+      "research_status": "reviewed_with_direct_profile",
+      "research_mode": "review_existing",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Oud direct Esveld-profiel uit 2010 gecontroleerd; alleen expliciet beschreven kenmerken overgenomen.",
+          "source_urls": [
+            "https://www.esveld.nl/htmldia/a/acpggy.htm"
+          ]
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-ghost-dancer",
