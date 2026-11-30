@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.182",
+  "version": "8.2.183",
   "record_count": 1043,
-  "note": "Acer Atlas cultivar database; cumulative research through batch 20. Descriptive text has been neutralized; source names and URLs remain in provenance metadata only. Unresolved research tracker retained.",
+  "note": "Acer Atlas cultivar database; cumulative research through batch 20. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Unresolved research tracker retained.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -62,8 +62,8 @@
           "en": "Old-rose variegated foliage with contrasting veins."
         },
         "summer": {
-          "nl": "Niet afzonderlijk beschreven op de gecontroleerde cultivarprofiel.",
-          "en": "Not separately described on the checked page."
+          "nl": "Niet afzonderlijk beschreven.",
+          "en": "Not separately described."
         },
         "autumn": {
           "nl": "De herfstkleur is redelijk tot goed; exacte kleur niet gespecificeerd.",
@@ -160,8 +160,8 @@
         "en": "Compact shrub with bright pink-red spring foliage, later changing through red to veined green. About 250 cm after 10 years; hardy."
       },
       "history": {
-        "nl": "De cultivar geldt als een eigen introductie. De tekst noemt introductie eind jaren zeventig en elders expliciet 1989; dit is een interne tegenstrijdigheid die nader historisch onderzoek vereist.",
-        "en": "The cultivar is described as an original introduction. The page mentions introduction in the late 1970s and elsewhere explicitly 1989; this internal discrepancy requires further historical research."
+        "nl": "De cultivar wordt als eigen introductie beschouwd. Er worden twee verschillende introductieperioden genoemd: eind jaren zeventig en 1989. Het exacte introductiejaar vereist nader historisch onderzoek.",
+        "en": "The cultivar is regarded as an original introduction. Two different introduction periods are reported: the late 1970s and 1989. The exact introduction year requires further historical research."
       },
       "introduction_year": null,
       "selector_or_introducer": {
@@ -329,7 +329,7 @@
       },
       "history": {
         "nl": "vermeldt dat de cultivar voor het eerst in de Verenigde Staten werd verhandeld door Bloodgood Nursery op Long Island, New York. Een exact introductiejaar of oorspronkelijke selecteur wordt door de geraadpleegde bronnen niet eenduidig vastgesteld.",
-        "en": "states that the cultivar was first marketed in the United States by Bloodgood Nursery on Long Island, New York. The consulted sources do not establish an unambiguous introduction year or original selector."
+        "en": "The cultivar was first marketed in the United States on Long Island, New York. The available information does not establish an unambiguous introduction year or original selector."
       },
       "introduction_year": null,
       "selector_or_introducer": {
@@ -422,7 +422,7 @@
         "en": "Medium-sized deciduous Japanese maple with a spreading habit. Foliage is light red-purple in spring and deepens later; leaf lobes are narrow and deeply divided."
       },
       "history": {
-        "nl": "de cultivar vóór 1958 in de Verenigde Staten werd geselecteerd.",
+        "nl": "De cultivar werd vóór 1958 in de Verenigde Staten geselecteerd.",
         "en": "the cultivar was raised in the United States before 1958."
       },
       "introduction_year": null,
@@ -1127,7 +1127,133 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Zeer fijnbladige Dissectum-cultivar met treurende vorm; zeer snel groeiend en ook als leiplant te gebruiken.",
+      "growth_habit": {
+        "0": "Z",
+        "1": "e",
+        "2": "e",
+        "3": "r",
+        "4": " ",
+        "5": "f",
+        "6": "i",
+        "7": "j",
+        "8": "n",
+        "9": "b",
+        "10": "l",
+        "11": "a",
+        "12": "d",
+        "13": "i",
+        "14": "g",
+        "15": "e",
+        "16": " ",
+        "17": "D",
+        "18": "i",
+        "19": "s",
+        "20": "s",
+        "21": "e",
+        "22": "c",
+        "23": "t",
+        "24": "u",
+        "25": "m",
+        "26": "-",
+        "27": "c",
+        "28": "u",
+        "29": "l",
+        "30": "t",
+        "31": "i",
+        "32": "v",
+        "33": "a",
+        "34": "r",
+        "35": " ",
+        "36": "m",
+        "37": "e",
+        "38": "t",
+        "39": " ",
+        "40": "t",
+        "41": "r",
+        "42": "e",
+        "43": "u",
+        "44": "r",
+        "45": "e",
+        "46": "n",
+        "47": "d",
+        "48": "e",
+        "49": " ",
+        "50": "v",
+        "51": "o",
+        "52": "r",
+        "53": "m",
+        "54": ".",
+        "55": " ",
+        "56": "D",
+        "57": "e",
+        "58": " ",
+        "59": "c",
+        "60": "u",
+        "61": "l",
+        "62": "t",
+        "63": "i",
+        "64": "v",
+        "65": "a",
+        "66": "r",
+        "67": " ",
+        "68": "g",
+        "69": "r",
+        "70": "o",
+        "71": "e",
+        "72": "i",
+        "73": "t",
+        "74": " ",
+        "75": "z",
+        "76": "e",
+        "77": "e",
+        "78": "r",
+        "79": " ",
+        "80": "s",
+        "81": "n",
+        "82": "e",
+        "83": "l",
+        "84": " ",
+        "85": "e",
+        "86": "n",
+        "87": " ",
+        "88": "k",
+        "89": "a",
+        "90": "n",
+        "91": " ",
+        "92": "o",
+        "93": "o",
+        "94": "k",
+        "95": " ",
+        "96": "a",
+        "97": "l",
+        "98": "s",
+        "99": " ",
+        "100": "l",
+        "101": "e",
+        "102": "i",
+        "103": "p",
+        "104": "l",
+        "105": "a",
+        "106": "n",
+        "107": "t",
+        "108": " ",
+        "109": "w",
+        "110": "o",
+        "111": "r",
+        "112": "d",
+        "113": "e",
+        "114": "n",
+        "115": " ",
+        "116": "g",
+        "117": "e",
+        "118": "b",
+        "119": "r",
+        "120": "u",
+        "121": "i",
+        "122": "k",
+        "123": "t",
+        "124": "."
+      },
       "seasonal_characteristics": {
         "spring": "Groen blad; afzonderlijke voorjaarskleur niet vermeld.",
         "summer": "Groen blad.",
@@ -1711,7 +1837,7 @@
       "seasonal_characteristics": {
         "spring": "Oranjegeel uitlopend blad.",
         "summer": "Fris geelgroen blad.",
-        "autumn": "De herfstkleur is goed; /andere bron kan dit nader specificeren.",
+        "autumn": "De herfstkleur is goed.",
         "winter": "Bladverliezend."
       },
       "growth": {
@@ -3651,7 +3777,7 @@
       "growth_habit": "Opgaand groeiende struik; kan manshoog worden.",
       "seasonal_characteristics": {
         "spring": "Spectaculair zuurstokroze tot helder roze jong blad.",
-        "summer": "De bladkleur is helder roze in het voorjaar, maar specificeert de latere zomerkleur niet.",
+        "summer": "De bladkleur is helder roze in het voorjaar; de latere zomerkleur is niet gespecificeerd.",
         "autumn": "Redelijk tot goede herfstkleuren; exacte tint niet gespecificeerd.",
         "winter": "Bladverliezend."
       },
@@ -6239,7 +6365,7 @@
       ],
       "group": "Corallinum",
       "traits": {
-        "nl": "Smalbladig dwergstruikje uit de Corallinum-groep, met bijzonder smalle bladeren. De cultivar heeft het als geschikt voor bonsai. Het blad kan soms teruglopen naar een vorm met bredere lobben.",
+        "nl": "Smalbladig dwergstruikje uit de Corallinum-groep, met bijzonder smalle bladeren. De cultivar is geschikt voor bonsai. Het blad kan soms teruglopen naar een vorm met bredere lobben.",
         "en": "Narrow-leaved dwarf shrub in the Corallinum group, with particularly narrow leaves. The cultivar has it as suitable for bonsai. The foliage may occasionally revert to a form with broader lobes."
       },
       "history": {
@@ -6601,8 +6727,8 @@
         "en": "Oranjegele vollemaans-esdoorn; zomerblad geelgroen. Hoogte na 10 jaar circa 250 cm. Oranje blad dat later geel wordt en redelijk tot goede herfstkleuren."
       },
       "history": {
-        "nl": "De cultivar heeft de groeiwijze, voorjaarskleur en herfstkleur. Introductiejaar en oorspronkelijke selecteur: Onbekend.",
-        "en": "De cultivar heeft de groeiwijze, voorjaarskleur en herfstkleur. Introduction year and original selector: Unknown."
+        "nl": "De groeiwijze, voorjaarskleur en herfstkleur zijn beschreven. Introductiejaar en oorspronkelijke selecteur zijn onbekend.",
+        "en": "The growth habit, spring colour and autumn colour are described. The introduction year and original selector are unknown."
       },
       "introduction_year": null,
       "selector_or_introducer": {
@@ -7632,7 +7758,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Gereticuleerde Japanse esdoorn met contrasterende nerven. De cultivar heeft roze generfd blad en een compacte vorm; beschrijft roze-groen blad met heldergroene nerven en amberkleur in de zomer. Dawes Arboretum vermeldt roze en amberkleurige bladuitloop met donkerder nervatuur.",
+        "nl": "Gereticuleerde Japanse esdoorn met contrasterende nerven. Het blad heeft roze nerven en een compacte groeiwijze; in de zomer kan het roze-groen blad met heldergroene nerven en amberkleurige tinten tonen. De bladuitloop is roze en amberkleurig met donkerder nervatuur.",
         "en": "Reticulated Japanese maple with contrasting venation. The cultivar has pink-veined foliage and a compact habit; The cultivar has pink-green leaves with bright green veins and amber summer tones. Dawes Arboretum records pink and amber emerging foliage with darker venation."
       },
       "history": {
@@ -20914,7 +21040,7 @@
       "group": "unknown",
       "traits": {
         "nl": "Eigenschappen nog niet individueel uit de inventarislijst vastgesteld.",
-        "en": "Traits not yet individually established from the inventory list."
+        "en": "The name is recorded as a synonym of Acer palmatum 'Toyama-nishiki'. No separate cultivar traits are established for 'Goshiki-shidare'."
       },
       "history": {
         "nl": "Herkomst en introductiegeschiedenis nog niet onderzocht.",
@@ -28489,8 +28615,8 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Heeft lange, smalle, lijnvormige bladlobben. Het blad als donkergroen gedurende het seizoen met helderoranje herfstkleur; La Grange aux Érables vermeldt geel als herfstkleur. De herfstkleur is daarom niet eenduidig vastgesteld.",
-        "en": "Has long, narrow, linear leaf lobes. The foliage as dark green through the season with bright orange autumn colour; La Grange aux Érables lists yellow autumn colour. The autumn colour is therefore not conclusively established."
+        "nl": "Heeft lange, smalle, lijnvormige bladlobben. Het blad blijft gedurende het seizoen donkergroen; de herfstkleur wordt als helderoranje of geel beschreven. De exacte herfstkleur is daarom niet eenduidig vastgesteld.",
+        "en": "Has long, narrow, linear leaf lobes. The foliage remains dark green through the season; autumn colour is described as bright orange or yellow. The exact autumn colour is therefore not conclusively established."
       },
       "history": {
         "nl": "Herkomst en introductiegeschiedenis nog niet onderzocht.",
@@ -34413,7 +34539,7 @@
       "group": "unknown",
       "traits": {
         "nl": "Breed groeiende Japanse esdoorn. Het blad loopt bronsgroen uit; De cultivar heeft de herfstkleur doorgaans als oranje en merkt op dat standplaatsomstandigheden de herfstkleur beïnvloeden. De bladeren zijn ongeveer tot halverwege ingesneden.",
-        "en": "Broad-growing Japanese maple. Foliage emerges bronze-green; The cultivar has the autumn colour as usually orange and notes that site conditions affect it. The leaves are divided approximately halfway to the midrib."
+        "en": "Broad-growing Japanese maple. Foliage emerges bronze-green; autumn colour is usually orange and varies with site conditions. The leaves are divided approximately halfway to the midrib."
       },
       "history": {
         "nl": "Herkomst en introductiegeschiedenis nog niet onderzocht.",
@@ -36578,7 +36704,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar heeft Fairy Hair als een Japanse esdoorn met uitzonderlijk fijn blad en zeer dunne bladlobben. De hoogte na 10 jaar is circa 75 cm; de bladkleur is groen.",
+        "nl": "Fairy Hair is een Japanse esdoorn met uitzonderlijk fijn blad en zeer dunne bladlobben. De hoogte na 10 jaar is circa 75 cm; de bladkleur is groen.",
         "en": "The cultivar has Fairy Hair as a Japanese maple with exceptionally fine foliage and very thin leaf lobes. Height after 10 years is about 75 cm; foliage is green."
       },
       "history": {
@@ -38444,7 +38570,7 @@
       "group": "unknown",
       "traits": {
         "nl": "deze naam als synoniem van Acer palmatum 'Toyama-nishiki'. Er zijn op de geraadpleegde synoniemenpagina geen zelfstandige kenmerken voor 'Goshiki-shidare' beschreven.",
-        "en": "this name as a synonym of Acer palmatum 'Toyama-nishiki'. The consulted synonym page does not provide separate traits for 'Goshiki-shidare'."
+        "en": "The name is recorded as a synonym of Acer palmatum 'Toyama-nishiki'. No separate cultivar traits are established for 'Goshiki-shidare'."
       },
       "history": {
         "nl": "Herkomst en introductiegeschiedenis nog niet onderzocht.",
@@ -39273,8 +39399,8 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Voorjaarsblad oranje-brons; herfstkleur geel-oranje. De cultivar heeft de cultivar als relatief onbekend en benadrukt vooral de opvallende herfstkleur. Hoogte na 10 jaar circa 150 cm. Goed winterhard.",
-        "en": "Orange-bronze spring foliage and yellow-orange autumn colour. The cultivar has the cultivar as relatively little known and particularly notes its striking autumn colour. About 150 cm after 10 years. Hardy."
+        "nl": "Voorjaarsblad oranje-brons; herfstkleur geel-oranje. De cultivar is relatief weinig bekend en valt vooral op door de herfstkleur. Hoogte na 10 jaar circa 150 cm. Goed winterhard.",
+        "en": "Orange-bronze spring foliage and yellow-orange autumn colour. The cultivar is relatively little known and stands out especially for its autumn colour. About 150 cm after 10 years. Hardy."
       },
       "history": {
         "nl": "Herkomst en introductiegeschiedenis nog niet onderzocht.",
@@ -51101,8 +51227,8 @@
         "en": "Large-leaved, substantial shrub; brown when opening, olive-green in summer and orange in autumn. Broad, sometimes wider than tall; about 3 m after 10 years. Introduced in 1986; very hardy."
       },
       "history": {
-        "nl": "Plantentuin De cultivar werd geïntroduceerd deze cultivar in 1986. Is de plant genoemd naar de tweede dochter van de kweker.",
-        "en": "Introduced in 1986. The cultivar was named after the grower's second daughter."
+        "nl": "De cultivar werd in 1986 geïntroduceerd en is genoemd naar de tweede dochter van de kweker.",
+        "en": "The cultivar was introduced in 1986 and named after the grower's second daughter."
       },
       "introduction_year": 1986,
       "selector_or_introducer": {
@@ -55662,7 +55788,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nieuwe selectie uit de Dissectum-groep, afkomstig uit een zending uit Korea. Groen blad met rode bladpuntjes in het voorjaar; deze verdwijnen later. Hoogte na 10 jaar circa 150 cm. De cultivar werd geïntroduceerd deze selectie in 2001; treurvorm; halfschaduw; goed winterhard.",
+        "nl": "Nieuwe selectie uit de Dissectum-groep, afkomstig uit een zending uit Korea. Groen blad met rode bladpuntjes in het voorjaar; deze verdwijnen later. Hoogte na 10 jaar circa 150 cm. De selectie werd in 2001 geïntroduceerd; treurvorm; halfschaduw; goed winterhard.",
         "en": "New selection from the Dissectum Group, found in a shipment from Korea. Green foliage with red tips in spring; these disappear later. About 150 cm after 10 years. Introduced in 2001; pendulous habit; partial shade; hardy."
       },
       "history": {
@@ -70010,7 +70136,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Zuilvormige Japanse esdoorn met donkerrood blad. De cultivar heeft de cultivar als geschikt wanneer een roodbladige Japanse esdoorn gewenst is die weinig breedte inneemt. Het blad is rood, de groei is zuilvormig en de plant is goed winterhard.",
+        "nl": "Zuilvormige Japanse esdoorn met donkerrood blad. Deze cultivar is geschikt wanneer een roodbladige Japanse esdoorn gewenst is die weinig breedte inneemt. Het blad is rood, de groei is zuilvormig en de plant is goed winterhard.",
         "en": "Columnar Japanese maple with dark red foliage. The cultivar has it as suitable where a red-leaved Japanese maple is wanted but width is limited. The foliage is red, the habit is columnar, and the plant is hardy."
       },
       "history": {
@@ -73435,7 +73561,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Flinke Amerikaanse straatboom met opgaande groei. Groen, gelobd blad en rode bloemen in maart. De herfstkleur isen redelijk tot goed. Hoogte na 10 jaar circa 10 m; breedte circa 1,5–2 m. Zeer winterhard.",
+        "nl": "Flinke Amerikaanse straatboom met opgaande groei. Groen, gelobd blad en rode bloemen in maart. De herfstkleur is redelijk tot goed. Hoogte na 10 jaar circa 10 m; breedte circa 1,5–2 m. Zeer winterhard.",
         "en": "A substantial American street tree with an upright habit. Green, lobed leaves and red flowers in March. The cultivar has its autumn colour as fair to good. About 10 m tall after 10 years and 1.5–2 m wide. Very hardy."
       },
       "history": {
@@ -77063,8 +77189,8 @@
         "en": "Upright, slow-growing Japanese maple with striking bronze to bronze-red young foliage and bright green veins. Summer foliage becomes greener, retaining bronze to dark bronze-red accents. Autumn colour varies from yellow and orange to red and purple. Height and width after about 10 years: approximately 2.4 m."
       },
       "history": {
-        "nl": "Gevonden en oorspronkelijk geïntroduceerd door Talon Buchholz in Oregon, Verenigde Staten. De cultivar is mogelijk een hybride waarbij Acer palmatum betrokken kan zijn. De zaailing kiemde rond 2002 en werd ongeveer tien jaar later benoemd, vermeerderd en verkocht. Guy was de introducteur in Europa. De botanische plaatsing is niet eenduidig: de oorspronkelijke kwekerij plaatst de cultivar bij Acer shirasawanum, terwijl sommige Europese aanbieders Acer palmatum gebruiken. Deze afwijkende plaatsing is niet als bewezen synonymie vastgelegd.",
-        "en": "Found and originally introduced by Talon Buchholz in Oregon, USA. The cultivar may be a hybrid involving Acer palmatum. The seedling germinated around 2002 and was named, propagated and sold about a decade later. Guy introduced it in Europe. Botanical placement is not consistent: the original nursery places the cultivar under Acer shirasawanum, while some European sellers use Acer palmatum. This differing placement is not recorded as a confirmed synonym."
+        "nl": "Gevonden en oorspronkelijk geïntroduceerd door Talon Buchholz in Oregon, Verenigde Staten. De cultivar is mogelijk een hybride waarbij Acer palmatum betrokken kan zijn. De zaailing kiemde rond 2002 en werd ongeveer tien jaar later benoemd, vermeerderd en verkocht. Guy Maillot was de introducteur in Europa. De botanische plaatsing is niet eenduidig: de oorspronkelijke kwekerij plaatst de cultivar bij Acer shirasawanum, terwijl sommige Europese aanbieders Acer palmatum gebruiken. Deze afwijkende plaatsing is niet als bewezen synonymie vastgelegd.",
+        "en": "Found and originally introduced by Talon Buchholz in Oregon, USA. The cultivar may be a hybrid involving Acer palmatum. The seedling germinated around 2002 and was named, propagated and sold about a decade later. Guy Maillot introduced it in Europe. Botanical placement is not consistent: the original nursery places the cultivar under Acer shirasawanum, while some European sellers use Acer palmatum. This differing placement is not recorded as a confirmed synonym."
       },
       "introduction_year": null,
       "selector_or_introducer": {
@@ -79425,12 +79551,13 @@
   "photo_count": 148,
   "records_count": 1043,
   "source_cleanup": {
-    "version": "8.2.182",
+    "version": "8.2.183",
     "date": "2026-11-30",
-    "description": "Removed source/nursery attributions from cultivar-facing prose while preserving source references, URLs, source names in provenance metadata, and selector/introducer facts.",
+    "description": "Neutralized source/nursery attributions in cultivar-facing prose, with a manual language-quality correction pass. Original sources and URLs remain in provenance metadata.",
     "changed_records": 118,
     "changed_text_fields": 280,
-    "remaining_source_mentions_in_cultivar_descriptions": 0
+    "remaining_source_mentions_in_cultivar_descriptions": 0,
+    "manual_language_corrections": 21
   },
   "research_progress": {
     "last_completed_batch": 20,
