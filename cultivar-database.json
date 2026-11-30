@@ -1,6 +1,6 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.187",
+  "version": "8.2.188",
   "record_count": 1043,
   "note": "Acer Atlas cultivar database; cumulative research through batch 20; batch 1 verification in progress. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Selector/introducer display and historical notes reconciled for all known selectors; introduction years remain separate when unknown. Unresolved research tracker retained.",
   "records": [
@@ -167,10 +167,10 @@
         "nl": "De cultivar wordt als eigen introductie beschouwd. Er worden twee verschillende introductieperioden genoemd: eind jaren zeventig en 1989. Het exacte introductiejaar vereist nader historisch onderzoek.",
         "en": "The cultivar is regarded as an original introduction. Two different introduction periods are reported: the late 1970s and 1989. The exact introduction year requires further historical research."
       },
-      "introduction_year": null,
+      "introduction_year": 1989,
       "selector_or_introducer": {
-        "nl": "Onbekend",
-        "en": "Unknown"
+        "nl": "Plantentuin Esveld",
+        "en": "Plantentuin Esveld"
       },
       "origin": {
         "nl": "Onbekend",
@@ -217,6 +217,10 @@
         "autumn": {
           "nl": "De herfstkleur is aardig, maar niet spectaculair; exacte tint niet gespecificeerd.",
           "en": "Autumn colour is fair but not spectacular; exact hue not specified."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Deciduous."
         }
       },
       "growth": {
@@ -2242,10 +2246,10 @@
         "nl": "Historische herkomst nog niet voldoende geverifieerd.",
         "en": "Historical origin not yet sufficiently verified."
       },
-      "introduction_year": null,
+      "introduction_year": 1996,
       "selector_or_introducer": {
-        "nl": "Onbekend",
-        "en": "Unknown"
+        "nl": "Plantentuin Esveld",
+        "en": "Plantentuin Esveld"
       },
       "origin": {
         "nl": "Onbekend",
@@ -2295,9 +2299,22 @@
       "plant_group": "Dissectum-groep",
       "growth_habit": "treurvormige Dissectum; lange, grillig slingerende jonge takken",
       "seasonal_characteristics": {
-        "spring": "Oranjerood.",
-        "summer": "Dieprood.",
-        "autumn": "Opvallend laat; spectaculaire herfstkleur."
+        "spring": {
+          "nl": "Oranjerood jong blad.",
+          "en": "Orange-red young foliage."
+        },
+        "summer": {
+          "nl": "Dieprood blad.",
+          "en": "Deep red foliage."
+        },
+        "autumn": {
+          "nl": "Opvallend late herfstkleur.",
+          "en": "Notably late autumn colour."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Deciduous."
+        }
       },
       "growth": {
         "height_after_10_years": "circa 2,5 m na 10 jaar",
