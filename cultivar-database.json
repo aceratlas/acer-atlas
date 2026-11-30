@@ -1,6 +1,6 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.189",
+  "version": "8.2.190",
   "record_count": 1043,
   "note": "Acer Atlas cultivar database; cumulative research through batch 20; batch 1 verification in progress. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Selector/introducer display and historical notes reconciled for all known selectors; introduction years remain separate when unknown. Unresolved research tracker retained.",
   "records": [
@@ -2656,10 +2656,10 @@
         "nl": "Historische herkomst nog niet voldoende geverifieerd.",
         "en": "Historical origin not yet sufficiently verified."
       },
-      "introduction_year": null,
+      "introduction_year": 1967,
       "selector_or_introducer": {
-        "nl": "Onbekend",
-        "en": "Unknown"
+        "nl": "Plantentuin Esveld",
+        "en": "Plantentuin Esveld"
       },
       "origin": {
         "nl": "Onbekend",
@@ -2711,7 +2711,8 @@
       "seasonal_characteristics": {
         "spring": "Rood blad; detail van de kleurverloop niet volledig in de geraadpleegde passage.",
         "summer": "Niet volledig beschreven in de geraadpleegde passage.",
-        "autumn": "Niet volledig beschreven in de geraadpleegde passage."
+        "autumn": "Niet volledig beschreven in de geraadpleegde passage.",
+        "winter": "Bladverliezend."
       },
       "growth": {
         "height_after_10_years": "Onbekend",
