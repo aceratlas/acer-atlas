@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.194",
+  "version": "8.2.195",
   "record_count": 1043,
-  "note": "Version 8.2.194: continued first-105 cultivar review; Amber Ghost and Germaine's Gyration enriched from direct Esveld profiles; possible Allen's Gold/Alan's Gold name mismatch flagged without merging; remaining source-attribution fragments neutralized.",
+  "note": "Version 8.2.195: first-105 cultivar review continued; 13 cultivar records enriched with cultivar-specific source evidence, selectors, origins, groups, growth and seasonal traits. Duplicate source URLs checked; unknown values left unresolved.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -8232,7 +8232,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Compacte, langzaam groeiende dwergvorm met kleine, dicht op elkaar staande bladeren. Het blad is groen met roze-bruin getinte punten in het voorjaar en op nieuwe zomerscheuten; de herfstkleur is scharlakenoranje.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -8258,6 +8258,21 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Royal Horticultural Society — Acer palmatum ‘Akita-yatsubusa’",
+          "url": "https://www.rhs.org.uk/plants/269426/acer-palmatum-akita-yatsubusa-dw/details",
+          "supports": "Dwarf group, compact and slow-growing habit."
+        },
+        {
+          "title": "Japon-Import — Akita yatsubusa",
+          "url": "https://www.japonimport.com/en/boutique/37_acer-palmatum/11921_akita-yatsubusa",
+          "supports": "Small dense foliage, spring and summer shoot colour, scarlet-orange autumn colour and compact habit."
+        },
+        {
+          "title": "Hawksridge Farms — Akita Yatsubusa",
+          "url": "https://www.hawksridgefarms.com/viewplant.php?id=1229",
+          "supports": "Dense rounded habit, mature size and seasonal foliage description."
         }
       ],
       "historical_notes": {
@@ -8266,7 +8281,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Akita yatsubusa'",
@@ -8276,16 +8291,17 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "compact en langzaam groeiend",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Groen blad met roze-bruin getinte punten.",
+        "summer": "Groen blad; nieuwe scheuten kunnen roze-bruin getint zijn.",
+        "autumn": "Scharlakenoranje."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Langzaam",
+        "height": "Minder dan 2 m"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -8295,8 +8311,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Cultivar-specifieke blad- en groeigegevens uit drie bronnen; selecteur en introductiejaar blijven onbekend.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Cultivar-specifieke blad- en groeigegevens uit drie bronnen; selecteur en introductiejaar blijven onbekend."
+        }
+      }
     },
     {
       "id": "cultivar-acer-japonicum-ao-jutan",
@@ -9209,23 +9233,25 @@
       "id": "cultivar-acer-ginnala-bailey-compact",
       "name": "Bailey Compact",
       "accepted_name": "Acer ginnala 'Bailey Compact'",
-      "synonyms": [],
+      "synonyms": [
+        "Compacta"
+      ],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Compacte, dichtvertakte vorm van de Amoer-esdoorn met glanzend groen blad en geurende bloemen. De herfstkleur varieert van oranje tot scharlakenrood. De struik bereikt ongeveer 2,5 m hoogte.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Geselecteerd en geïntroduceerd door Bailey Nursery in St. Paul, Minnesota, in of vóór 1975.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Bailey Nursery",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "St. Paul, Minnesota, Verenigde Staten",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -9238,6 +9264,16 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Trees and Shrubs Online — Acer tataricum",
+          "url": "https://www.treesandshrubsonline.org/articles/acer/acer-tataricum/",
+          "supports": "Compacte vorm, hoogte, herfstkleur, synonymie en selectie/introductie in of vóór 1975."
+        },
+        {
+          "title": "Bailey Nurseries — Bailey Compact Amur Maple",
+          "url": "https://shop.baileynurseries.com/Product/Detail/0424",
+          "supports": "Dichte compacte ronde habitus, glanzend groen blad, geurende bloemen en oranje-scharlaken herfstkleur."
         }
       ],
       "historical_notes": {
@@ -9246,7 +9282,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer ginnala 'Bailey Compact'",
@@ -9256,16 +9292,18 @@
       },
       "species": "Acer ginnala",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "compact, dichtvertakt en rond",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Glanzend groen blad; geurende bloemen.",
+        "summer": "Glanzend groen blad.",
+        "autumn": "Oranje tot scharlakenrood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Compacte groei",
+        "height": "circa 2,5 m",
+        "width": "circa 2,1–2,4 m"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -9275,8 +9313,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Selectie en introductie in of vóór 1975 bevestigd; jaartal niet als exact introductiejaar ingevuld.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Selectie en introductie in of vóór 1975 bevestigd; jaartal niet als exact introductiejaar ingevuld."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-catalina-yatsubusa",
@@ -9285,11 +9331,11 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Bonte, compact groeiende selectie uit Mikawa yatsubusa met dicht opeen liggende, dakpansgewijs geplaatste bladeren. Jong blad heeft onregelmatige geel- tot limoengroene randen en donkergroene vlekken; ouder blad kan een donker centrum met lichtere groene punten tonen. De groei is meer opgaand dan bij andere Mikawa-selecties. Herfstkleur oranje tot rood.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Nieuwere bonte selectie uit Mikawa yatsubusa. De oorspronkelijke selecteur en het introductiejaar zijn niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
@@ -9311,6 +9357,16 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Mr Maple — Acer palmatum ‘Catalina yatsubusa’",
+          "url": "https://mrmaple.com/collections/buy-japanese-maples/products/buy-acer-palmatum-catalina-yatsubusa-dwarf-japanese-maple",
+          "supports": "Variegatie, bladontwikkeling, gelaagde habitus, maat na 10 jaar en herfstkleur."
+        },
+        {
+          "title": "Conifer Kingdom — Catalina yatsubusa",
+          "url": "https://www.coniferkingdom.com/acer-palmatum-catalina-yatsubusa-japanese-maple/",
+          "supports": "Bevestiging van compacte opgaande vorm, bonte bladkleur, groeisnelheid en maat na 10 jaar."
         }
       ],
       "historical_notes": {
@@ -9319,7 +9375,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Catalina yatsubusa'",
@@ -9329,16 +9385,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "compact, dicht gelaagd en meer opgaand dan andere Mikawa-yatsubusa-selecties",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Onregelmatig bont jong blad met geel- tot limoengroene randen en donkergroene vlekken.",
+        "summer": "Ouder blad kan een donker centrum met lichtere groene punten ontwikkelen.",
+        "autumn": "Oranje tot rood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 1,5–1,8 m na 10 jaar",
+        "width_after_10_years": "circa 1,2 m",
+        "growth_rate": "Dwergvorm"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -9348,8 +9404,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Twee cultivar-specifieke bronnen stemmen overeen over bont blad, compacte opgaande groei en herfstkleur.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Twee cultivar-specifieke bronnen stemmen overeen over bont blad, compacte opgaande groei en herfstkleur."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-clara-bell",
@@ -9504,16 +9568,16 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Compacte dwergvorm ontstaan als bezemmutatie op een koraalbast-Japanse esdoorn. Het jonge blad is roze-geelgroen en wordt in de zomer donkergroen. De takken kleuren in de winter rood. De herfstkleur wordt beschreven van helder geel tot oranje-rood.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "De dwergmutatie werd ontdekt op een koraalbast-Japanse esdoorn en vervolgens door enten vermeerderd. Een introductiejaar is niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Mr Maple (ontdekker en vermeerderaar)",
         "en": "Unknown"
       },
       "origin": {
@@ -9530,6 +9594,16 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Mr Maple — Acer palmatum ‘Cupid’",
+          "url": "https://mrmaple.com/blogs/news/acer-palmatum-cupid-cultivar-spotlight",
+          "supports": "Ontdekking als dwerg-besommutatie op een koraalbast-Japanse esdoorn, verwachte maat en gele herfstkleur."
+        },
+        {
+          "title": "Maillot Érable — Cupid",
+          "url": "https://www.maillot-erable.com/en/boutique/37_acer-palmatum/12204_cupid",
+          "supports": "Seizoensverloop van blad en rood winterhout; gebruikt om kleurverschil tussen bronnen te signaleren."
         }
       ],
       "historical_notes": {
@@ -9538,7 +9612,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Cupid'",
@@ -9548,16 +9622,18 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "compacte, dicht groeiende dwergvorm",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Roze-geelgroen jong blad.",
+        "summer": "Donkergroen blad.",
+        "autumn": "Heldergeel tot oranje-rood; de beschreven tint verschilt per bron.",
+        "winter": "Rood hout op de takken van de voorgaande twee jaren."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Dwergvorm; circa 1,8–2,4 m na 15 jaar",
+        "height": "circa 1,8–2,4 m na 15 jaar"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -9567,8 +9643,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Cultivar-specifieke oorsprong en seizoenskenmerken gecontroleerd; herfstkleur varieert in de bronnen en is daarom als bereik vermeld.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Cultivar-specifieke oorsprong en seizoenskenmerken gecontroleerd; herfstkleur varieert in de bronnen en is daarom als bereik vermeld."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-dark-ghost",
@@ -9809,14 +9893,16 @@
       "id": "cultivar-acer-palmatum-dragon-tears",
       "name": "Dragon Tears",
       "accepted_name": "Acer palmatum 'Dragon Tears'",
-      "synonyms": [],
-      "group": "unknown",
+      "synonyms": [
+        "JN4"
+      ],
+      "group": "Matsumurae-groep",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Handelsnaam voor de selectie JN4. De cultivar wordt ingedeeld bij de Matsumurae-groep, met diep ingesneden bladlobben. Overige cultivar-specifieke blad-, groei- en seizoenskenmerken zijn nog niet voldoende vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "‘Dragon Tears’ is de handelsnaam die wordt gebruikt voor de selectie JN4. Een oorspronkelijke selecteur en introductiejaar zijn niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
@@ -9838,6 +9924,16 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Royal Horticultural Society — Acer palmatum [Dragon Tears] (‘JN4’)",
+          "url": "https://www.rhs.org.uk/plants/539903/acer-palmatum-dragon-tears-jn4-m/details",
+          "supports": "Handelsnaam, synoniem JN4, naamstatus en Matsumurae-groep."
+        },
+        {
+          "title": "Plant Collections Network — Acer palmatum ‘JN4’ / Dragon Tears",
+          "url": "https://members.publicgardens.org/wp-content/uploads/2018/09/PCN-Acer-2017-Holdings.pdf#page=98",
+          "supports": "Bevestigt de koppeling tussen selectiecode JN4 en de naam Dragon Tears."
         }
       ],
       "historical_notes": {
@@ -9846,7 +9942,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Dragon Tears'",
@@ -9855,7 +9951,7 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Onbekend",
+      "plant_group": "Matsumurae-groep",
       "growth_habit": "Onbekend",
       "seasonal_characteristics": {
         "spring": "Onbekend",
@@ -9875,8 +9971,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Naamidentiteit en handelsnaam bevestigd; geen blad- of groeikenmerken afgeleid uit de naamvermelding.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Naamidentiteit en handelsnaam bevestigd; geen blad- of groeikenmerken afgeleid uit de naamvermelding."
+        }
+      }
     },
     {
       "id": "cultivar-acer-carpinifolium-esveld-select",
@@ -10540,20 +10644,20 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Uiterst langzaam groeiende, dwergachtige treurvorm met zeer fijn ingesneden, kantachtig blad. Het jonge blad kan bijna zilverkleurig zijn en wordt later groen. De herfstkleur kan goudgeel, oranje en rood zijn.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Ontdekt door Billy Schwartz bij Red Maple Nursery in Pennsylvania. Er wordt vermoed dat de cultivar een hybride is met Acer palmatum dissectum, maar die afstamming is niet bevestigd.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Billy Schwartz (ontdekker)",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Pennsylvania, Verenigde Staten",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -10566,6 +10670,21 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Mr Maple — Acer japonicum × ‘Gossamer’",
+          "url": "https://mrmaple.com/blogs/news/acer-japonicum-x-gossamer-cultivar-spotlight",
+          "supports": "Ontdekker, zeer fijne bladinsnijding, bijna zilveren voorjaarskleur en dwergachtige treurvorm; mogelijke hybride-afkomst uitdrukkelijk als vermoeden behandeld."
+        },
+        {
+          "title": "Maple Ridge Nursery — Gossamer",
+          "url": "https://japanesemaplesandconifers.com/collections/compact-japanese-maples/products/acer-japonicum-gossamer",
+          "supports": "Maat na 10 jaar, bladkleur en herfstkleuren."
+        },
+        {
+          "title": "Broken Arrow Nursery — 2021 Retail Catalog",
+          "url": "https://d29wjyh4gwfh00.cloudfront.net/pdf/Trees-2021.pdf#page=2",
+          "supports": "Beschrijft de fijne bladstructuur en vermeldt de hybride-afkomst als waarschijnlijk, niet bewezen."
         }
       ],
       "historical_notes": {
@@ -10574,7 +10693,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer japonicum 'Gossamer'",
@@ -10584,16 +10703,16 @@
       },
       "species": "Acer japonicum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "zeer langzaam groeiend, dwergachtig en treurend",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Bijna zilverkleurig jong blad.",
+        "summer": "Groen, zeer fijn ingesneden blad.",
+        "autumn": "Goudgeel, oranje en rood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 0,9–1,5 m",
+        "width_after_10_years": "circa 0,6–0,9 m",
+        "growth_rate": "Zeer langzaam"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -10603,8 +10722,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Cultivarprofiel aangevuld; mogelijke hybride-afkomst nadrukkelijk niet als bewezen taxonomie opgeslagen.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Cultivarprofiel aangevuld; mogelijke hybride-afkomst nadrukkelijk niet als bewezen taxonomie opgeslagen."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-geisha-gone-wild",
@@ -11376,20 +11503,20 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Kleine, krachtige boom met een dichte, afgeronde kroon en regelmatig vertakte, soms gedraaide takken. Het blad loopt paarsachtig uit en wordt daarna olijfgroen met paarse randen. De herfstkleur is helder diepgeel.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Geselecteerd door Keith Johansson van Metro Maples in Texas. Een introductiejaar is niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Keith Johansson (Metro Maples)",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Texas, Verenigde Staten",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -11402,6 +11529,21 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Trees and Shrubs Online — Acer truncatum",
+          "url": "https://www.treesandshrubsonline.org/articles/acer/acer-truncatum/",
+          "supports": "Selecteur, bladlobben en gele herfstkleur."
+        },
+        {
+          "title": "The Dawes Arboretum — Acer truncatum ‘Golden Dragon’",
+          "url": "https://dawesarb.arboretumexplorer.org/taxon-31057.aspx",
+          "supports": "Kroonvorm, takstructuur, seizoensbladkleur en volwassen maat."
+        },
+        {
+          "title": "JC Raulston Arboretum — Acer truncatum ‘Golden Dragon’",
+          "url": "https://jcra.ncsu.edu/horticulture/our-plants/results-by-name-serial-number.php?serial=121362",
+          "supports": "Onafhankelijke bevestiging van de cultivar in een levende collectie."
         }
       ],
       "historical_notes": {
@@ -11410,7 +11552,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer truncatum 'Golden Dragon'",
@@ -11420,16 +11562,18 @@
       },
       "species": "Acer truncatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "dichte, afgeronde kroon; krachtig groeiend",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Paarsachtig uitlopend blad.",
+        "summer": "Olijfgroen blad met paarse randen.",
+        "autumn": "Helder diepgeel."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Krachtig",
+        "height": "tot circa 7,5 m",
+        "width": "tot circa 7,5 m"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -11439,8 +11583,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Selecteur en kenmerken uit gespecialiseerde dendrologische en arboretumbronnen bevestigd.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Selecteur en kenmerken uit gespecialiseerde dendrologische en arboretumbronnen bevestigd."
+        }
+      }
     },
     {
       "id": "cultivar-acer-oliverianum-hot-blonde",
@@ -11449,20 +11601,20 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Deze cultivar heeft een opgaande groeivorm met een breedere basis. De bladeren zijn diep ingesneden en hebben een goudgele kleur in het voorjaar en zomer. In de herfst verkleuren de bladeren tot een heldere oranje tot gele tint.",
+        "nl": "Opgaande, krachtig groeiende hybride met goudgeel blad en een oranje rand aan het jonge blad. De bladkleur wordt gedurende het seizoen steeds geler; in de herfst volgt een intens vuurrode kleur. De cultivar verdraagt volle zon en warmte goed.",
         "en": "This cultivar has an upright growth habit with a broader base. The leaves are deeply dissected and display a golden-yellow color in spring and summer. In autumn, the foliage turns a bright orange to yellow hue."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Toevalshybride tussen Acer oliverianum en een goudgele Japanse esdoorn, ontdekt en geïntroduceerd door de gebroeders Mr Maple in de Verenigde Staten. Een introductiejaar is niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": "",
       "selector_or_introducer": {
-        "nl": "Mr Maple",
+        "nl": "De gebroeders Mr Maple (ontdekkers en introducers)",
         "en": "Mr Maple"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Verenigde Staten",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -11479,6 +11631,21 @@
         {
           "title": "mrmaple.com",
           "url": "https://mrmaple.com/products/buy-acer-oliverianum-hot-blonde-golden-japanese-maple?variant=12198007472192"
+        },
+        {
+          "title": "Mr Maple — Heatseekers Series",
+          "url": "https://mrmaple.com/blogs/news/heatseekers-series",
+          "supports": "Hybride-afkomst, ontdekking, bladkleurverloop, maat na 10 jaar en warmtetolerantie."
+        },
+        {
+          "title": "The Maple Nursery — Acer oliverianum ‘Hot Blonde’",
+          "url": "https://themaplenursery.com/nl/products/acer-oliverianum-hot-blonde",
+          "supports": "Introductie door de gebroeders Mr Maple, goudgele bladkleur, rode herfstkleur en volwassen maat."
+        },
+        {
+          "title": "Maillot Bonsaï — Hot Blonde",
+          "url": "https://www.maillot-bonsai.com/en/boutique/36_acer-oliverianum/11951_hot-blonde",
+          "supports": "Aanvullende bevestiging van hybride-afkomst, groeikracht en maat."
         }
       ],
       "historical_notes": {
@@ -11487,7 +11654,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-11-12",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer oliverianum 'Hot Blonde'",
@@ -11497,16 +11664,16 @@
       },
       "species": "Acer oliverianum",
       "plant_group": "Onbekend",
-      "growth_habit": "Opgaand",
+      "growth_habit": "opgaand en krachtig groeiend",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Goudgeel jong blad met een oranje rand.",
+        "summer": "Wordt gedurende het seizoen steeds geler.",
+        "autumn": "Intens vuurrood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 3–4 m na 10 jaar",
+        "width_after_10_years": "tot circa 2,5 m",
+        "growth_rate": "Krachtig"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -11529,8 +11696,16 @@
       "foliage": "Goudgeel",
       "autumn_colour": "Oranje tot geel",
       "hardiness": "Onbekend",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Bronnen stemmen overeen over hybride-afkomst, goudgele bladkleur, rode herfstkleur en sterke groei.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Bronnen stemmen overeen over hybride-afkomst, goudgele bladkleur, rode herfstkleur en sterke groei."
+        }
+      }
     },
     {
       "id": "cultivar-acer-oliverianum-hot-tamale",
@@ -11539,20 +11714,20 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Warmtetolerante selectie uit Acer oliverianum met helder rozerood tot diep bordeauxrood jong blad. Tegen het late voorjaar wordt het blad olijfgroen; nieuwe zomerscheuten kleuren opnieuw felrood. De herfstkleur varieert van helder geel en oranjerood tot karmozijnrood. Hoogte na 15 jaar circa 3–3,7 m.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Gevonden als toevalszaailing door de Japanse auteur en esdoornspecialist Masayoshi Yano, die de werkcode ‘Nakahara beni B’ gebruikte. De selectie werd later onder de naam ‘Hot Tamale’ geïntroduceerd. Sommige collecties classificeren de plant als hybride van Acer oliverianum en Acer palmatum.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Masayoshi Yano (ontdekker); Mr Maple (introduceerde de naam ‘Hot Tamale’)",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Japan",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -11565,6 +11740,16 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Mr Maple — Acer oliverianum ‘Hot Tamale’",
+          "url": "https://mrmaple.com/products/buy-acer-oliverianum-hot-tamale-japanese-maple",
+          "supports": "Ontdekking door Masayoshi Yano, werkcode, seizoenskleuren, maat na 15 jaar en warmtetolerantie."
+        },
+        {
+          "title": "The Dawes Arboretum — Acer ‘Hot Tamale’",
+          "url": "https://dawesarb.arboretumexplorer.org/taxon-33602.aspx",
+          "supports": "Classificeert de cultivar als selectie van Acer oliverianum × Acer palmatum."
         }
       ],
       "historical_notes": {
@@ -11573,7 +11758,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer oliverianum 'Hot Tamale'",
@@ -11583,16 +11768,17 @@
       },
       "species": "Acer oliverianum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "kleine tot middelgrote boom",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Helder rozerood tot diep bordeauxrood.",
+        "summer": "Olijfgroen ouder blad; nieuwe zomerscheuten felrood.",
+        "autumn": "Helder geel, oranjerood tot karmozijnrood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Niet vermeld",
+        "height": "circa 3–3,7 m na 15 jaar"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -11602,8 +11788,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Cultivar-specifieke gegevens uit de primaire introductiebron en een arboretum; mogelijke hybride-afkomst als classificatieverschil vermeld.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Cultivar-specifieke gegevens uit de primaire introductiebron en een arboretum; mogelijke hybride-afkomst als classificatieverschil vermeld."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-hana-tsukasa",
@@ -11683,22 +11877,22 @@
       "name": "Hanezu hagoromo",
       "accepted_name": "Acer palmatum 'Hanezu hagoromo'",
       "synonyms": [],
-      "group": "unknown",
+      "group": "Dissectum-groep",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Japanse esdoorn met fijn ingesneden blad. Het jonge blad en de jonge scheuten zijn helderoranje; ouder blad wordt groener en kleurt in de herfst opnieuw oranje. De takken groeien opgaand.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Vanuit Japan in Europa geïntroduceerd door Guy Maillot. De oorspronkelijke selecteur en het introductiejaar zijn niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Guy Maillot (introduceerde de cultivar in Europa)",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Japan",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -11711,6 +11905,11 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Maillot Bonsaï — Hanezu hagoromo",
+          "url": "https://www.maillot-bonsai.com/en/boutique/28_japanese-maples/10360_hanezu-hagoromo",
+          "supports": "Bladkleur per seizoen, Dissectum-bladvorm, groeiwijze en introductie in Europa."
         }
       ],
       "historical_notes": {
@@ -11719,7 +11918,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Hanezu hagoromo'",
@@ -11728,17 +11927,17 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "plant_group": "Dissectum-groep",
+      "growth_habit": "opgaand",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Helderoranje jong blad en jonge scheuten.",
+        "summer": "Ouder blad wordt groen.",
+        "autumn": "Oranje."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Goede groei; hoogte minder dan 2 m"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -11748,8 +11947,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Directe cultivarvermelding gecontroleerd; Europese introducteur onderscheiden van oorspronkelijke selecteur.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Directe cultivarvermelding gecontroleerd; Europese introducteur onderscheiden van oorspronkelijke selecteur."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-hime-shojo",
@@ -11907,20 +12114,20 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Japanse esdoorn met opvallend sterk kurkachtige bast, die al op jonge leeftijd zichtbaar wordt. Het blad is groen in de zomer en verkleurt in de herfst via oranje naar rood. Hoogte na circa 15 jaar 2–3 m.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Nieuwe selectie van Scott Hubble van Metro Maples in Texas. De kurkachtige bast ontwikkelt zich eerder en sterker dan bij veel andere ruwschorsige Japanse esdoorns. Een introductiejaar is niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Scott Hubble (Metro Maples)",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Texas, Verenigde Staten",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -11933,6 +12140,16 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Maillot Érable — Hubble's Super Cork",
+          "url": "https://www.maillot-erable.com/en/boutique/37_acer-palmatum/12001_hubbles-super-cork",
+          "supports": "Selecteur, vroege kurkvorming, seizoensbladkleur en maat na 15 jaar."
+        },
+        {
+          "title": "Garden Treasures Nursery — Hubble's Super Cork",
+          "url": "https://www.garden-treasures.com/products/acer-palmatum-hubbles-super-cork",
+          "supports": "Onafhankelijke bevestiging van sterke kurkvorming op jonge leeftijd."
         }
       ],
       "historical_notes": {
@@ -11941,7 +12158,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Hubble's Super Cork'",
@@ -11951,16 +12168,17 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "niet specifiek vermeld",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Kurkachtige bast kan al op jonge leeftijd zichtbaar zijn; bladkleur niet afzonderlijk beschreven.",
+        "summer": "Groen blad.",
+        "autumn": "Oranje en daarna rood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Niet vermeld",
+        "height": "circa 2–3 m na 15 jaar"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -11970,8 +12188,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Selecteur en kenmerkende kurkbast gecontroleerd; groeivorm niet afgeleid uit de naam.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Selecteur en kenmerkende kurkbast gecontroleerd; groeivorm niet afgeleid uit de naam."
+        }
+      }
     },
     {
       "id": "cultivar-acer-pictum-hoshi-yadori",
@@ -11980,11 +12206,11 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Japanse selectie van Acer pictum, als struik of kleine boom groeiend. De bladeren zijn sterk wit tot geel gespikkeld; terugslag naar volledig groen blad kan voorkomen. De herfstkleur toont rood- en goudtinten. De groei is langzaam en de kroon dicht en afgerond.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Van Japanse oorsprong. De oorspronkelijke selecteur en het introductiejaar zijn niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
@@ -11993,7 +12219,7 @@
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Japan",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -12006,6 +12232,16 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Trees and Shrubs Online — Acer pictum",
+          "url": "https://www.treesandshrubsonline.org/articles/acer/acer-pictum/",
+          "supports": "Japanse oorsprong, bont blad, terugslag en volwassen hoogte."
+        },
+        {
+          "title": "The Dawes Arboretum — Acer pictum ‘Hoshi yadori’",
+          "url": "https://dawesarb.arboretumexplorer.org/taxon-19575.aspx",
+          "supports": "Bladvariatie, herfstkleur, groeisnelheid, kroonvorm en volwassen maat."
         }
       ],
       "historical_notes": {
@@ -12014,7 +12250,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer pictum 'Hoshi yadori'",
@@ -12024,16 +12260,18 @@
       },
       "species": "Acer pictum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "langzaam groeiend, dicht vertakt en afgerond",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Sterk wit tot geel gespikkeld blad.",
+        "summer": "Bont blad; terugslag naar groen kan voorkomen.",
+        "autumn": "Rood en goud."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Langzaam",
+        "height": "circa 4,5–6 m",
+        "width": "circa 4,5–6 m"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -12048,8 +12286,16 @@
         "c08",
         "wes"
       ],
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Cultivar-specifieke kenmerken uit dendrologische en arboretumbronnen bevestigd.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Cultivar-specifieke kenmerken uit dendrologische en arboretumbronnen bevestigd."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-ilarian",
@@ -12129,22 +12375,22 @@
       "name": "Isobel",
       "accepted_name": "Acer palmatum 'Isobel'",
       "synonyms": [],
-      "group": "unknown",
+      "group": "Corallinum-groep",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Compacte Japanse esdoorn uit de Corallinum-groep met opvallend roze-rood voorjaarsblad. In de zomer wordt het blad groen met nieuwe roze accenten; in de herfst kleurt het oranjerood. De plant blijft ongeveer 1,5 m hoog en breed.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Gevonden en geïntroduceerd door Dick van der Maat. Een introductiejaar is niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Dick van der Maat",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Nederland",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -12157,6 +12403,16 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Dick van der Maat — Acer palmatum ‘Isobel’",
+          "url": "https://www.dvandermaat.com/acer-palmatum-isobel/",
+          "supports": "Ontdekking en introductie, voorjaarskleur, variabele bladvorm en vergelijking met Deshojo."
+        },
+        {
+          "title": "The Maple Nursery — Acer palmatum ‘Isobel’",
+          "url": "https://themaplenursery.com/nl/products/acer-palmatum-isobel",
+          "supports": "Corallinum-groep, compacte habitus, seizoenskleuren en volwassen maat."
         }
       ],
       "historical_notes": {
@@ -12165,7 +12421,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Isobel'",
@@ -12174,17 +12430,19 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "plant_group": "Corallinum-groep",
+      "growth_habit": "compact",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Opvallend roze-rood jong blad.",
+        "summer": "Groen blad met nieuwe roze accenten.",
+        "autumn": "Oranjerood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Compact",
+        "height": "tot circa 1,5 m",
+        "width": "tot circa 1,5 m"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -12197,8 +12455,16 @@
       "esveld_inventory_codes": [
         "c05"
       ],
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Selecteur en seizoenskenmerken gecontroleerd via de veredelaar en een Europese kwekerij.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Selecteur en seizoenskenmerken gecontroleerd via de veredelaar en een Europese kwekerij."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-japanese-princess",
