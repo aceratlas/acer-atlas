@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.204",
+  "version": "8.2.205",
   "record_count": 1043,
-  "note": "Version 8.2.204: next review range (records 106–155) continued; La Diabla, Magic Moon, Noel and Otto's Dissectum enriched from cultivar-specific sources. Otto's Dissectum synonym status flagged for nomenclatural review. Duplicate source URLs checked.",
+  "note": "Version 8.2.205: next review range (records 106–155) continued; Miyasama yatsubusa and Shirley Debacq corrected to Acer buergerianum; Monroe historical origin and 1977 introduction verified. Duplicate source URLs checked.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -15822,11 +15822,11 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Dwergvorm van de drietandesdoorn met een ronde, compacte groei. Het drielobbige jonge blad loopt paarsbrons uit en wordt snel glanzend groen met een leerachtige structuur. In de herfst kleurt het eerst helder geel en daarna intens oranjerood tot paars. Zeer geschikt voor bonsai en potcultuur.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Japanse selectie die sinds circa 1900 bekend is. De Japanse naam betekent ‘dwergprins’. Een oorspronkelijke selecteur is niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
@@ -15835,7 +15835,7 @@
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Japan",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -15848,6 +15848,21 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Plantentuin Esveld — Acer buergerianum ‘Miyasama-yatsubusa’",
+          "url": "https://esveld.nl/a/product/acer-buergerianum-miyasama-yatsubusa/",
+          "supports": "Correcte soortnaam, dwergvorm, hoogte na 10 jaar, bladkleur, habitus en winterhardheid."
+        },
+        {
+          "title": "Oregon State University — Acer buergerianum ‘Miyasama yatsubusa’",
+          "url": "https://landscapeplants.oregonstate.edu/plants/acer-buergerianum-miyasama-yatsubusa",
+          "supports": "Correcte botanische naam, langzaam groeiende dwergvorm, bladkleur, volwassen maat, Japanse oorsprong en bonsaigebruik."
+        },
+        {
+          "title": "Trees and Shrubs Online — Acer buergerianum",
+          "url": "https://www.treesandshrubsonline.org/articles/acer/acer-buergerianum/",
+          "supports": "Synoniem Miyasayama kaede yatsubusa, historische vermelding sinds circa 1900, bladkenmerken en volwassen habitus."
         }
       ],
       "historical_notes": {
@@ -15866,16 +15881,18 @@
       },
       "species": "Acer buergerianum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "langzaam groeiend, compact en bolvormig",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Paarsbrons jong blad met bruine groeischeuten.",
+        "summer": "Glanzend groen, leerachtig blad.",
+        "autumn": "Eerst helder geel, daarna intens oranjerood tot paars."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 75 cm volgens Esveld",
+        "width_after_10_years": "75–100 cm volgens Esveld",
+        "growth_rate": "Langzaam",
+        "height": "tot circa 1,8 m als volwassen plant",
+        "width": "circa 0,9 m als volwassen plant"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -15890,8 +15907,17 @@
         "c16",
         "wes"
       ],
-      "research_status": "reviewed",
-      "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen."
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen.",
+      "research_mode": "review_existing",
+      "research_status_batch3": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch3": "Botanische soort gecorrigeerd van Acer palmatum naar Acer buergerianum; Esveld-maat na 10 jaar gescheiden gehouden van volwassen maat.",
+      "field_evidence": {
+        "batch_2_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Botanische soort gecorrigeerd van Acer palmatum naar Acer buergerianum; Esveld-maat na 10 jaar gescheiden gehouden van volwassen maat."
+        }
+      }
     },
     {
       "id": "cultivar-acer-circinatum-monroe",
@@ -15900,20 +15926,20 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Diep ingesneden selectie van Acer circinatum met dofgroen, fijn getand blad. De kroon is afgerond met enigszins overhangende takken; de plant wordt doorgaans breder dan hoog en blijft na 25 jaar meestal onder circa 3 m. Het blad is gevoelig voor felle zon en kan gevoelig zijn voor meeldauw.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Ontdekt door Dr. Warner Monroe langs de McKenzie River in Oregon. Hij nam in 1965 een aflegger mee naar huis; J.D. Vertrees verkreeg een tweede aflegger in 1970. De cultivar werd in 1977 commercieel geïntroduceerd.",
         "en": "Historical origin not yet verified."
       },
-      "introduction_year": null,
+      "introduction_year": 1977,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Dr. Warner Monroe (ontdekker); J.D. Vertrees (vermeerdering en verspreiding)",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Oregon, Verenigde Staten",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -15926,6 +15952,21 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Trees and Shrubs Online — Acer circinatum ‘Monroe’",
+          "url": "https://www.treesandshrubsonline.org/articles/acer/acer-circinatum/",
+          "supports": "Ontdekker, vindplaats, afleggers in 1965/1970, commerciële introductie in 1977, habitus, maat en bladkenmerken."
+        },
+        {
+          "title": "Plantentuin Esveld — Acer circinatum ‘Monroe’",
+          "url": "https://www.esveld.nl/catal/gedruktecat.pdf#page=46",
+          "supports": "Historische catalogusvermelding met ingesneden blad."
+        },
+        {
+          "title": "EurekaMag — Acer circinatum ‘Monroe’",
+          "url": "https://portal.eurekamag.com/research/002/557/002557726.php",
+          "supports": "Historische beschrijving van vindplaats, bladinsnijding en selectie."
         }
       ],
       "historical_notes": {
@@ -15944,16 +15985,18 @@
       },
       "species": "Acer circinatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "afgerond, breder dan hoog, met enigszins overhangende takken",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Dofgroen, diep ingesneden blad.",
+        "summer": "Dofgroen, fijn getand blad; niet bijzonder zonbestendig.",
+        "autumn": "Blad begint vaak al laat in de zomer te verkleuren; exacte tint niet gespecificeerd."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Niet vermeld",
+        "height": "zelden meer dan circa 3 m na 25 jaar",
+        "width": "doorgaans breder dan hoog"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -15967,8 +16010,17 @@
         "c12",
         "wes"
       ],
-      "research_status": "reviewed",
-      "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen."
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen.",
+      "research_mode": "review_existing",
+      "research_status_batch3": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch3": "Historische herkomst en introductiejaar 1977 bevestigd; maat na 25 jaar niet omgerekend naar een 10-jaarsmaat.",
+      "field_evidence": {
+        "batch_2_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Historische herkomst en introductiejaar 1977 bevestigd; maat na 25 jaar niet omgerekend naar een 10-jaarsmaat."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-nanyat",
@@ -17681,11 +17733,11 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Opgaande, zuilvormige drietandesdoorn met driehoekig, drielobbig blad. Het jonge blad is bronskleurig, wordt in de zomer helder donkergroen en verkleurt in de herfst van oranjegeel naar rood. In het voorjaar verschijnen rechtopstaande, lichtgele bloemtrossen; daarna volgen bruine gevleugelde vruchten.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Cultivar van Acer buergerianum. De oorspronkelijke selecteur en het introductiejaar zijn niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
@@ -17707,6 +17759,16 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Royal Horticultural Society — Acer buergerianum ‘Shirley Debacq’",
+          "url": "https://www.rhs.org.uk/plants/197147/acer-buergerianum-shirley-debacq/details",
+          "supports": "Correcte soortnaam, zuilvormige habitus, bladkleur per seizoen, bloemen, vruchten en volwassen maat."
+        },
+        {
+          "title": "Plantentuin Esveld — Acer buergerianum ‘Shirley Debacq’",
+          "url": "https://esveld.nl/a/product/acer-buergerianum-shirley-debacq/",
+          "supports": "Cultivarvermelding en maat/bladkenmerken uit het directe Esveld-profiel."
         }
       ],
       "historical_notes": {
@@ -17725,16 +17787,18 @@
       },
       "species": "Acer buergerianum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "opgaand en zuilvormig",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Bronskleurig jong blad; rechtopstaande lichtgele bloemtrossen.",
+        "summer": "Helder donkergroen blad.",
+        "autumn": "Oranjegeel tot rood; bruine gevleugelde vruchten."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "Niet vastgesteld",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Gemiddeld",
+        "height": "circa 8–10 m",
+        "width": "circa 2,5–4 m"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -17747,8 +17811,17 @@
       "esveld_inventory_codes": [
         "c05"
       ],
-      "research_status": "reviewed",
-      "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen."
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen.",
+      "research_mode": "review_existing",
+      "research_status_batch3": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch3": "Botanische soort gecorrigeerd van Acer palmatum naar Acer buergerianum; RHS en Esveld-profiel vergeleken.",
+      "field_evidence": {
+        "batch_2_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Botanische soort gecorrigeerd van Acer palmatum naar Acer buergerianum; RHS en Esveld-profiel vergeleken."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-saiho",
