@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.184",
+  "version": "8.2.185",
   "record_count": 1043,
-  "note": "Acer Atlas cultivar database; cumulative research through batch 20. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Unresolved research tracker retained.",
+  "note": "Acer Atlas cultivar database; cumulative research through batch 20. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Unresolved research tracker retained. Amber Ghost selector/introducer text corrected.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -7768,7 +7768,7 @@
       "introduction_year": null,
       "selector_or_introducer": {
         "nl": "Talon Buchholz",
-        "en": "Unknown"
+        "en": "Talon Buchholz"
       },
       "origin": {
         "nl": "Onbekend",
@@ -7836,8 +7836,8 @@
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur/introducteur en introductiejaar niet vastgesteld.",
-        "en": "Selector/introducer and introduction year not established."
+        "nl": "Talon Buchholz is verantwoordelijk voor de introductie van de Ghost-serie. Het introductiejaar van ‘Amber Ghost’ is niet vastgesteld.",
+        "en": "Talon Buchholz is responsible for introducing the Ghost series. The introduction year of ‘Amber Ghost’ has not been established."
       },
       "review_needed": false,
       "height_after_10_years": "Onbekend",
