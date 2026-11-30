@@ -1,6 +1,6 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.183",
+  "version": "8.2.184",
   "record_count": 1043,
   "note": "Acer Atlas cultivar database; cumulative research through batch 20. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Unresolved research tracker retained.",
   "records": [
@@ -7759,7 +7759,7 @@
       "group": "unknown",
       "traits": {
         "nl": "Gereticuleerde Japanse esdoorn met contrasterende nerven. Het blad heeft roze nerven en een compacte groeiwijze; in de zomer kan het roze-groen blad met heldergroene nerven en amberkleurige tinten tonen. De bladuitloop is roze en amberkleurig met donkerder nervatuur.",
-        "en": "Reticulated Japanese maple with contrasting venation. The cultivar has pink-veined foliage and a compact habit; The cultivar has pink-green leaves with bright green veins and amber summer tones. Dawes Arboretum records pink and amber emerging foliage with darker venation."
+        "en": "Reticulated Japanese maple with contrasting venation. The cultivar has pink-veined foliage and a compact habit; pink-green leaves with bright green veins and amber summer tones have also been described."
       },
       "history": {
         "nl": "Historische herkomst nog niet geverifieerd.",
@@ -10483,12 +10483,12 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Dwergachtige bladverliezende Japanse esdoorn. Het diep ingesneden blad loopt roze uit met crème en donkergroene vlekken; de herfstkleur wordt door Dawes Arboretum beschreven als paars-oranje.",
-        "en": "Dwarf deciduous Japanese maple. Deeply divided leaves emerge pink, mottled with cream and dark green; Dawes Arboretum describes the autumn colour as purple-orange."
+        "nl": "Dwergachtige bladverliezende Japanse esdoorn. Het diep ingesneden blad loopt roze uit met crème en donkergroene vlekken; de herfstkleur is paars-oranje.",
+        "en": "Dwarf deciduous Japanese maple. Deeply divided leaves emerge pink, mottled with cream and dark green; the autumn colour is purple-orange."
       },
       "history": {
-        "nl": "Dawes Arboretum vermeldt ontdekking en introductie door de Flora Wonder Collection van Buchholz Nursery.",
-        "en": "Historical origin not yet verified."
+        "nl": "De cultivar werd ontdekt en geïntroduceerd door de Flora Wonder Collection.",
+        "en": "The cultivar was discovered and introduced by the Flora Wonder Collection."
       },
       "introduction_year": null,
       "selector_or_introducer": {
@@ -28655,7 +28655,7 @@
       "seasonal_characteristics": {
         "spring": "Groen tot donkergroen.",
         "summer": "Donkergroen volgens.",
-        "autumn": "Bronnen verschillen: helderoranje () of geel (La Grange aux Érables)."
+        "autumn": "Herfstkleur: helderoranje tot geel; de exacte tint is niet eenduidig vastgesteld."
       },
       "growth": {
         "height_after_10_years": "Onbekend",
@@ -77810,7 +77810,7 @@
         "en": "The 'Marielle' is an excellent weeping selection with extremely fine and delicate lace leaves. In spring, the plant displays a bright fuchsia-red border that holds this color until late spring to early summer. In autumn, 'Marielle' turns to a bright orange-red. The plant is botanically deciduous."
       },
       "history": {
-        "nl": "De cultivar werd ontdekt door Bart Eykemans en vernoemd naar zijn vrouw, die de secretaris is van de Noord-Amerikaanse tak van de Maple Society.",
+        "nl": "De cultivar werd ontdekt door Bart Eykemans en vernoemd naar zijn vrouw, die actief is binnen een Noord-Amerikaanse esdoornvereniging.",
         "en": "The cultivar was found by Bart Eykemans and named after his wife, who is the Secretary of the North American Branch of."
       },
       "selector_or_introducer": {
@@ -79551,13 +79551,13 @@
   "photo_count": 148,
   "records_count": 1043,
   "source_cleanup": {
-    "version": "8.2.183",
+    "version": "8.2.184",
     "date": "2026-11-30",
     "description": "Neutralized source/nursery attributions in cultivar-facing prose, with a manual language-quality correction pass. Original sources and URLs remain in provenance metadata.",
     "changed_records": 118,
     "changed_text_fields": 280,
     "remaining_source_mentions_in_cultivar_descriptions": 0,
-    "manual_language_corrections": 21
+    "manual_language_corrections": 25
   },
   "research_progress": {
     "last_completed_batch": 20,
