@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.207",
+  "version": "8.2.208",
   "record_count": 1043,
-  "note": "Version 8.2.207: next review range (records 106–155) continued; Kennedale Sunrise, Nanyat, Naguri nishiki and Orange Fan enriched. Naguri nishiki corrected to Acer pictum; Orange Fan corrected to Acer japonicum. Duplicate source URLs checked.",
+  "note": "Version 8.2.208: review range 106–155 reviewed; 39 records received content updates, five records remain unresolved or require identity review. Source priority and duplicate URL checks applied.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -12887,6 +12887,11 @@
       },
       "sources": [
         {
+          "title": "Plantentuin Esveld — Acer palmatum ‘Jerre Schwartz’",
+          "url": "https://esveld.nl/a/product/acer-palmatum-jerre-schwartz/",
+          "supports": "Semi-dwergvorm, diep ingesneden blad, rode groeitoppen, bronsgroene bladkleur, herfstkleur, hoogte/breedte en introductie in 2000."
+        },
+        {
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
@@ -12914,11 +12919,6 @@
           "url": "https://themaplenursery.com/collections/popular-maples",
           "title": "Popular Japanese Maples | The Maple Nursery",
           "priority": 8
-        },
-        {
-          "title": "Plantentuin Esveld — Acer palmatum ‘Jerre Schwartz’",
-          "url": "https://esveld.nl/a/product/acer-palmatum-jerre-schwartz/",
-          "supports": "Semi-dwergvorm, diep ingesneden blad, rode groeitoppen, bronsgroene bladkleur, herfstkleur, hoogte/breedte en introductie in 2000."
         }
       ],
       "historical_notes": {
@@ -13114,7 +13114,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Naamvermelding gevonden, maar betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -13411,14 +13411,14 @@
       },
       "sources": [
         {
-          "title": "Mr Maple — A–Z Cultivar Guide",
-          "url": "https://mrmaple.com/pages/r-cultivars",
-          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
-        },
-        {
           "title": "Plantentuin Esveld — Acer palmatum ‘Kamagata’",
           "url": "https://esveld.nl/a/product/acer-palmatum-kamagata/",
           "supports": "Smalbladige dwergvorm, bonsaigebruik, bladkleur, herfstkleur en maat na 10 jaar."
+        },
+        {
+          "title": "Mr Maple — A–Z Cultivar Guide",
+          "url": "https://mrmaple.com/pages/r-cultivars",
+          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         }
       ],
       "historical_notes": {
@@ -13591,14 +13591,14 @@
       },
       "sources": [
         {
-          "title": "Mr Maple — A–Z Cultivar Guide",
-          "url": "https://mrmaple.com/pages/r-cultivars",
-          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
-        },
-        {
           "title": "Plantentuin Esveld — Acer palmatum ‘Koriba’",
           "url": "https://esveld.nl/a/product/acer-palmatum-koriba/",
           "supports": "Donkerrood voorjaarsblad, bruinrode zomerkleur, oranje herfstkleur, opgaande habitus en maat na 10 jaar."
+        },
+        {
+          "title": "Mr Maple — A–Z Cultivar Guide",
+          "url": "https://mrmaple.com/pages/r-cultivars",
+          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         }
       ],
       "historical_notes": {
@@ -13681,11 +13681,6 @@
       },
       "sources": [
         {
-          "title": "Mr Maple — A–Z Cultivar Guide",
-          "url": "https://mrmaple.com/pages/r-cultivars",
-          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
-        },
-        {
           "name": "Plantentuin Esveld",
           "title": "Acer collectie – cultivarlijst",
           "url": "https://www.esveld.nl/collecties/collacer.html",
@@ -13695,6 +13690,11 @@
           "title": "Plantentuin Esveld — Acer palmatum ‘Koto-ito-komachi’",
           "url": "https://esveld.nl/a/product/acer-palmatum-koto-ito-komachi/",
           "supports": "Linearilobum-groep, zeer smal blad, tijdelijke tweede groeifase, hoogte/breedte en winterhardheid."
+        },
+        {
+          "title": "Mr Maple — A–Z Cultivar Guide",
+          "url": "https://mrmaple.com/pages/r-cultivars",
+          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         }
       ],
       "historical_notes": {
@@ -13777,6 +13777,11 @@
       },
       "sources": [
         {
+          "title": "Plantentuin Esveld — Acer palmatum ‘Koto-maru’",
+          "url": "https://esveld.nl/a/product/acer-palmatum-koto-maru/",
+          "supports": "Heksenbezemvorm, dichte vertakking, kleine bladeren, korte middenlob, maat na 10 jaar en winterhardheid."
+        },
+        {
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
@@ -13786,11 +13791,6 @@
           "title": "Acer catalogue",
           "url": "https://pacificnorthwestplants.ca/acer",
           "supports": "Cultivar-specifieke habitus, seizoensbeeld en afmetingen"
-        },
-        {
-          "title": "Plantentuin Esveld — Acer palmatum ‘Koto-maru’",
-          "url": "https://esveld.nl/a/product/acer-palmatum-koto-maru/",
-          "supports": "Heksenbezemvorm, dichte vertakking, kleine bladeren, korte middenlob, maat na 10 jaar en winterhardheid."
         }
       ],
       "historical_notes": {
@@ -14079,6 +14079,11 @@
       },
       "sources": [
         {
+          "title": "Plantentuin Esveld — Acer palmatum ‘Kuro hime’",
+          "url": "https://www.esveld.nl/htmldiaen/a/acpkhm.htm",
+          "supports": "Zeer kleine habitus, hoogte na 10 jaar, bladkleur en winterhardheid."
+        },
+        {
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
@@ -14094,11 +14099,6 @@
           "title": "Acer catalogue",
           "url": "https://pacificnorthwestplants.ca/acer",
           "supports": "Cultivar-specifieke groeiwijze, bladkenmerken en afmetingen"
-        },
-        {
-          "title": "Plantentuin Esveld — Acer palmatum ‘Kuro hime’",
-          "url": "https://www.esveld.nl/htmldiaen/a/acpkhm.htm",
-          "supports": "Zeer kleine habitus, hoogte na 10 jaar, bladkleur en winterhardheid."
         },
         {
           "title": "Royal Horticultural Society — Acer palmatum ‘Kuro-hime’",
@@ -14503,14 +14503,14 @@
       },
       "sources": [
         {
-          "title": "Mr Maple — A–Z Cultivar Guide",
-          "url": "https://mrmaple.com/pages/r-cultivars",
-          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
-        },
-        {
           "title": "Plantentuin Esveld — Acer ‘Lileeanne’s Jewel’ / ‘Extravaganza’",
           "url": "https://esveld.nl/a/product/Acer-Lileeannes-Jewel-EXTRAVAGANZA-Variegatum-Group/",
           "supports": "Naamrelatie met Extravaganza, ontdekker Johnathon Savelich, bont blad, hoogte na 10 jaar en winterhardheid."
+        },
+        {
+          "title": "Mr Maple — A–Z Cultivar Guide",
+          "url": "https://mrmaple.com/pages/r-cultivars",
+          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         },
         {
           "title": "The Maple Nursery — Acer palmatum ‘Lileeanne’s Jewel’",
@@ -14872,14 +14872,14 @@
       },
       "sources": [
         {
-          "title": "Mr Maple — A–Z Cultivar Guide",
-          "url": "https://mrmaple.com/pages/r-cultivars",
-          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
-        },
-        {
           "title": "Plantentuin Esveld — Acer palmatum ‘Looking Glass Falls’",
           "url": "https://esveld.nl/a/product/acer-palmatum-looking-glass-falls/",
           "supports": "Toevalszaailing uit Nakakamado Weeping, sterke treurvorm, opbinden, seizoensbladkleur en hoogte/breedte."
+        },
+        {
+          "title": "Mr Maple — A–Z Cultivar Guide",
+          "url": "https://mrmaple.com/pages/r-cultivars",
+          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         }
       ],
       "historical_notes": {
@@ -14936,7 +14936,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Naamvermelding gevonden, maar betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -15030,7 +15030,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Naamvermelding gevonden, maar betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -15093,8 +15093,14 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status": "reviewed",
-      "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen."
+      "research_status": "possible_non_cultivar_seedling_label",
+      "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen.",
+      "field_evidence": {
+        "record_type_review_2026_11_30": {
+          "status": "possible_non_cultivar_record",
+          "note": "‘Grafted Mikawa Seedling’ reads as a description of a grafted seedling rather than a registered cultivar name. No cultivar-specific traits or cultivar identity inferred."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-martha-ghost",
@@ -15214,6 +15220,11 @@
       },
       "sources": [
         {
+          "title": "Plantentuin Esveld — Acer palmatum cultivar collection",
+          "url": "https://www.esveld.nl/collecties/collacer.html",
+          "supports": "Bevestigt de cultivarvermelding; geen aanvullende kenmerken aan de collectie-index toegeschreven."
+        },
+        {
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
@@ -15228,11 +15239,6 @@
           "title": "Maillot Érable — Acer palmatum ‘Mayday’",
           "url": "https://www.maillot-erable.com/en/boutique/37_acer-palmatum/12181_mayday",
           "supports": "Bossige habitus, langzame groei, bladkleur per seizoen en volwassen hoogte."
-        },
-        {
-          "title": "Plantentuin Esveld — Acer palmatum cultivar collection",
-          "url": "https://www.esveld.nl/collecties/collacer.html",
-          "supports": "Bevestigt de cultivarvermelding; geen aanvullende kenmerken aan de collectie-index toegeschreven."
         }
       ],
       "historical_notes": {
@@ -15321,7 +15327,7 @@
       ],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Naamvermelding gevonden, maar betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -15432,10 +15438,6 @@
       },
       "sources": [
         {
-          "title": "Acer palmatum ‘Miss Piggy’ | Dick van der Maat - Japanese Maple Nursery",
-          "url": "https://www.dvandermaat.com/acer-palmatum-miss-piggy/"
-        },
-        {
           "name": "MrMaple",
           "url": "https://mrmaple.com/products/buy-acer-palmatum-miss-piggy-japanese-maple",
           "title": "Buy Acer palmatum 'Miss Piggy' Japanese Maple — Mr Maple │ Buy Japanese Maple Trees",
@@ -15470,6 +15472,10 @@
           "url": "https://themaplenursery.com/pl/pages/restock",
           "title": "Dostawa – nowe klony japońskie | The Maple Nursery",
           "priority": 7
+        },
+        {
+          "title": "Acer palmatum ‘Miss Piggy’ | Dick van der Maat - Japanese Maple Nursery",
+          "url": "https://www.dvandermaat.com/acer-palmatum-miss-piggy/"
         }
       ],
       "historical_notes": {
@@ -15882,14 +15888,14 @@
       },
       "sources": [
         {
-          "title": "Mr Maple — A–Z Cultivar Guide",
-          "url": "https://mrmaple.com/pages/r-cultivars",
-          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
-        },
-        {
           "title": "Plantentuin Esveld — Acer buergerianum ‘Miyasama-yatsubusa’",
           "url": "https://esveld.nl/a/product/acer-buergerianum-miyasama-yatsubusa/",
           "supports": "Correcte soortnaam, dwergvorm, hoogte na 10 jaar, bladkleur, habitus en winterhardheid."
+        },
+        {
+          "title": "Mr Maple — A–Z Cultivar Guide",
+          "url": "https://mrmaple.com/pages/r-cultivars",
+          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         },
         {
           "title": "Oregon State University — Acer buergerianum ‘Miyasama yatsubusa’",
@@ -15986,6 +15992,11 @@
       },
       "sources": [
         {
+          "title": "Plantentuin Esveld — Acer circinatum ‘Monroe’",
+          "url": "https://www.esveld.nl/catal/gedruktecat.pdf#page=46",
+          "supports": "Historische catalogusvermelding met ingesneden blad."
+        },
+        {
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
@@ -15994,11 +16005,6 @@
           "title": "Trees and Shrubs Online — Acer circinatum ‘Monroe’",
           "url": "https://www.treesandshrubsonline.org/articles/acer/acer-circinatum/",
           "supports": "Ontdekker, vindplaats, afleggers in 1965/1970, commerciële introductie in 1977, habitus, maat en bladkenmerken."
-        },
-        {
-          "title": "Plantentuin Esveld — Acer circinatum ‘Monroe’",
-          "url": "https://www.esveld.nl/catal/gedruktecat.pdf#page=46",
-          "supports": "Historische catalogusvermelding met ingesneden blad."
         },
         {
           "title": "EurekaMag — Acer circinatum ‘Monroe’",
@@ -16179,6 +16185,11 @@
       },
       "sources": [
         {
+          "title": "Plantentuin Esveld — Acer palmatum ‘Nicholsonii’",
+          "url": "https://esveld.nl/a/product/acer-palmatum-nicholsonii/",
+          "supports": "Brede habitus, vuurrode vruchten, bronsgroen blad, helderrode herfstkleur, maat en winterhardheid."
+        },
+        {
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
@@ -16188,11 +16199,6 @@
           "title": "Acer Palmatum – Our Plant Varieties",
           "url": "https://www.baysnurseryandacercentre.co.uk/our-plant-varieties/acer-palmatum",
           "supports": "Cultivar-specifieke seizoenskleuren"
-        },
-        {
-          "title": "Plantentuin Esveld — Acer palmatum ‘Nicholsonii’",
-          "url": "https://esveld.nl/a/product/acer-palmatum-nicholsonii/",
-          "supports": "Brede habitus, vuurrode vruchten, bronsgroen blad, helderrode herfstkleur, maat en winterhardheid."
         }
       ],
       "historical_notes": {
@@ -16860,6 +16866,11 @@
       },
       "sources": [
         {
+          "title": "Plantentuin Esveld — Acer palmatum ‘Oridono-nishiki’",
+          "url": "https://esveld.nl/a/product/acer-palmatum-oridono-nishiki/",
+          "supports": "Slanke habitus, roze-witte bontheid, rode wintertakken, betekenis van de naam en hoogte na 10 jaar."
+        },
+        {
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
@@ -16875,11 +16886,6 @@
           "title": "Acer catalogue",
           "url": "https://pacificnorthwestplants.ca/acer",
           "supports": "Cultivar-specifieke groeiwijze en afmetingen"
-        },
-        {
-          "title": "Plantentuin Esveld — Acer palmatum ‘Oridono-nishiki’",
-          "url": "https://esveld.nl/a/product/acer-palmatum-oridono-nishiki/",
-          "supports": "Slanke habitus, roze-witte bontheid, rode wintertakken, betekenis van de naam en hoogte na 10 jaar."
         }
       ],
       "historical_notes": {
@@ -17109,14 +17115,14 @@
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         },
         {
-          "title": "The Dawes Arboretum — Acer palmatum ‘Otto’s Dissectum’",
-          "url": "https://dawesarb.arboretumexplorer.org/taxon-31017.aspx",
-          "supports": "Dissectum-groep, lage brede heuvelvorm, bladkleur en maat na 10 jaar."
-        },
-        {
           "title": "Mr Maple — Acer palmatum ‘Otto’s Dissectum’",
           "url": "https://mrmaple.com/blogs/news/acer-palmatum-ottos-dissectum-cultivar-spotlight",
           "supports": "Seizoenskleur, maat na 10 jaar en bescherming tegen felle middagzon."
+        },
+        {
+          "title": "The Dawes Arboretum — Acer palmatum ‘Otto’s Dissectum’",
+          "url": "https://dawesarb.arboretumexplorer.org/taxon-31017.aspx",
+          "supports": "Dissectum-groep, lage brede heuvelvorm, bladkleur en maat na 10 jaar."
         },
         {
           "title": "Royal Horticultural Society — Acer palmatum ‘Otto’s Dissectum’",
@@ -17321,14 +17327,14 @@
       },
       "sources": [
         {
-          "title": "Mr Maple — A–Z Cultivar Guide",
-          "url": "https://mrmaple.com/pages/r-cultivars",
-          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
-        },
-        {
           "title": "Plantentuin Esveld — Acer palmatum ‘Raigo-ji’",
           "url": "https://esveld.nl/a/product/acer-palmatum-raigo-ji/",
           "supports": "Matsumurae-groep, bladinsnijding, bronsbruine bladkleur, groene takken, herfstkleur en maat na 10 jaar."
+        },
+        {
+          "title": "Mr Maple — A–Z Cultivar Guide",
+          "url": "https://mrmaple.com/pages/r-cultivars",
+          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         }
       ],
       "historical_notes": {
@@ -17388,7 +17394,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Naamvermelding gevonden, maar betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -17451,8 +17457,14 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status": "reviewed",
-      "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen."
+      "research_status": "checked_no_sufficient_direct_profile_found",
+      "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen.",
+      "field_evidence": {
+        "batch_2_followup_2026_11_30": {
+          "status": "insufficient_cultivar_specific_evidence",
+          "reason": "Searches of the agreed source order and specialist references did not yield enough reliable cultivar-specific information; no traits or history inferred."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-red-spider",
@@ -17484,14 +17496,14 @@
       },
       "sources": [
         {
-          "title": "Mr Maple — A–Z Cultivar Guide",
-          "url": "https://mrmaple.com/pages/r-cultivars",
-          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
-        },
-        {
           "title": "Plantentuin Esveld — Acer palmatum ‘Red Spider’",
           "url": "https://esveld.nl/a/product/acer-palmatum-red-spider/",
           "supports": "Smalbladige rode cultivar, opgaande habitus, bladkleur en hoogte/breedte na 10 jaar."
+        },
+        {
+          "title": "Mr Maple — A–Z Cultivar Guide",
+          "url": "https://mrmaple.com/pages/r-cultivars",
+          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         },
         {
           "title": "Loen Nursery — Acer palmatum ‘Red Spider’",
@@ -17675,14 +17687,14 @@
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         },
         {
-          "title": "Maplestone Ornamentals — Acer palmatum ‘Rikuzen shidare’",
-          "url": "https://maplestoneornamentals.com/products/rikuzen-shidare",
-          "supports": "Treurvorm, bladtype, seizoenskleuren, herkomst uit Rikuzen en noodzaak tot opbinden."
-        },
-        {
           "title": "Mr Maple — Acer palmatum ‘Rikuzen shidare’",
           "url": "https://mrmaple.com/collections/available-trees/products/buy-acer-palmatum-rikuzen-shidare-weeping-japanese-maple",
           "supports": "Bevestiging van de sterk treurende groeiwijze en cultivaridentiteit."
+        },
+        {
+          "title": "Maplestone Ornamentals — Acer palmatum ‘Rikuzen shidare’",
+          "url": "https://maplestoneornamentals.com/products/rikuzen-shidare",
+          "supports": "Treurvorm, bladtype, seizoenskleuren, herkomst uit Rikuzen en noodzaak tot opbinden."
         }
       ],
       "historical_notes": {
@@ -17763,14 +17775,14 @@
       },
       "sources": [
         {
-          "title": "Mr Maple — A–Z Cultivar Guide",
-          "url": "https://mrmaple.com/pages/r-cultivars",
-          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
-        },
-        {
           "title": "Plantentuin Esveld — Acer palmatum ‘Ruben’",
           "url": "https://esveld.nl/a/product/acer-palmatum-ruben/",
           "supports": "Voorjaarskleur, maat na 10 jaar, vergelijking met Beni-zuru, naamgeving en introductie in 2002."
+        },
+        {
+          "title": "Mr Maple — A–Z Cultivar Guide",
+          "url": "https://mrmaple.com/pages/r-cultivars",
+          "supports": "Cultivar/botanical name listing only; no trait claims inferred"
         },
         {
           "title": "Royal Horticultural Society — Acer palmatum ‘Ruben’",
@@ -17957,6 +17969,11 @@
       },
       "sources": [
         {
+          "title": "Plantentuin Esveld — Acer buergerianum ‘Shirley Debacq’",
+          "url": "https://esveld.nl/a/product/acer-buergerianum-shirley-debacq/",
+          "supports": "Cultivarvermelding en maat/bladkenmerken uit het directe Esveld-profiel."
+        },
+        {
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
@@ -17965,11 +17982,6 @@
           "title": "Royal Horticultural Society — Acer buergerianum ‘Shirley Debacq’",
           "url": "https://www.rhs.org.uk/plants/197147/acer-buergerianum-shirley-debacq/details",
           "supports": "Correcte soortnaam, zuilvormige habitus, bladkleur per seizoen, bloemen, vruchten en volwassen maat."
-        },
-        {
-          "title": "Plantentuin Esveld — Acer buergerianum ‘Shirley Debacq’",
-          "url": "https://esveld.nl/a/product/acer-buergerianum-shirley-debacq/",
-          "supports": "Cultivarvermelding en maat/bladkenmerken uit het directe Esveld-profiel."
         }
       ],
       "historical_notes": {
@@ -89248,6 +89260,52 @@
         "The Maple Nursery"
       ],
       "note": "105 records reviewed. In this recheck, 48 records received content updates; five records remain without sufficient cultivar-specific evidence. Sources are ranked by the agreed priority; duplicate URLs were checked."
+    },
+    {
+      "name": "Batch 2 hercontrole",
+      "date": "2026-11-30",
+      "record_range": [
+        106,
+        155
+      ],
+      "records_reviewed": 50,
+      "records_with_content_updates": 39,
+      "unresolved_records": [
+        {
+          "record_number": 108,
+          "name": "Jubilee",
+          "issue": "Conflicting cultivar descriptions; no guessed profile adopted."
+        },
+        {
+          "record_number": 127,
+          "name": "Meigetsu itaya",
+          "issue": "Possible common-name/cultivar identity ambiguity."
+        },
+        {
+          "record_number": 128,
+          "name": "Grafted Mikawa Seedling",
+          "issue": "May be a seedling descriptor rather than a registered cultivar."
+        },
+        {
+          "record_number": 131,
+          "name": "Mejishi",
+          "issue": "RHS treats it as a synonym of Shishigashira (record 25)."
+        },
+        {
+          "record_number": 149,
+          "name": "Red Panda",
+          "issue": "Insufficient reliable cultivar-specific evidence."
+        }
+      ],
+      "status": "reviewed_with_unresolved_records",
+      "source_order": [
+        "Junker",
+        "Esveld",
+        "MrMaple",
+        "Baumschule Nielsen",
+        "The Maple Nursery"
+      ],
+      "note": "Bronnen volgens afgesproken prioriteit gerangschikt; dubbele URL's gecontroleerd. Taxonomische correcties zijn waar onderbouwd verwerkt."
     }
   ]
 }
