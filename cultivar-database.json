@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.198",
+  "version": "8.2.199",
   "record_count": 1043,
-  "note": "Version 8.2.198: first-105 cultivar review continued; Shin-deshōjō, Waterfall, Ao-shidare and Mikawa Kaen enriched with cultivar-specific profiles and history. Esveld direct profile used for Ao-shidare; Waterfall equivalence noted with qualification. Duplicate URLs checked.",
+  "note": "Version 8.2.199: first-105 cultivar review continued; Allen's Gold and Emmett's Pumpkin enriched with cultivar-specific profiles; unresolved names explicitly retained without invented traits; duplicate source URLs checked.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -7482,7 +7482,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Japanse esdoorn met ruwschorsige bast en opvallend oranjegeel jong blad in het voorjaar. De cultivar heeft een opgaande groei en bereikt ongeveer 2,7 m hoog en 1,5 m breed na 10 jaar.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -7513,6 +7513,11 @@
           "title": "Plantentuin Esveld — Acer palmatum ‘Alan’s Gold’",
           "url": "https://esveld.nl/a/product/acer-palmatum-alans-gold/",
           "supports": "Mogelijke naamvariant; niet gebruikt als bewijs voor Allen's Gold totdat identiteit/synonymie is bevestigd."
+        },
+        {
+          "title": "Conifer Kingdom — Acer palmatum ‘Allen’s Gold’",
+          "url": "https://www.coniferkingdom.com/acer-palmatum-allens-gold-japanese-maple/",
+          "supports": "Exacte cultivarspelling, oranjegele voorjaarskleur, ruwschorsige bast, opgaande habitus en maat na 10 jaar."
         }
       ],
       "historical_notes": {
@@ -7521,7 +7526,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Allen's Gold'",
@@ -7531,16 +7536,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "opgaand",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Briljant oranjegeel jong blad.",
+        "summer": "Goudgeel blad; verdere seizoensverandering niet voldoende beschreven.",
+        "autumn": "Niet vastgesteld."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 2,7 m na 10 jaar",
+        "width_after_10_years": "circa 1,5 m na 10 jaar",
+        "growth_rate": "Gemiddeld"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -7550,19 +7555,26 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Cultivar-specifieke kenmerken uit exacte Allen's Gold-vermelding; Esveld-spelling Alan's Gold apart gehouden.",
       "field_evidence": {
         "name_identity_review_2026_11_30": {
-          "status": "possible_name_variant_unresolved",
+          "status": "possible_spelling_variant_unresolved",
           "database_name": "Allen's Gold",
-          "source_name": "Alan's Gold",
-          "note": "Niet samengevoegd en geen kenmerken overgenomen zonder bewijs dat beide namen dezelfde cultivar aanduiden.",
+          "esveld_spelling": "Alan's Gold",
+          "note": "Conifer Kingdom bevestigt ‘Allen’s Gold’ als cultivarnaam. De Esveld-vermelding ‘Alan’s Gold’ blijft een mogelijke spellingvariant; niet samengevoegd zonder bewijs.",
           "source_urls": [
+            "https://www.coniferkingdom.com/acer-palmatum-allens-gold-japanese-maple/",
             "https://esveld.nl/a/product/acer-palmatum-alans-gold/"
           ]
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Cultivar-specifieke kenmerken uit exacte Allen's Gold-vermelding; Esveld-spelling Alan's Gold apart gehouden."
         }
-      }
+      },
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources"
     },
     {
       "id": "cultivar-acer-palmatum-amagi-shigure",
@@ -8871,7 +8883,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer japonicum 'Blushing Beauty'",
@@ -8901,7 +8913,14 @@
       "photos": [],
       "data_completeness": "name only; traits pending",
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "research_status": "checked_no_sufficient_direct_profile_found",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "insufficient_cultivar_specific_evidence",
+          "reason": "Searches of the agreed source order and specialist references did not yield enough reliable cultivar-specific information; no traits or history inferred."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-baby-ghost",
@@ -9264,7 +9283,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Bonsai Baby'",
@@ -9294,7 +9313,14 @@
       "photos": [],
       "data_completeness": "name only; traits pending",
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "research_status": "checked_no_sufficient_direct_profile_found",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "insufficient_cultivar_specific_evidence",
+          "reason": "Searches of the agreed source order and specialist references did not yield enough reliable cultivar-specific information; no traits or history inferred."
+        }
+      }
     },
     {
       "id": "cultivar-acer-ginnala-bailey-compact",
@@ -9523,7 +9549,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Clara Bell'",
@@ -9553,7 +9579,14 @@
       "photos": [],
       "data_completeness": "name only; traits pending",
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "research_status": "checked_no_sufficient_direct_profile_found",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "insufficient_cultivar_specific_evidence",
+          "reason": "Searches of the agreed source order and specialist references did not yield enough reliable cultivar-specific information; no traits or history inferred."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-cloud-of-dragons",
@@ -10162,9 +10195,9 @@
       "name": "Emmett's Pumpkin",
       "accepted_name": "Acer japonicum 'Emmett's Pumpkin'",
       "synonyms": [],
-      "group": "unknown",
+      "group": "Japonicum-groep",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Full Moon-Japanse esdoorn met grote, ronde bladeren. Het blad loopt in het voorjaar oranjerood uit boven lichtgroen blad, wordt in de zomer gelijkmatiger groen en kleurt in de herfst diep oranje met rode accenten. De kroon is compact en afgerond.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -10190,6 +10223,21 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Mr Maple — Acer japonicum ‘Emmett’s Pumpkin’",
+          "url": "https://mrmaple.com/products/buy-acer-japonicum-emmetts-pumpkin-full-moon-japanese-maple",
+          "supports": "Grote bladeren, voorjaar-, zomer- en herfstkleur en maat na 20 jaar."
+        },
+        {
+          "title": "Broken Arrow Nursery — Acer japonicum ‘Emmett’s Pumpkin’",
+          "url": "https://www.brokenarrownursery.com/acer-japonicum-emmett-s-pumpkin-emmett-s-pumpkin-japanese-maple.html",
+          "supports": "Compact afgeronde habitus, burnt-orange blad, vurige herfstkleur en maat na 10 jaar."
+        },
+        {
+          "title": "The Maple Nursery — Acer japonicum ‘Emmett’s Pumpkin’",
+          "url": "https://themaplenursery.com/products/acer-japonicum-emmets-pumpkin",
+          "supports": "Cultivarvermelding en botanische naam; geen extra kenmerken aan deze bron toegeschreven."
         }
       ],
       "historical_notes": {
@@ -10198,7 +10246,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer japonicum 'Emmett's Pumpkin'",
@@ -10207,17 +10255,18 @@
         "common_name": "Onbekend"
       },
       "species": "Acer japonicum",
-      "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "plant_group": "Japonicum-groep",
+      "growth_habit": "compact, afgerond en boomvormig",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Oranjerood jong blad boven lichtgroen blad.",
+        "summer": "Gelijkmatiger, krachtig groen blad.",
+        "autumn": "Diep oranje met rode accenten."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 1,8–2,4 m na 10 jaar",
+        "width_after_10_years": "circa 1,2–1,8 m na 10 jaar",
+        "growth_rate": "Matig",
+        "height": "circa 3,7–4,6 m na 20 jaar"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -10227,8 +10276,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Seizoensverloop en groeimaat uit meerdere cultivar-specifieke bronnen bevestigd.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Seizoensverloop en groeimaat uit meerdere cultivar-specifieke bronnen bevestigd."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-elizabeth",
@@ -10777,12 +10834,12 @@
           "note": "Esveld-catalogus vermeldt de naam, maar bevat in deze passage geen cultivar-specifieke beschrijving."
         },
         "batch_1_followup_2026_11_30": {
-          "status": "cultivar_specific_sources_reviewed",
-          "reason": "Alleen naamvermelding bevestigd; cultivar-specifieke kenmerken blijven onbevestigd."
+          "status": "insufficient_cultivar_specific_evidence",
+          "reason": "Searches of the agreed source order and specialist references did not yield enough reliable cultivar-specific information; no traits or history inferred."
         }
       },
       "research_mode": "review_existing",
-      "research_status": "reviewed_with_cultivar_specific_sources"
+      "research_status": "checked_no_sufficient_direct_profile_found"
     },
     {
       "id": "cultivar-acer-japonicum-gossamer",
@@ -11212,7 +11269,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Ghost Dragon'",
@@ -11242,7 +11299,14 @@
       "photos": [],
       "data_completeness": "name only; traits pending",
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "research_status": "checked_no_sufficient_direct_profile_found",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "insufficient_cultivar_specific_evidence",
+          "reason": "Searches of the agreed source order and specialist references did not yield enough reliable cultivar-specific information; no traits or history inferred."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-golden-falls",
