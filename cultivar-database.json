@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.191",
+  "version": "8.2.192",
   "record_count": 1043,
-  "note": "Acer Atlas cultivar database; cumulative research through batch 20; batch 1 verification in progress. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Selector/introducer display and historical notes reconciled for all known selectors; introduction years remain separate when unknown. Unresolved research tracker retained.",
+  "note": "Version 8.2.192: batch 1 follow-up; additional direct Esveld cultivar profiles reviewed, verified traits and historical distinctions updated, duplicate source URLs checked. Unconfirmed details remain unknown.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -249,11 +249,11 @@
       ],
       "group": "unknown",
       "traits": {
-        "nl": "Relatief kleine, sierlijk groeiende cultivar. Jong blad oranjerood; verkleurt via perzikgeel met roze en rood naar groen met geelgroene nerven en lichte tekening.",
+        "nl": "Dichtvertakte, sierlijke struik met zacht zalmroze jong blad. De bladkleur gaat via zachtgeel over in lichtgroen; de kleine bladeren geven de plant een verfijnde uitstraling. Hoogte na 10 jaar circa 3 m.",
         "en": "A relatively small, graceful cultivar. Young foliage is orange-red, changing through peach-yellow with pink and red to green with yellow-green veins and faint variegation."
       },
       "history": {
-        "nl": "Historische introductie en oorspronkelijke selecteur niet vastgesteld in de geraadpleegde -bron.",
+        "nl": "De geraadpleegde cultivarprofielen geven geen betrouwbare selecteur of introductiedatum.",
         "en": "Historical introduction and original selector are not established in the consulted source."
       },
       "introduction_year": null,
@@ -275,6 +275,11 @@
           "title": "Royal Horticultural Society — cultivarprofiel",
           "url": "https://www.rhs.org.uk/plants/47997/acer-palmatum-beni-tsukasa-p-v/details",
           "supports": "Cultivar-specifieke bladontwikkeling, herfstkleur, habitus, hoogte/breedteklasse en teeltomstandigheden."
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-beni-tsukasa/",
+          "supports": "Habit, bladkleurverloop, bladgrootte, hoogte na 10 jaar en winterhardheid."
         }
       ],
       "historical_notes": {
@@ -282,7 +287,7 @@
         "en": "Selector / introducer: Unknown until a reliable cultivar-specific source confirms it. Introduction year not established."
       },
       "review_needed": true,
-      "esveld_review_status": "search-link-only",
+      "esveld_review_status": "direct-profile-reviewed",
       "photo_status": "no-photo-yet",
       "name_data": {
         "botanical_name": "Acer palmatum 'Beni-tsukasa'",
@@ -292,24 +297,24 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "dichtvertakte, sierlijke struik",
       "seasonal_characteristics": {
         "spring": {
-          "nl": "Oranjerood jong blad met vijf lobben.",
+          "nl": "Zacht zalmroze jong blad.",
           "en": "Orange-red young leaves with five lobes."
         },
         "summer": {
-          "nl": "Perzikgeel met roze en rood, later groen met geelgroene nerven en lichte tekening.",
+          "nl": "Het blad verkleurt via zachtgeel naar lichtgroen.",
           "en": "Peach-yellow with pink and red, later green with yellow-green veins and faint variegation."
         },
         "autumn": {
-          "nl": "Oranje herfstkleur.",
+          "nl": "Oranjegele herfstkleur.",
           "en": "Orange autumn colour."
         }
       },
       "growth": {
-        "height_after_10_years": "Niet vermeld; RHS geeft een uiteindelijke hoogteklasse van 1,5–2,5 m.",
-        "width_after_10_years": "Niet vermeld; RHS geeft een uiteindelijke breedteklasse van 1,5–2,5 m.",
+        "height_after_10_years": "circa 3 m na 10 jaar",
+        "width_after_10_years": "75–100 cm (Esveld-maatklasse)",
         "growth_rate": "Niet vermeld"
       },
       "site": {
@@ -323,7 +328,18 @@
       "last_checked": "2026-11-30",
       "esveld_inventory_codes": [
         "c11"
-      ]
+      ],
+      "research_status": "reviewed_with_direct_profile",
+      "research_mode": "review_existing",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Directe cultivarprofielgegevens toegevoegd; historische herkomst en selecteur blijven onbevestigd.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-beni-tsukasa/"
+          ]
+        }
+      }
     },
     {
       "id": "cultivar-bloodgood",
@@ -426,20 +442,20 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Middelgrote, bladverliezende Japanse esdoorn met spreidende groei. Het blad is in het voorjaar licht roodpaars en wordt later dieper van kleur; de bladlobben zijn smal en diep ingesneden.",
+        "nl": "Breed uitgroeiende struik met diep ingesneden, wijnrood blad. De cultivar kan aanzienlijk breder worden dan een kleine tuin toelaat. Hoogte na 10 jaar circa 2 m.",
         "en": "Medium-sized deciduous Japanese maple with a spreading habit. Foliage is light red-purple in spring and deepens later; leaf lobes are narrow and deeply divided."
       },
       "history": {
-        "nl": "De cultivar werd vóór 1958 in de Verenigde Staten geselecteerd.",
+        "nl": "De cultivar werd vóór 1958 in de Verenigde Staten geselecteerd en in 1977 in Nederland geïntroduceerd.",
         "en": "the cultivar was raised in the United States before 1958."
       },
-      "introduction_year": null,
+      "introduction_year": 1977,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Plantentuin Esveld (introduceerde de cultivar in Nederland)",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Verenigde Staten",
         "en": "Unknown"
       },
       "evidence_status": "partially_verified",
@@ -457,14 +473,19 @@
           "title": "Trees and Shrubs Online — Acer palmatum",
           "url": "https://www.treesandshrubsonline.org/articles/acer/acer-palmatum/",
           "supports": "Cultivar-specifieke beschrijving: aanvankelijk wijnrood blad dat later groenig of bronskleurig wordt; kleine boom; in de Verenigde Staten vóór 1958 geselecteerd."
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-burgundy-lace/",
+          "supports": "Brede groeiwijze, diep ingesneden wijnrood blad, hoogte na 10 jaar, winterhardheid en Nederlandse introductie in 1977."
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur / introducteur: Onbekend totdat een cultivar-specifieke betrouwbare bron dit bevestigt. Introductiejaar niet vastgesteld.",
+        "nl": "Selectie in de Verenigde Staten vóór 1958; in Nederland geïntroduceerd door Plantentuin Esveld in 1977. De oorspronkelijke selecteur is niet vastgesteld.",
         "en": "Selector / introducer: Unknown until a reliable cultivar-specific source confirms it. Introduction year not established."
       },
       "review_needed": true,
-      "esveld_review_status": "search-link-only",
+      "esveld_review_status": "direct-profile-reviewed",
       "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Burgundy Lace'",
@@ -474,25 +495,25 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "breed uitgroeiende struik",
       "seasonal_characteristics": {
         "spring": {
-          "nl": "Licht roodpaars tot wijnrood.",
+          "nl": "Wijnrood blad.",
           "en": "Light red-purple to wine-red."
         },
         "summer": {
-          "nl": "Volgens wordt het blad later groenig of bronskleurig.",
+          "nl": "Het blad blijft wijnrood en kan later groenig of bronskleurig worden.",
           "en": "According to, foliage later becomes greenish or bronze."
         },
         "autumn": {
-          "nl": "Niet voldoende specifiek vastgesteld in de geraadpleegde bronnen.",
+          "nl": "Redelijk tot goede herfstkleur; exacte tint niet gespecificeerd.",
           "en": "Not sufficiently established in the consulted sources."
         }
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 2 m na 10 jaar",
+        "width_after_10_years": "1–1,5 m",
+        "growth_rate": "Breed uitgroeiend"
       },
       "site": {
         "position": "Halfschaduw of gefilterd licht is een veilige algemene keuze; beschut tegen harde wind. Cultivar-specifiek: onbekend.",
@@ -516,7 +537,18 @@
       "last_checked": "2026-11-30",
       "esveld_inventory_codes": [
         "c13"
-      ]
+      ],
+      "research_status": "reviewed_with_direct_profile",
+      "research_mode": "review_existing",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Esveld-profiel gecontroleerd en gecombineerd met de cultivarhistorische vermelding van Trees and Shrubs Online; selecteur blijft onbekend.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-burgundy-lace/"
+          ]
+        }
+      }
     },
     {
       "id": "cultivar-chitoseyama",
@@ -527,7 +559,7 @@
       ],
       "group": "unknown",
       "traits": {
-        "nl": "Kenmerken nog niet individueel geverifieerd.",
+        "nl": "Breed groeiende struik met relatief grote bladeren. Deze traditionele Japanse cultivar staat bekend om de opvallende herfstkleur, die meestal felrood is. Hoogte na 10 jaar circa 3 m.",
         "en": "Traits not yet individually verified."
       },
       "history": {
@@ -568,6 +600,11 @@
           "title": "RHS Plant Profile — Acer palmatum Chitose-yama",
           "url": "https://www.rhs.org.uk/plants/91365/acer-palmatum-chitose-yama-m/details",
           "supports": "Habit, leaf form, spring/summer foliage transition and autumn colour; RHS size range."
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-chitose-yama/",
+          "supports": "Habit, bladgrootte, gebruikelijke herfstkleur en hoogte na 10 jaar."
         }
       ],
       "historical_notes": {
@@ -575,7 +612,7 @@
         "en": "Selector / introducer: Unknown until a reliable cultivar-specific source confirms it. Introduction year not established."
       },
       "review_needed": true,
-      "esveld_review_status": "search-link-only",
+      "esveld_review_status": "direct-profile-reviewed",
       "photo_status": "no-photo-yet",
       "name_data": {
         "botanical_name": "Acer palmatum 'Chitose-yama'",
@@ -585,16 +622,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "breed groeiende struik",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Niet afzonderlijk beschreven.",
+        "summer": "Relatief groot blad; zomerkleur niet nader gespecificeerd.",
+        "autumn": "Meestal felrood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 3 m na 10 jaar",
+        "width_after_10_years": "1,5–2 m",
+        "growth_rate": "Niet vermeld"
       },
       "site": {
         "position": "Halfschaduw of gefilterd licht is een veilige algemene keuze; beschut tegen harde wind. Cultivar-specifiek: onbekend.",
@@ -624,9 +661,16 @@
             "https://www.treesandshrubsonline.org/articles/acer/acer-palmatum/",
             "https://www.rhs.org.uk/plants/91365/acer-palmatum-chitose-yama-m/details"
           ]
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct Esveld-cultivarprofiel gecontroleerd; historische gegevens en selecteur blijven onbekend.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-chitose-yama/"
+          ]
         }
       },
-      "research_status": "partial",
+      "research_status": "reviewed_with_direct_profile",
       "research_mode": "review_existing"
     },
     {
@@ -1080,18 +1124,18 @@
       "name": "Emerald Lace",
       "accepted_name": "Acer palmatum 'Emerald Lace'",
       "synonyms": [],
-      "group": "unknown",
+      "group": "Dissectum-groep",
       "traits": {
-        "nl": "Zeer fijnbladige Dissectum-cultivar met groene bladeren en een opvallende herfstverkleuring. In de herfst verkleurt het blad eerst paars en daarna rood, oranje en geel. De cultivar groeit zeer snel, kan als leiplant worden gebruikt en bereikt circa 3 meter hoogte na 10 jaar.",
+        "nl": "Zeer fijnbladige, snelgroeiende Dissectum-cultivar met groene bladeren. In de herfst verkleurt het blad achtereenvolgens paars, rood, oranje en geel. De cultivar kan ook als leiplant worden toegepast en bereikt circa 3 m na 10 jaar.",
         "en": "Traits not yet individually verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet voldoende geverifieerd.",
+        "nl": "De cultivar wordt als eigen introductie vermeld. Een introductiejaar wordt niet genoemd; in 2003 ontving de cultivar een Getuigschrift van Verdienste.",
         "en": "Historical origin not yet sufficiently verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Plantentuin Esveld",
         "en": "Unknown"
       },
       "origin": {
@@ -1115,17 +1159,17 @@
           "supports": "Species-level context only"
         },
         {
-          "title": "Plantentuin Esveld — Acer palmatum ‘Emerald Lace’",
+          "title": "Plantentuin Esveld — cultivarprofiel",
           "url": "https://esveld.nl/a/product/acer-palmatum-emerald-lace/",
-          "supports": "habit, fine dissected foliage, green leaf colour, autumn colour sequence, 10-year height and dimensions"
+          "supports": "Dissectum-type, fijn ingesneden groen blad, treurvorm, snelle groei, herfstkleurverloop en hoogte/breedte."
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur / introducteur: Onbekend totdat een cultivar-specifieke betrouwbare bron dit bevestigt. Introductiejaar niet vastgesteld.",
+        "nl": "Eigen introductie van Plantentuin Esveld; introductiejaar niet vermeld. Getuigschrift van Verdienste ontvangen in 2003.",
         "en": "Selector / introducer: Unknown until a reliable cultivar-specific source confirms it. Introduction year not established."
       },
       "review_needed": true,
-      "esveld_review_status": "search-link-only",
+      "esveld_review_status": "direct-profile-reviewed",
       "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Emerald Lace'",
@@ -1134,144 +1178,18 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Onbekend",
-      "growth_habit": {
-        "0": "Z",
-        "1": "e",
-        "2": "e",
-        "3": "r",
-        "4": " ",
-        "5": "f",
-        "6": "i",
-        "7": "j",
-        "8": "n",
-        "9": "b",
-        "10": "l",
-        "11": "a",
-        "12": "d",
-        "13": "i",
-        "14": "g",
-        "15": "e",
-        "16": " ",
-        "17": "D",
-        "18": "i",
-        "19": "s",
-        "20": "s",
-        "21": "e",
-        "22": "c",
-        "23": "t",
-        "24": "u",
-        "25": "m",
-        "26": "-",
-        "27": "c",
-        "28": "u",
-        "29": "l",
-        "30": "t",
-        "31": "i",
-        "32": "v",
-        "33": "a",
-        "34": "r",
-        "35": " ",
-        "36": "m",
-        "37": "e",
-        "38": "t",
-        "39": " ",
-        "40": "t",
-        "41": "r",
-        "42": "e",
-        "43": "u",
-        "44": "r",
-        "45": "e",
-        "46": "n",
-        "47": "d",
-        "48": "e",
-        "49": " ",
-        "50": "v",
-        "51": "o",
-        "52": "r",
-        "53": "m",
-        "54": ".",
-        "55": " ",
-        "56": "D",
-        "57": "e",
-        "58": " ",
-        "59": "c",
-        "60": "u",
-        "61": "l",
-        "62": "t",
-        "63": "i",
-        "64": "v",
-        "65": "a",
-        "66": "r",
-        "67": " ",
-        "68": "g",
-        "69": "r",
-        "70": "o",
-        "71": "e",
-        "72": "i",
-        "73": "t",
-        "74": " ",
-        "75": "z",
-        "76": "e",
-        "77": "e",
-        "78": "r",
-        "79": " ",
-        "80": "s",
-        "81": "n",
-        "82": "e",
-        "83": "l",
-        "84": " ",
-        "85": "e",
-        "86": "n",
-        "87": " ",
-        "88": "k",
-        "89": "a",
-        "90": "n",
-        "91": " ",
-        "92": "o",
-        "93": "o",
-        "94": "k",
-        "95": " ",
-        "96": "a",
-        "97": "l",
-        "98": "s",
-        "99": " ",
-        "100": "l",
-        "101": "e",
-        "102": "i",
-        "103": "p",
-        "104": "l",
-        "105": "a",
-        "106": "n",
-        "107": "t",
-        "108": " ",
-        "109": "w",
-        "110": "o",
-        "111": "r",
-        "112": "d",
-        "113": "e",
-        "114": "n",
-        "115": " ",
-        "116": "g",
-        "117": "e",
-        "118": "b",
-        "119": "r",
-        "120": "u",
-        "121": "i",
-        "122": "k",
-        "123": "t",
-        "124": "."
-      },
+      "plant_group": "Dissectum-groep",
+      "growth_habit": "treurvormig en snelgroeiend; ook als leiplant toepasbaar",
       "seasonal_characteristics": {
-        "spring": "Groen blad; afzonderlijke voorjaarskleur niet vermeld.",
+        "spring": "Groen blad; aparte voorjaarskleur niet vermeld.",
         "summer": "Groen blad.",
         "autumn": "Eerst paars, daarna rood, oranje en geel.",
         "winter": "Bladverliezend."
       },
       "growth": {
-        "height_after_10_years": "3 m",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 3 m na 10 jaar",
+        "width_after_10_years": "1,5–2 m",
+        "growth_rate": "Zeer snel"
       },
       "site": {
         "position": "Halfschaduw of gefilterd licht is een veilige algemene keuze; beschut tegen harde wind. Cultivar-specifiek: onbekend.",
@@ -1319,9 +1237,16 @@
             "https://www.treesandshrubsonline.org/articles/acer/acer-palmatum/",
             "https://esveld.nl/a/product/acer-palmatum-emerald-lace/"
           ]
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct cultivarprofiel gecontroleerd; ongenoemd introductiejaar niet afgeleid uit het onderscheidingsjaar 2003.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-emerald-lace/"
+          ]
         }
       },
-      "research_status": "partial",
+      "research_status": "reviewed_with_direct_profile",
       "research_mode": "review_existing"
     },
     {
@@ -1679,13 +1604,13 @@
       "synonyms": [
         "Inaba shidare"
       ],
-      "group": "unknown",
+      "group": "Dissectum-groep",
       "traits": {
-        "nl": "Kenmerken nog niet individueel geverifieerd.",
+        "nl": "Treurende Dissectum-cultivar met zeer donker wijnrood zomerblad en een helderrode herfstkleur. De cultivar wordt al sinds 1882 vermeld. Hoogte na 10 jaar circa 1,5 m.",
         "en": "Traits not yet individually verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet voldoende geverifieerd.",
+        "nl": "Een oudere Japanse cultivar die volgens de geraadpleegde beschrijving teruggaat tot 1882. De oorspronkelijke selecteur is niet vermeld.",
         "en": "Historical origin not yet sufficiently verified."
       },
       "introduction_year": null,
@@ -1717,6 +1642,11 @@
           "title": "Van den Berk Boomkwekerijen — Acer palmatum ‘Inaba-shidare’",
           "url": "https://www.vdberk.nl/bomen/acer-palmatum-inaba-shidare/",
           "supports": "weeping habit, wine-red deeply dissected leaves, autumn colour, size and historical origin"
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-inaba-shidare/",
+          "supports": "Treurvorm, zeer donker zomerblad, helderrode herfstkleur, historische vermelding vanaf 1882 en hoogte na 10 jaar."
         }
       ],
       "historical_notes": {
@@ -1724,7 +1654,7 @@
         "en": "Selector / introducer: Unknown until a reliable cultivar-specific source confirms it. Introduction year not established."
       },
       "review_needed": true,
-      "esveld_review_status": "search-link-only",
+      "esveld_review_status": "direct-profile-reviewed",
       "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Inaba-shidare'",
@@ -1733,17 +1663,17 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "plant_group": "Dissectum-groep",
+      "growth_habit": "treurvorm",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Wijnrood blad; afzonderlijke voorjaarskleur niet beschreven.",
+        "summer": "Zeer donker wijnrood blad.",
+        "autumn": "Helderrood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 1,5 m na 10 jaar",
+        "width_after_10_years": "1–1,5 m",
+        "growth_rate": "Niet vermeld"
       },
       "site": {
         "position": "Halfschaduw of gefilterd licht is een veilige algemene keuze; beschut tegen harde wind. Cultivar-specifiek: onbekend.",
@@ -1785,9 +1715,16 @@
             "https://www.treesandshrubsonline.org/articles/acer/acer-palmatum/",
             "https://www.vdberk.nl/bomen/acer-palmatum-inaba-shidare/"
           ]
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct Esveld-profiel gecontroleerd; 1882 als historische datering vermeld, niet als bewezen introductiejaar.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-inaba-shidare/"
+          ]
         }
       },
-      "research_status": "partial",
+      "research_status": "reviewed_with_direct_profile",
       "research_mode": "review_existing"
     },
     {
@@ -1795,7 +1732,7 @@
       "name": "Katsura",
       "accepted_name": "Acer palmatum 'Katsura'",
       "synonyms": [],
-      "group": "unknown",
+      "group": "Aureum-groep",
       "traits": {
         "nl": "Dichtvertakte Japanse esdoorn uit de Aureum-groep. Het jonge blad loopt opvallend oranjegeel uit en wordt in de zomer fris geelgroen. Kan op den duur een kleine boom vormen. Circa 3 meter hoogte na 10 jaar; de cultivar ontving de Award of Garden Merit in 2002.",
         "en": "Dense-branched shrub with orange-yellow spring foliage that becomes fresh yellow-green in summer. About 300 cm after 10 years; hardy."
@@ -1820,9 +1757,9 @@
       },
       "sources": [
         {
-          "title": "Plantentuin Esveld — Acer palmatum ‘Katsura’",
+          "title": "Plantentuin Esveld — cultivarprofiel",
           "url": "https://esveld.nl/a/product/acer-palmatum-katsura/",
-          "supports": "dense habit, orange-yellow spring foliage, yellow-green summer foliage, height after 10 years, site and AGM"
+          "supports": "Dichte groeiwijze, Aureum-groep, oranjegele voorjaarskleur, geelgroene zomerkleur, hoogte na 10 jaar en AGM."
         }
       ],
       "historical_notes": {
@@ -1840,18 +1777,18 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Onbekend",
-      "growth_habit": "Dichtvertakte struik; kan op den duur een kleine boom vormen.",
+      "plant_group": "Aureum-groep",
+      "growth_habit": "dichtvertakte struik; kan uitgroeien tot een kleine boom",
       "seasonal_characteristics": {
         "spring": "Oranjegeel uitlopend blad.",
         "summer": "Fris geelgroen blad.",
-        "autumn": "De herfstkleur is goed.",
+        "autumn": "Goede herfstkleur; exacte tint niet gespecificeerd.",
         "winter": "Bladverliezend."
       },
       "growth": {
-        "height_after_10_years": "3 m",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 3 m na 10 jaar",
+        "width_after_10_years": "75–100 cm",
+        "growth_rate": "Niet vermeld"
       },
       "site": {
         "position": "Halfschaduw of gefilterd licht is een veilige algemene keuze; beschut tegen harde wind. Cultivar-specifiek: onbekend.",
@@ -1896,10 +1833,18 @@
           "source_urls": [
             "https://esveld.nl/a/product/acer-palmatum-katsura/"
           ]
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct cultivarprofiel gecontroleerd; selecteur en introductiejaar niet vermeld.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-katsura/"
+          ]
         }
       },
-      "research_status": "partial",
-      "research_mode": "review_existing"
+      "research_status": "reviewed_with_direct_profile",
+      "research_mode": "review_existing",
+      "esveld_review_status": "direct-profile-reviewed"
     },
     {
       "id": "cultivar-kinshi",
@@ -1908,7 +1853,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Kenmerken nog niet individueel geverifieerd.",
+        "nl": "Gedrongen, halfhoge struik met zeer smal, diep ingesneden, lijnvormig groen blad. Hoogte na 10 jaar circa 2,5 m.",
         "en": "Traits not yet individually verified."
       },
       "history": {
@@ -1944,6 +1889,11 @@
           "title": "RHS Plant Profile — Acer palmatum ‘Kinshi’",
           "url": "https://www.rhs.org.uk/plants/357370/acer-palmatum-kinshi-l/details",
           "supports": "upright compact habit, narrow divided leaves, autumn colour and RHS size range"
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-kinshi/",
+          "supports": "Gedrongen habitus, zeer smal en diep ingesneden blad, bladkleur, hoogte/breedte en winterhardheid."
         }
       ],
       "historical_notes": {
@@ -1951,7 +1901,7 @@
         "en": "Selector / introducer: Unknown until a reliable cultivar-specific source confirms it. Introduction year not established."
       },
       "review_needed": true,
-      "esveld_review_status": "search-link-only",
+      "esveld_review_status": "direct-profile-reviewed",
       "photo_status": "no-photo-yet",
       "name_data": {
         "botanical_name": "Acer palmatum 'Kinshi'",
@@ -1961,16 +1911,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "gedrongen, halfhoge struik",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Groen blad; aparte voorjaarskleur niet vermeld.",
+        "summer": "Groen, zeer smal en diep ingesneden blad.",
+        "autumn": "Redelijk tot goede herfstkleur; exacte tint niet gespecificeerd."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 2,5 m na 10 jaar",
+        "width_after_10_years": "1–1,5 m",
+        "growth_rate": "Niet vermeld"
       },
       "site": {
         "position": "Halfschaduw of gefilterd licht is een veilige algemene keuze; beschut tegen harde wind. Cultivar-specifiek: onbekend.",
@@ -2000,9 +1950,16 @@
             "https://www.treesandshrubsonline.org/articles/acer/acer-palmatum/",
             "https://www.rhs.org.uk/plants/357370/acer-palmatum-kinshi-l/details"
           ]
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct cultivarprofiel gecontroleerd; historische herkomst en selecteur blijven onbekend.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-kinshi/"
+          ]
         }
       },
-      "research_status": "partial",
+      "research_status": "reviewed_with_direct_profile",
       "research_mode": "review_existing"
     },
     {
@@ -3182,7 +3139,7 @@
       ],
       "group": "Crispum-groep",
       "traits": {
-        "nl": "Trage, wat stijve struik met gekroesd, donkergroen blad. Behoort tot de Crispum-groep. Hoogte na 10 jaar circa 150 cm.",
+        "nl": "Langzaam groeiende, wat stijve struik met gekroesd, donkergroen blad. De naam verwijst naar de gekrulde bladvorm. Behoort tot de Crispum-groep; hoogte na 10 jaar circa 1,5 m.",
         "en": "Trage, wat stijve struik met gekroesd, donkergroen blad. Behoort tot de Crispum-groep. Hoogte na 10 jaar circa 150 cm."
       },
       "history": {
@@ -3220,9 +3177,9 @@
           "supports": "dense upright habit, small dark-green leaves, orange autumn colour, synonyms and size"
         },
         {
-          "title": "Plantentuin Esveld — Acer palmatum ‘Shishi-gashira’",
+          "title": "Plantentuin Esveld — cultivarprofiel",
           "url": "https://esveld.nl/a/product/acer-palmatum-shishi-gashira/",
-          "supports": "cultivar identity and the explicitly described habit, foliage, seasonal characteristics and/or dimensions; fields not stated on the page remain unfilled"
+          "supports": "Trage, stijve habitus, gekroesd donkergroen blad, betekenis van de naam, hoogte na 10 jaar en winterhardheid."
         }
       ],
       "historical_notes": {
@@ -3230,7 +3187,7 @@
         "en": "Selector / introducer: Unknown until a reliable cultivar-specific source confirms it. Introduction year not established."
       },
       "review_needed": true,
-      "esveld_review_status": "search-link-only",
+      "esveld_review_status": "direct-profile-reviewed",
       "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Shishi-gashira'",
@@ -3240,16 +3197,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Crispum-groep",
-      "growth_habit": "trage, stijve struik",
+      "growth_habit": "langzaam groeiende, wat stijve struik",
       "seasonal_characteristics": {
         "spring": "Donkergroen, gekroesd blad.",
-        "summer": "Diepgroen.",
+        "summer": "Diepgroen, gekroesd blad.",
         "autumn": "Niet specifiek beschreven in de geraadpleegde passage."
       },
       "growth": {
-        "height_after_10_years": "circa 150 cm na 10 jaar",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 1,5 m na 10 jaar",
+        "width_after_10_years": "Niet vermeld",
+        "growth_rate": "Langzaam"
       },
       "site": {
         "position": "Halfschaduw of gefilterd licht is een veilige algemene keuze; beschut tegen harde wind. Cultivar-specifiek: onbekend.",
@@ -3299,9 +3256,16 @@
             "https://www.rhs.org.uk/plants/321632/acer-palmatum-shishi-gashira-p/details",
             "https://esveld.nl/a/product/acer-palmatum-shishi-gashira/"
           ]
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct cultivarprofiel gecontroleerd; historische herkomst en selecteur blijven onbekend.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-shishi-gashira/"
+          ]
         }
       },
-      "research_status": "partial",
+      "research_status": "reviewed_with_direct_profile",
       "research_mode": "review_existing"
     },
     {
@@ -3311,20 +3275,20 @@
       "synonyms": [],
       "group": "Convexum-groep",
       "traits": {
-        "nl": "Boomachtige struik met bol, glimmend wijnrood blad en opstaande vruchten. Ontstaan als toevalszaailing in het Rotterdamse arboretum Trompenburg; De cultivar werd geïntroduceerd in 1975. Hoogte na 10 jaar circa 3 m.",
+        "nl": "Boomachtige struik met bolstaand, glanzend wijnrood blad en opstaande vruchten. Ontstaan als toevalszaailing in het Trompenburg Arboretum in Rotterdam. Hoogte na 10 jaar circa 3 m.",
         "en": "Boomachtige struik met bol, glimmend wijnrood blad en opstaande vruchten. Ontstaan als toevalszaailing in het Rotterdamse arboretum Trompenburg; De cultivar werd geïntroduceerd in 1975. Hoogte na 10 jaar circa 3 m."
       },
       "history": {
-        "nl": "De cultivar werd geselecteerd door het Trompenburg Arboretum in Nederland. Het is een kruising tussen Acer palmatum en Acer shirasawanum.",
+        "nl": "Ontstaan als toevalszaailing in het Trompenburg Arboretum in Rotterdam. De bolstaande bladeren worden in de bron toegeschreven aan de kruising met Acer shirasawanum. In 1975 in de handel geïntroduceerd.",
         "en": "The cultivar was selected by the Trompenburg Arboretum in the Netherlands. It is a cross between Acer palmatum and Acer shirasawanum."
       },
       "introduction_year": 1975,
       "selector_or_introducer": {
-        "nl": "Trompenburg Arboretum",
+        "nl": "Plantentuin Esveld (introduceerde de cultivar in 1975)",
         "en": "Trompenburg Arboretum"
       },
       "origin": {
-        "nl": "Nederland",
+        "nl": "Nederland, Trompenburg Arboretum in Rotterdam",
         "en": "Unknown"
       },
       "evidence_status": "rhs-list",
@@ -3353,8 +3317,9 @@
           "url": "https://mrmaple.com/products/buy-acer-palmatum-trompenburg-japanese-maple?variant=43141653233891"
         },
         {
-          "title": "esveld.nl",
-          "url": "https://esveld.nl/a/product/acer-palmatum-trompenburg/"
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-trompenburg/",
+          "supports": "Toevalszaailing uit Trompenburg Arboretum, bolstaand wijnrood blad, introductie in 1975, habitus en hoogte na 10 jaar."
         },
         {
           "title": "themaplenursery.com",
@@ -3362,11 +3327,11 @@
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur / introducteur: Trompenburg Arboretum. Introductiejaar niet vastgesteld.",
+        "nl": "Toevalszaailing uit het Trompenburg Arboretum in Rotterdam; Plantentuin Esveld introduceerde de cultivar in 1975. De oorspronkelijke selecteur is niet afzonderlijk vastgesteld.",
         "en": "Selector / introducer: Trompenburg Arboretum. Introduction year not established."
       },
       "review_needed": true,
-      "esveld_review_status": "search-link-only",
+      "esveld_review_status": "direct-profile-reviewed",
       "photo_status": "no-photo-yet",
       "name_data": {
         "botanical_name": "Acer palmatum 'Trompenburg'",
@@ -3378,15 +3343,15 @@
       "plant_group": "Convexum-groep",
       "growth_habit": "boomachtige struik",
       "seasonal_characteristics": {
-        "spring": "Wijnrood, glimmend en bolstaand.",
-        "summer": "Wijnrood.",
+        "spring": "Wijnrood, glanzend en bolstaand blad.",
+        "summer": "Wijnrood blad.",
         "autumn": "Niet specifiek beschreven in de geraadpleegde passage.",
         "winter": "Bladverliezend."
       },
       "growth": {
         "height_after_10_years": "circa 3 m na 10 jaar",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend."
+        "width_after_10_years": "1,5–2 m",
+        "growth_rate": "Niet vermeld"
       },
       "site": {
         "position": "Zon tot halfschaduw; beschut tegen droge wind.",
@@ -3426,9 +3391,16 @@
             "https://esveld.nl/a/product/acer-palmatum-trompenburg/",
             "https://themaplenursery.com/nl/products/acer-palmatum-trompenburg"
           ]
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct Esveld-profiel gecontroleerd; onderscheid gemaakt tussen vindplaats van de zaailing en de latere introducteur.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-trompenburg/"
+          ]
         }
       },
-      "research_status": "partial",
+      "research_status": "reviewed_with_direct_profile",
       "research_mode": "review_existing"
     },
     {
@@ -8049,7 +8021,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Geelbladige Japanse esdoorn met opvallend getande bladlobben. De frisse gele bladkleur blijft in de zomer lang behouden; in de schaduw wordt het blad eerder limoengroen. Hoogte na 10 jaar circa 3 m.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -8075,6 +8047,11 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-anne-irene/",
+          "supports": "Geel blad, getande bladlobben, kleurbehoud in de zomer, hoogte/breedte en winterhardheid."
         }
       ],
       "historical_notes": {
@@ -8083,7 +8060,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Anne-Irene'",
@@ -8093,16 +8070,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "opgaande struik, iets hoger dan breed",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Geel blad met opvallend getande lobben.",
+        "summer": "Geel; op een schaduwrijke standplaats eerder limoengroen.",
+        "autumn": "Redelijk tot goede herfstkleur; exacte tint niet gespecificeerd."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 3 m na 10 jaar",
+        "width_after_10_years": "1–1,5 m",
+        "growth_rate": "Niet vermeld"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -8113,7 +8090,19 @@
       "photos": [],
       "data_completeness": "name only; traits pending",
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "esveld_review_status": "direct-profile-reviewed",
+      "research_status": "reviewed_with_direct_profile",
+      "research_mode": "review_existing",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct cultivarprofiel gecontroleerd; historische herkomst en selecteur blijven onbekend.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-anne-irene/"
+          ]
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-aratama",
@@ -8122,7 +8111,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Compacte, dichtvertakte struik met wijnrood blad. Deze heksenbezemvorm is geschikt voor kleine tuinen; de herfstkleur is meestal oranjerood. Hoogte na 10 jaar circa 2,5 m.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -8148,6 +8137,11 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-aratama/",
+          "supports": "Compacte heksenbezemvorm, wijnrood blad, herfstkleur, hoogte/breedte en winterhardheid."
         }
       ],
       "historical_notes": {
@@ -8156,7 +8150,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Aratama'",
@@ -8166,16 +8160,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "compacte, dichtvertakte struik",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Wijnrood blad.",
+        "summer": "Wijnrood blad.",
+        "autumn": "Meestal oranjerood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 2,5 m na 10 jaar",
+        "width_after_10_years": "1,5–2 m",
+        "growth_rate": "Niet vermeld"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -8191,7 +8185,19 @@
         "c05"
       ],
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "esveld_review_status": "direct-profile-reviewed",
+      "research_status": "reviewed_with_direct_profile",
+      "research_mode": "review_existing",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct cultivarprofiel gecontroleerd; selecteur en introductiejaar niet vermeld.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-aratama/"
+          ]
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-akita-yatsubusa",
@@ -8273,7 +8279,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Japanse esdoorn met aconietachtig blad, vergelijkbaar met Acer japonicum 'Aconitifolium', maar met een tragere groei. Hoogte na 10 jaar circa 1,5 m.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -8299,6 +8305,11 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/Acer-japonicum-Ao-jutan/",
+          "supports": "Aconietachtig blad, tragere groei dan Aconitifolium, hoogte/breedte en herfstkleur."
         }
       ],
       "historical_notes": {
@@ -8307,7 +8318,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer japonicum 'Ao jutan'",
@@ -8317,16 +8328,16 @@
       },
       "species": "Acer japonicum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "opgaande struik, iets hoger dan breed",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Groen blad; aparte voorjaarskleur niet vermeld.",
+        "summer": "Groen, aconietachtig blad.",
+        "autumn": "Spectaculaire herfstkleur; exacte tint niet gespecificeerd."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 1,5 m na 10 jaar",
+        "width_after_10_years": "75–100 cm",
+        "growth_rate": "Trager dan Acer japonicum 'Aconitifolium'"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -8340,7 +8351,19 @@
         "c05"
       ],
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "esveld_review_status": "direct-profile-reviewed",
+      "research_status": "reviewed_with_direct_profile",
+      "research_mode": "review_existing",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct cultivarprofiel gecontroleerd; selecteur en introductiejaar niet vermeld.",
+          "source_urls": [
+            "https://esveld.nl/a/product/Acer-japonicum-Ao-jutan/"
+          ]
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-arakawa",
@@ -8770,7 +8793,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Dwergvorm met groen-roze bont blad; De cultivar heeft een opgaande groeiwijze.",
+        "nl": "Dwergvorm met groen-roze bont blad en een opgaande groeiwijze. Hoogte na 10 jaar circa 1,5 m.",
         "en": "Dwarf form with green-and-pink variegated foliage; The cultivar has an upright habit."
       },
       "history": {
@@ -8806,16 +8829,17 @@
         },
         {
           "name": "Plantentuin Esveld",
-          "title": "Plantentuin Esveld — Acer palmatum “Baby Ghost”",
+          "title": "Plantentuin Esveld — cultivarprofiel",
           "url": "https://esveld.nl/htmldia/a/acpbgh.php",
-          "evidence_scope": "cultivar-specific profile"
+          "evidence_scope": "cultivar-specific profile",
+          "supports": "Dwergvorm, groen-roze bont blad, opgaande habitus, hoogte/breedte en winterhardheid; historisch profiel uit 2013."
         }
       ],
       "historical_notes": {
         "nl": "Selecteur/introducteur en introductiejaar niet vastgesteld.",
         "en": "Selector/introducer and introduction year not established."
       },
-      "review_needed": false,
+      "review_needed": true,
       "height_after_10_years": "Onbekend",
       "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
@@ -8834,8 +8858,8 @@
         "autumn": "Redelijk tot goede herfstkleur; exacte kleur niet vermeld"
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
+        "height_after_10_years": "circa 1,5 m na 10 jaar",
+        "width_after_10_years": "75–100 cm",
         "growth_rate": "Niet vermeld",
         "height": "Esveld: circa 1.5 m na 10 jaar",
         "width": "Esveld: circa 0.75–1 m"
@@ -8971,11 +8995,20 @@
           "status": "not_found",
           "source": null,
           "quote": null
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Historisch direct Esveld-profiel gecontroleerd; alleen expliciet beschreven kenmerken overgenomen.",
+          "source_urls": [
+            "https://esveld.nl/htmldia/a/acpbgh.php"
+          ]
         }
       },
       "conflicts": [],
       "research_status": "reviewed_with_direct_profile",
-      "research_note_batch2": "Esveld-profiel is cultivar-specifiek en geeft bladkleur, habitus, hoogte na 10 jaar en breedte."
+      "research_note_batch2": "Esveld-profiel is cultivar-specifiek en geeft bladkleur, habitus, hoogte na 10 jaar en breedte.",
+      "esveld_review_status": "direct-profile-reviewed",
+      "research_mode": "review_existing"
     },
     {
       "id": "cultivar-acer-palmatum-baldsmith",
@@ -10030,9 +10063,9 @@
       "name": "Elmwood Spreader",
       "accepted_name": "Acer palmatum 'Elmwood Spreader'",
       "synonyms": [],
-      "group": "unknown",
+      "group": "Dissectum-groep",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "Roodbruinbladige Dissectum-cultivar met een spreidende groeiwijze en oranje herfstkleur. De cultivar groeit krachtig en bereikt circa 1,5 m na 10 jaar.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -10058,6 +10091,11 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-elmwood-spreader/",
+          "supports": "Dissectum-type, roodbruin blad, spreidende groeiwijze, oranje herfstkleur, groeikracht en hoogte na 10 jaar."
         }
       ],
       "historical_notes": {
@@ -10066,7 +10104,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Elmwood Spreader'",
@@ -10075,17 +10113,17 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "plant_group": "Dissectum-groep",
+      "growth_habit": "spreidend, iets breder dan hoog",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Roodbruin blad.",
+        "summer": "Bronskleurig tot roodbruin blad.",
+        "autumn": "Oranje."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 1,5 m na 10 jaar",
+        "width_after_10_years": "1–1,5 m",
+        "growth_rate": "Krachtig groeiend"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -10096,7 +10134,19 @@
       "photos": [],
       "data_completeness": "name only; traits pending",
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "esveld_review_status": "direct-profile-reviewed",
+      "research_status": "reviewed_with_direct_profile",
+      "research_mode": "review_existing",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct cultivarprofiel gecontroleerd; historische herkomst en selecteur blijven onbekend.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-elmwood-spreader/"
+          ]
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-eye-of-the-tiger",
