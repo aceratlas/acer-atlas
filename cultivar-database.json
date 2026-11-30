@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.192",
+  "version": "8.2.193",
   "record_count": 1043,
-  "note": "Version 8.2.192: batch 1 follow-up; additional direct Esveld cultivar profiles reviewed, verified traits and historical distinctions updated, duplicate source URLs checked. Unconfirmed details remain unknown.",
+  "note": "Version 8.2.193: continued first-105 cultivar review; three additional direct Esveld profiles added, source-attributed placeholder text neutralized, malformed source-name fragments corrected, duplicate source URLs checked.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -352,7 +352,7 @@
         "en": "Upright Japanese maple with dark wine-red summer foliage. Roughly as wide as tall; about 3 m after 10 years. Very hardy."
       },
       "history": {
-        "nl": "vermeldt dat de cultivar voor het eerst in de Verenigde Staten werd verhandeld door Bloodgood Nursery op Long Island, New York. Een exact introductiejaar of oorspronkelijke selecteur wordt door de geraadpleegde bronnen niet eenduidig vastgesteld.",
+        "nl": "De cultivar werd in de Verenigde Staten voor het eerst commercieel aangeboden door een kwekerij op Long Island, New York. Een exact introductiejaar of oorspronkelijke selecteur is niet vastgesteld.",
         "en": "The cultivar was first marketed in the United States on Long Island, New York. The available information does not establish an unambiguous introduction year or original selector."
       },
       "introduction_year": null,
@@ -2606,7 +2606,7 @@
       "synonyms": [],
       "group": "Linearilobum-groep",
       "traits": {
-        "nl": "Dwergstruik met smal blad en transparante uitstraling. Dat het de eerste roodbladige cultivar in de Linearilobum-groep was en noemt een -introductie in 1969.",
+        "nl": "Dwergstruik met smal blad en een open, transparante groeiwijze. Een vroege roodbladige selectie binnen de Linearilobum-groep; de cultivar kreeg in 1969 een Getuigschrift van Verdienste.",
         "en": "Dwergstruik met smal blad en transparante uitstraling. Dat het de eerste roodbladige cultivar in de Linearilobum-groep was en noemt een -introductie in 1969."
       },
       "history": {
@@ -5189,8 +5189,8 @@
       "plant_group": "Variegatum-groep (voorlopig)",
       "growth_habit": "Dwergvorm met opgaande groeiwijze.",
       "seasonal_characteristics": {
-        "spring": "Groen blad met witte en roze spikkels; voorjaar wordt door als bijzonder spectaculair omschreven.",
-        "summer": "Groen blad met witte en roze spikkels; exacte seizoensverandering niet verder gespecificeerd.",
+        "spring": "Groen blad met witte en roze spikkels; de voorjaarskleur is bijzonder opvallend.",
+        "summer": "Groen blad met witte en roze spikkels; verdere seizoensverandering niet nader beschreven.",
         "autumn": "Redelijk tot goede herfstkleuren; exacte tint niet gespecificeerd.",
         "winter": "Bladverliezend."
       },
@@ -6220,7 +6220,7 @@
         "en": "Broad shrub with red to pink foliage and pink leaf veins; the distinctive foliage colour is especially notable in spring. That ‘Aka-shigitatsu-sawa’ and ‘Beni-shigatatsu-sawa’ refer to the same cultivar."
       },
       "history": {
-        "nl": "bevestigt dat ‘Aka-shigitatsu-sawa’ en ‘Beni-shigatatsu-sawa’ dezelfde oude Japanse cultivar zijn. Verbindt de cultivar met de Reticulatum-groep en vermeldt dat deze veel nakomelingen heeft voortgebracht. Introductiejaar en selecteur zijn niet opgegeven.",
+        "nl": "‘Aka-shigitatsu-sawa’ en ‘Beni-shigatatsu-sawa’ worden als namen voor dezelfde oude Japanse cultivar gebruikt. De cultivar behoort tot de Reticulatum-groep en heeft meerdere nakomelingen voortgebracht. Introductiejaar en selecteur zijn niet vastgesteld.",
         "en": "confirms that ‘Aka-shigitatsu-sawa’ and ‘Beni-shigatatsu-sawa’ are the same old Japanese cultivar. Associates it with the Reticulatum group and notes that it has produced many descendants. No introduction year or selector is given."
       },
       "introduction_year": null,
@@ -6367,7 +6367,7 @@
         "en": "Narrow-leaved dwarf shrub in the Corallinum group, with particularly narrow leaves. The cultivar has it as suitable for bonsai. The foliage may occasionally revert to a form with broader lobes."
       },
       "history": {
-        "nl": "De Japanse naam betekent ‘roodharig meisje’. Plaatst de cultivar in de Corallinum-groep en noemt deze de smalbladigste cultivar binnen die groep. Introductiejaar en selecteur niet vermeld.",
+        "nl": "De naam betekent ‘roodharig meisje’. De cultivar behoort tot de Corallinum-groep en heeft zeer smalle bladeren. Introductiejaar en selecteur zijn niet vastgesteld.",
         "en": "the Japanese name means ‘red-haired girl’. Places the cultivar in the Corallinum group and describes it as the narrowest-leaved cultivar in that group. Introduction year and selector are not stated."
       },
       "introduction_year": null,
@@ -6591,7 +6591,7 @@
         "en": "Golden-yellow to yellow-green, rounded palmate leaves; autumn colour can be golden yellow to orange."
       },
       "history": {
-        "nl": "beschrijft de gele bladeren en mogelijke goudgele tot oranje herfstkleur. Introductiejaar en oorspronkelijke selecteur: Onbekend.",
+        "nl": "De cultivar heeft goudgeel tot geelgroen, rond en handvormig blad; de herfstkleur kan goudgeel tot oranje zijn. Introductiejaar en oorspronkelijke selecteur zijn niet vastgesteld.",
         "en": "beschrijft de gele bladeren en mogelijke goudgele tot oranje herfstkleur. Introduction year and original selector: Unknown."
       },
       "introduction_year": null,
@@ -6872,7 +6872,7 @@
         "en": "Geelbladige Japanse esdoorn met opgaande groeivorm; groeikrachtiger dan Aureum, met iets minder intense bladkleur. Hoogte na 10 jaar circa 200 cm. Hybride oorsprong met Acer palmatum als waarschijnlijk."
       },
       "history": {
-        "nl": "Gardenia beschrijft seizoenskleur en bladvorm; cultivarvermelding wordt ook bevestigd door gespecialiseerde kwekerlijsten. Introductiejaar en oorspronkelijke selecteur: Onbekend.",
+        "nl": "De cultivar heeft geel blad en een opgaande groeivorm. De oorspronkelijke selecteur en het introductiejaar zijn niet vastgesteld.",
         "en": "Gardenia beschrijft seizoenskleur en bladvorm; cultivarvermelding wordt ook bevestigd door gespecialiseerde kwekerlijsten. Introduction year and original selector: Unknown."
       },
       "introduction_year": null,
@@ -7342,7 +7342,7 @@
         "en": "Spring colour is described as more bronze than ‘Moonrise’; summer colour more yellow-green."
       },
       "history": {
-        "nl": "Specialistische kwekerlijst beschrijft seizoenskleur en relatie tot ‘Moonrise’; historische details niet onafhankelijk bevestigd. Introductiejaar en oorspronkelijke selecteur: Onbekend.",
+        "nl": "De cultivar wordt beschreven als een selectie met een meer bronskleurige voorjaarsuitloop en een geelgroene zomerkleur dan ‘Moonrise’. Historische gegevens en selecteur zijn niet onafhankelijk bevestigd.",
         "en": "Specialistische kwekerlijst beschrijft seizoenskleur en relatie tot ‘Moonrise’; historische details niet onafhankelijk bevestigd. Introduction year and original selector: Unknown."
       },
       "introduction_year": null,
@@ -7415,7 +7415,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -8206,7 +8206,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -8720,7 +8720,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -9015,9 +9015,9 @@
       "name": "Baldsmith",
       "accepted_name": "Acer palmatum 'Baldsmith'",
       "synonyms": [],
-      "group": "unknown",
+      "group": "Dissectum-groep",
       "traits": {
-        "nl": "Kleine bladverliezende boom met fijn ingesneden blad. Het jonge blad is oranje tot rood, verandert vervolgens naar roze en groen en kleurt in de herfst donkeroranje.",
+        "nl": "Fijnvertakte, treurvormige Dissectum-cultivar. De jonge groeischeuten zijn rood; het zomerblad is groen tot groengeel. Hoogte na 10 jaar circa 2 m.",
         "en": "Small deciduous tree with finely divided foliage. Young leaves are orange to red, then change to pink and green, turning darker orange in autumn."
       },
       "history": {
@@ -9044,6 +9044,11 @@
           "title": "RHS Plant Profile — Acer palmatum “Baldsmith”",
           "url": "https://www.rhs.org.uk/plants/124212/acer-palmatum-baldsmith-d/details",
           "evidence_scope": "cultivar-specific profile"
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-baldsmith/",
+          "supports": "Fijnvertakte habitus, Dissectum-groep, rode jonge scheuten, groen zomerblad, treurvorm, hoogte/breedte en winterhardheid."
         }
       ],
       "historical_notes": {
@@ -9052,7 +9057,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Baldsmith'",
@@ -9061,16 +9066,16 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "plant_group": "Dissectum-groep",
+      "growth_habit": "fijnvertakt, treurvormig",
       "seasonal_characteristics": {
-        "spring": "Oranje tot rood, daarna roze en groen",
-        "summer": "Roze en groen",
-        "autumn": "Donkeroranje"
+        "spring": "Rode jonge groeischeuten.",
+        "summer": "Groen tot groengeel blad.",
+        "autumn": "Redelijk tot goede herfstkleur; exacte tint niet gespecificeerd."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
+        "height_after_10_years": "circa 2 m na 10 jaar",
+        "width_after_10_years": "1,5–2 m",
         "growth_rate": "Niet vermeld",
         "height": "RHS: circa 1.5–2.5 m (hoogtecategorie); tekst noemt circa 3 m",
         "width": "RHS: circa 1.5–2.5 m"
@@ -9088,7 +9093,18 @@
         "c20"
       ],
       "research_note_batch2": "RHS-profiel geeft cultivar-specifieke bladontwikkeling, herfstkleur, afmetingen en standplaats.",
-      "research_status": "reviewed_with_direct_profile"
+      "research_status": "reviewed_with_direct_profile",
+      "esveld_review_status": "direct-profile-reviewed",
+      "research_mode": "review_existing",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct Esveld-profiel gecontroleerd; kenmerken op basis van de cultivar-pagina aangevuld.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-baldsmith/"
+          ]
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-bonsai-baby",
@@ -9097,7 +9113,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -9170,7 +9186,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -9243,7 +9259,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -9316,7 +9332,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -9389,7 +9405,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -9462,7 +9478,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -9770,7 +9786,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -9843,7 +9859,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -9919,7 +9935,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -9992,7 +10008,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -10155,7 +10171,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -10228,7 +10244,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Compacte, opgaande struik met diep ingesneden, fijn geveerd blad en overhangende takken. De beschrijft limoengroen bont blad dat in de herfst oranje verkleurt.",
+        "nl": "Compacte, opgaande struik met diep ingesneden, fijn geveerd blad. Het blad is limoengroen bont en verkleurt in de herfst naar oranje.",
         "en": "Compact upright shrub with deeply divided, finely dissected foliage and weeping branches. The cultivar has lime-green variegated foliage turning orange in autumn."
       },
       "history": {
@@ -10275,9 +10291,9 @@
       "plant_group": "Onbekend",
       "growth_habit": "Onbekend",
       "seasonal_characteristics": {
-        "spring": "Limoengroen bont ( beschrijft geen aparte voorjaarsfase)",
-        "summer": "Limoengroen bont",
-        "autumn": "Oranje"
+        "spring": "Limoengroen bont blad; aparte voorjaarsfase niet beschreven.",
+        "summer": "Limoengroen bont blad.",
+        "autumn": "Oranje."
       },
       "growth": {
         "height_after_10_years": "Onbekend",
@@ -10308,20 +10324,20 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Opgaande Japanse esdoorn met rood blad. Het jonge blad loopt rozerood uit en wordt later donkerrood; De cultivar heeft een slanke vorm. En bevestigen de intense rode zomerkleur.",
+        "nl": "Opgaande Japanse esdoorn met een slanke groeivorm en paarsrood blad. Hoogte na 10 jaar circa 2,5 m.",
         "en": "Upright Japanese maple with red foliage. Young leaves emerge pink-red and later become dark red; The cultivar has a slender form. And confirm the intense red summer colour."
       },
       "history": {
-        "nl": "selectie door Fratelli Gilardelli uit Noord-Italië en een Getuigschrift van Verdienste van de Koninklijke Vereniging voor Boskoopse Culturen uit 1982. Dateert de oorsprong op circa 1970.",
+        "nl": "Geselecteerd door Fratelli Gilardelli in Noord-Italië. In 1982 ontving de cultivar een Getuigschrift van Verdienste van de Koninklijke Vereniging voor Boskoopse Culturen. Een exact introductiejaar is niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Fratelli Gilardelli",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Noord-Italië",
         "en": "Unknown"
       },
       "evidence_status": "cultivar_profile_verified",
@@ -10332,9 +10348,10 @@
       "sources": [
         {
           "name": "Plantentuin Esveld",
-          "title": "Plantentuin Esveld — Acer palmatum “Fireglow”",
+          "title": "Plantentuin Esveld — cultivarprofiel",
           "url": "https://esveld.nl/a/product/acer-palmatum-fireglow/",
-          "evidence_scope": "cultivar-specific profile"
+          "evidence_scope": "cultivar-specific profile",
+          "supports": "Slanke opgaande habitus, paarsrode bladkleur, hoogte na 10 jaar, maatklasse en selectie door Fratelli Gilardelli."
         },
         {
           "name": "Van den Berk",
@@ -10355,7 +10372,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Fireglow'",
@@ -10365,16 +10382,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "opgaand en slank",
       "seasonal_characteristics": {
-        "spring": "Rozerood",
-        "summer": "Donkerrood tot intens rood",
-        "autumn": "redelijk tot goede herfstkleur; rood/paarsrood"
+        "spring": "Paarsrood blad; de jonge groei kan rozerood zijn.",
+        "summer": "Paarsrood blad.",
+        "autumn": "Redelijk tot goede herfstkleur; exacte tint niet gespecificeerd."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Van den Berk beschrijft een goed groeiende cultivar",
+        "height_after_10_years": "circa 2,5 m na 10 jaar",
+        "width_after_10_years": "75–100 cm",
+        "growth_rate": "Goed groeiend",
         "height": "Esveld: 2–3 m; Van den Berk: 4–6 m",
         "width": "Esveld: 0.75–1 m; Van den Berk: 3–5 m"
       },
@@ -10401,7 +10418,18 @@
         "c10"
       ],
       "research_note_batch2": "Esveld, Van den Berk en The Maple Nursery hebben cultivar-specifieke profielen; de uiteenlopende maatvoeringen zijn niet samengevoegd.",
-      "research_status": "reviewed_with_direct_profile"
+      "research_status": "reviewed_with_direct_profile",
+      "esveld_review_status": "direct-profile-reviewed",
+      "research_mode": "review_existing",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct Esveld-profiel gecontroleerd; selecteur en herkomst verduidelijkt, onderscheidingsjaar niet als introductiejaar gebruikt.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-fireglow/"
+          ]
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-flushing",
@@ -10410,7 +10438,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -10486,7 +10514,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -10641,7 +10669,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -10718,7 +10746,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -10810,7 +10838,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -10883,11 +10911,11 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Bladverliezende Japanse esdoorn met treurende groeiwijze. Het diep gelobde blad is goudgeel en verkleurt in de herfst naar oranje en rood. De vermeldt dat de cultivar een zaailing van “Ryusei” is.",
+        "nl": "Bladverliezende Japanse esdoorn met treurende groeiwijze. Het diep gelobde blad is goudgeel en verkleurt in de herfst naar oranje en rood. De cultivar is een zaailing van ‘Ryusei’.",
         "en": "Deciduous Japanese maple with a weeping habit. Deeply lobed foliage is golden yellow, turning orange and red in autumn. That the cultivar is a seedling of “Ryusei”."
       },
       "history": {
-        "nl": "vermeldt dat “Golden Falls” een zaailing van “Ryusei” is; verdere selecteur- of introductiegegevens zijn niet vermeld.",
+        "nl": "De cultivar is een zaailing van ‘Ryusei’. Verdere selecteur- of introductiegegevens zijn niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
@@ -10930,9 +10958,9 @@
       "plant_group": "Onbekend",
       "growth_habit": "Onbekend",
       "seasonal_characteristics": {
-        "spring": "Goudgeel ( beschrijft geen aparte uitloopkleur)",
-        "summer": "Goudgeel",
-        "autumn": "Oranje en rood"
+        "spring": "Goudgeel; aparte uitloopkleur niet beschreven.",
+        "summer": "Goudgeel.",
+        "autumn": "Oranje en rood."
       },
       "growth": {
         "height_after_10_years": "Onbekend",
@@ -10959,11 +10987,11 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Die grote, diep ingesneden bladeren hebben een gele basiskleur met een groen netwerk van nerven en randen, versterkt door een rijke roze vleug in het midden.",
+        "nl": "Japanse esdoorn met crèmegeel jong blad en een groen netwerk van nerven. In de herfst kleurt het blad rood. Hoogte na 10 jaar circa 1,5 m.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "De cultivar wordt toegeschreven aan selectie door Talon Buchholz. Een introductiejaar is niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
@@ -11033,6 +11061,11 @@
           "url": "https://themaplenursery.com/products/acer-palmatum-grandma-ghost",
           "title": "Acer palmatum Grandma Ghost | Japanese Maple\n &ndash; The Maple Nursery",
           "priority": 8
+        },
+        {
+          "title": "Plantentuin Esveld — cultivarprofiel",
+          "url": "https://esveld.nl/a/product/acer-palmatum-grandma-ghost/",
+          "supports": "Crèmegeel jong blad met groene nerven, rode herfstkleur, hoogte/breedte en winterhardheid."
         }
       ],
       "historical_notes": {
@@ -11051,16 +11084,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Reticulatum",
-      "growth_habit": "breed tot breed oprech",
+      "growth_habit": "iets hoger dan breed of los groeiend",
       "seasonal_characteristics": {
-        "spring": "lichtgeel tot crème met diep groene netwerk van nerven en randen, met een rijke roze vleug in het midden",
-        "summer": "groen netwerk van nerven en randen",
-        "autumn": "voornamelijk goud- en oranje tinten"
+        "spring": "Crèmegeel jong blad met groene nerven.",
+        "summer": "Bont blad; verdere zomerkleur niet afzonderlijk beschreven.",
+        "autumn": "Rood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend",
+        "height_after_10_years": "circa 1,5 m na 10 jaar",
+        "width_after_10_years": "1–1,5 m",
+        "growth_rate": "Niet vermeld",
         "height": "1,5–1,8 m",
         "width": "1,5–1,8 m"
       },
@@ -11204,12 +11237,21 @@
           "status": "not_found",
           "source": null,
           "quote": null
+        },
+        "batch_1_followup_2026_11_30": {
+          "status": "direct_profile_reviewed",
+          "reason": "Direct Esveld-profiel gecontroleerd; cultivar-specifieke blad- en groeigegevens toegevoegd.",
+          "source_urls": [
+            "https://esveld.nl/a/product/acer-palmatum-grandma-ghost/"
+          ]
         }
       },
       "conflicts": [],
-      "research_status": "reviewed",
+      "research_status": "reviewed_with_direct_profile",
       "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt.",
+      "esveld_review_status": "direct-profile-reviewed",
+      "research_mode": "review_existing"
     },
     {
       "id": "cultivar-acer-palmatum-green-twinkles",
@@ -11218,7 +11260,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -11291,7 +11333,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -11454,7 +11496,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -11527,7 +11569,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -11600,7 +11642,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -11749,7 +11791,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -11822,7 +11864,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -11895,7 +11937,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -11973,7 +12015,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -12046,7 +12088,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Cultivar vermeld in de A–Z-gids van. Individuele blad-, groei- en standplaatskenmerken zijn nog niet afzonderlijk geverifieerd.",
+        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
