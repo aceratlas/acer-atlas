@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.186",
+  "version": "8.2.187",
   "record_count": 1043,
-  "note": "Acer Atlas cultivar database; cumulative research through batch 20. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Selector/introducer display and historical notes reconciled for all known selectors; introduction years remain separate when unknown. Unresolved research tracker retained.",
+  "note": "Acer Atlas cultivar database; cumulative research through batch 20; batch 1 verification in progress. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Selector/introducer display and historical notes reconciled for all known selectors; introduction years remain separate when unknown. Unresolved research tracker retained.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -18,10 +18,10 @@
         "nl": "Ariadne wordt beschreven als een eigen introductie, vernoemd naar de dochter van de kweker. Als introductiejaar wordt 1991 genoemd.",
         "en": "Ariadne is described as an original introduction, named after the grower’s daughter. The introduction year is given as 1991."
       },
-      "introduction_year": null,
+      "introduction_year": 1991,
       "selector_or_introducer": {
-        "nl": "Onbekend",
-        "en": "Unknown"
+        "nl": "Plantentuin Esveld",
+        "en": "Plantentuin Esveld"
       },
       "origin": {
         "nl": "Onbekend",
@@ -68,6 +68,10 @@
         "autumn": {
           "nl": "De herfstkleur is redelijk tot goed; exacte kleur niet gespecificeerd.",
           "en": "Autumn colour is fair to good; exact colour not specified."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Deciduous."
         }
       },
       "growth": {
@@ -2942,11 +2946,6 @@
           "title": "RHS Plant Profile — Acer palmatum ‘Seiryû’",
           "url": "https://www.rhs.org.uk/plants/91611/acer-palmatum-seiry%C3%BB/details",
           "supports": "broadly columnar habit, deeply incised light-green leaves and orange/yellow/red autumn colour"
-        },
-        {
-          "title": "RHS Plant Profile — Acer palmatum ‘Seiryû’",
-          "url": "https://www.rhs.org.uk/plants/91611/acer-palmatum-seiry%C3%BB/details",
-          "supports": "Correct RHS profile for Seiryū; habit, leaf dissection and autumn colours."
         }
       ],
       "historical_notes": {
