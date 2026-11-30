@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.195",
+  "version": "8.2.196",
   "record_count": 1043,
-  "note": "Version 8.2.195: first-105 cultivar review continued; 13 cultivar records enriched with cultivar-specific source evidence, selectors, origins, groups, growth and seasonal traits. Duplicate source URLs checked; unknown values left unresolved.",
+  "note": "Version 8.2.196: first-105 cultivar review continued; Cloud of Dragons, Eye of the Tiger, Ghost Dancer, Green Twinkles and Hana Tsukasa enriched from cultivar-specific sources. Ghost Dancer explicitly distinguished from Buchholz introductions. Duplicate URLs checked.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -9495,16 +9495,16 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Opgaande Japanse esdoorn met onregelmatig gedraaide bladlobben. Het groene blad heeft lichte rimpeling en subtiele bontheid; de afwijkende lobvorm geeft ieder blad een eigen silhouet. Hoogte na 10 jaar circa 3–3,7 m.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Nieuwe selectie van Richard Kowalsky, verkregen via Talon Buchholz. Een introductiejaar is niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Richard Kowalsky (selecteur)",
         "en": "Unknown"
       },
       "origin": {
@@ -9521,6 +9521,11 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Mr Maple — Acer palmatum ‘Cloud of Dragons’",
+          "url": "https://mrmaple.com/products/buy-acer-palmatum-cloud-of-dragons-rare-japanese-maple",
+          "supports": "Bladvorm, lichte rimpeling/bontheid, opgaande habitus, maat na 10 jaar en selectie door Richard Kowalsky."
         }
       ],
       "historical_notes": {
@@ -9529,7 +9534,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Cloud of Dragons'",
@@ -9539,16 +9544,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "opgaand",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
+        "spring": "Groen blad met lichte rimpeling en subtiele bontheid.",
+        "summer": "Groen blad; de onregelmatige bladlobben blijven opvallend.",
         "autumn": "Onbekend"
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 3–3,7 m na 10 jaar",
+        "width_after_10_years": "Niet vastgesteld",
+        "growth_rate": "Niet vermeld"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -9558,8 +9563,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Cultivar-specifieke kenmerken en selecteur bevestigd; introductiejaar en volwassen breedte onbekend.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Cultivar-specifieke kenmerken en selecteur bevestigd; introductiejaar en volwassen breedte onbekend."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-cupid",
@@ -10299,13 +10312,13 @@
       "name": "Eye of the Tiger",
       "accepted_name": "Acer palmatum 'Eye of the Tiger'",
       "synonyms": [],
-      "group": "unknown",
+      "group": "Dissectum-groep",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Treurende, fijn ingesneden Dissectum-cultivar. Het jonge blad loopt rozerood uit en verkleurt naar olijfgroen; nieuwe groeischeuten kunnen opnieuw rozerood zijn. De herfstkleur is helder oranje tot rood.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Ontstaan als toevalszaailing uit ‘Tiger Rose’. De oorspronkelijke ontdekker en het introductiejaar zijn niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
@@ -10327,6 +10340,11 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Mr Maple — Acer palmatum dissectum ‘Eye of the Tiger’",
+          "url": "https://mrmaple.com/products/buy-acer-palmatum-eye-of-the-tiger-japanese-maple",
+          "supports": "Dissectum/treurvorm, toevalszaailing uit Tiger Rose, bladkleurverloop en maat na 10 jaar."
         }
       ],
       "historical_notes": {
@@ -10335,7 +10353,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Eye of the Tiger'",
@@ -10344,17 +10362,17 @@
         "common_name": "Onbekend"
       },
       "species": "Acer palmatum",
-      "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "plant_group": "Dissectum-groep",
+      "growth_habit": "treurvorm",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Rozerood jong blad.",
+        "summer": "Olijfgroen blad; nieuwe groei kan rozerood blijven.",
+        "autumn": "Helder oranje tot rood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 0,9 m na 10 jaar",
+        "width_after_10_years": "circa 1,8 m na 10 jaar",
+        "growth_rate": "Niet vermeld"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -10364,8 +10382,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Cultivar-specifiek profiel gecontroleerd; onbekende ontdekker niet ingevuld.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Cultivar-specifiek profiel gecontroleerd; onbekende ontdekker niet ingevuld."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-filigree-rouge",
@@ -10916,11 +10942,11 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Opgaande Japanse esdoorn met reticulair blad. Het jonge blad loopt bijna wit uit met rode bladpunten; groene nerven tekenen zich daarna steeds sterker af. In de zomer wordt het blad grotendeels groen. De herfstkleur varieert van geel en oranje tot rood.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Ondanks de naam en het reticulaire blad is dit geen introductie van Talon Buchholz. De oorspronkelijke selecteur en het introductiejaar zijn niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
@@ -10942,6 +10968,21 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Kigi Nursery — Acer palmatum ‘Ghost Dancer’",
+          "url": "https://kiginursery.com/deciduous-trees/acer-palmatum-ghost-dancer-japanese-maple-tree/",
+          "supports": "Reticulair blad, opgaande groei, seizoenskleuren en maat na 10 jaar."
+        },
+        {
+          "title": "Maple Ridge Nursery — Acer palmatum ‘Ghost Dancer’",
+          "url": "https://japanesemaplesandconifers.com/collections/shop-all-japanese-maples-broad-leaf/products/acer-palmatum-ghost-dancer",
+          "supports": "Bladkleurverloop en expliciete vermelding dat dit geen Buchholz-introductie is."
+        },
+        {
+          "title": "Kiefer Nursery — Acer palmatum ‘Ghost Dancer’",
+          "url": "https://kiefernursery.com/product/acer-palmatum-ghost-dancer/",
+          "supports": "Aanvullende bevestiging van bladkleur, maat en groeivorm."
         }
       ],
       "historical_notes": {
@@ -10950,7 +10991,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Ghost Dancer'",
@@ -10960,16 +11001,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "opgaand",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Bijna wit jong blad met rode punten; groene nerven ontwikkelen zich later.",
+        "summer": "Overwegend groen blad met zichtbare nerven.",
+        "autumn": "Geel, oranje tot rood."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 2,1–2,7 m na 10 jaar",
+        "width_after_10_years": "circa 1,5–2,1 m na 10 jaar",
+        "growth_rate": "Gemiddeld"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -10998,8 +11039,16 @@
         }
       ],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Meerdere bronnen vergeleken; expliciet onderscheid gemaakt met de Ghost-introducties van Talon Buchholz.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Meerdere bronnen vergeleken; expliciet onderscheid gemaakt met de Ghost-introducties van Talon Buchholz."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-ghost-dragon",
@@ -11430,7 +11479,7 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Kleine, bossige dwergvorm met relatief kleine groene bladeren en diep ingesneden lobben. In de herfst verkleurt het blad naar oranje, rood en paars.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
@@ -11456,6 +11505,11 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Kigi Nursery — Acer palmatum ‘Green Twinkles’",
+          "url": "https://kiginursery.com/all-plants/deciduous-trees/acer-palmatum-green-twinkles-dwarf-japanese-maple/",
+          "supports": "Kleine bossige dwergvorm, bladinsnijding, herfstkleuren en maat na 10 jaar."
         }
       ],
       "historical_notes": {
@@ -11464,7 +11518,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Green Twinkles'",
@@ -11474,16 +11528,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "klein, bossig en dwergachtig",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Groen blad.",
+        "summer": "Groen blad met diep ingesneden lobben.",
+        "autumn": "Oranje, rood en paars."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 1,5 m na 10 jaar",
+        "width_after_10_years": "circa 1,5 m na 10 jaar",
+        "growth_rate": "Dwergvorm"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -11493,8 +11547,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Directe cultivarvermelding gecontroleerd; selecteur en introductiejaar onbekend.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Directe cultivarvermelding gecontroleerd; selecteur en introductiejaar onbekend."
+        }
+      }
     },
     {
       "id": "cultivar-acer-truncatum-golden-dragon",
@@ -11806,20 +11868,20 @@
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "De cultivar is als naam geregistreerd; betrouwbare cultivar-specifieke kenmerken zijn nog niet vastgesteld.",
+        "nl": "Sterk bontbladige Japanse esdoorn met opvallend dun blad. In het voorjaar zijn wit- en rozetinten zichtbaar; in de zomer verschuift de bontheid naar wit en groen. Een kleine boom die op een beschutte, schaduwrijke standplaats zijn bladtekening beter behoudt.",
         "en": "Cultivar listed in the A–Z guide. Individual foliage, growth and site traits have not yet been independently verified."
       },
       "history": {
-        "nl": "Historische herkomst nog niet geverifieerd.",
+        "nl": "Ontdekt bij Tsukasa Nursery in Japan. Een oorspronkelijke selecteur en introductiejaar zijn niet vastgesteld.",
         "en": "Historical origin not yet verified."
       },
       "introduction_year": null,
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Tsukasa Nursery (vindplaats van de selectie)",
         "en": "Unknown"
       },
       "origin": {
-        "nl": "Onbekend",
+        "nl": "Japan",
         "en": "Unknown"
       },
       "evidence_status": "name-listed",
@@ -11832,6 +11894,16 @@
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
+        },
+        {
+          "title": "Maple Ridge Nursery — Acer palmatum ‘Hana Tsukasa’",
+          "url": "https://japanesemaplesandconifers.com/collections/shop-all-japanese-maples/products/acer-palmatum-hana-tsukasa",
+          "supports": "Dun, sterk bont blad, seizoensverloop, maat na 10 jaar en standplaats."
+        },
+        {
+          "title": "Wilson Bros Gardens — Hana Tsukasa Japanese Maple",
+          "url": "https://www.wilsonbrosgardens.com/acer-palmatum-hana-tsukasa-japanese-maple-3g-2-3ft.html",
+          "supports": "Ontdekking bij Tsukasa Nursery in Japan, bladkleur, volwassen maat en schaduwbehoefte."
         }
       ],
       "historical_notes": {
@@ -11840,7 +11912,7 @@
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
-      "last_checked": "2026-10-22",
+      "last_checked": "2026-11-30",
       "photo_status": "no-photo-rights-verified",
       "name_data": {
         "botanical_name": "Acer palmatum 'Hana tsukasa'",
@@ -11850,16 +11922,16 @@
       },
       "species": "Acer palmatum",
       "plant_group": "Onbekend",
-      "growth_habit": "Onbekend",
+      "growth_habit": "kleine boom",
       "seasonal_characteristics": {
-        "spring": "Onbekend",
-        "summer": "Onbekend",
-        "autumn": "Onbekend"
+        "spring": "Wit en roze bont blad.",
+        "summer": "Wit en groen bont blad.",
+        "autumn": "Niet afzonderlijk beschreven."
       },
       "growth": {
-        "height_after_10_years": "Onbekend",
-        "width_after_10_years": "Onbekend",
-        "growth_rate": "Onbekend"
+        "height_after_10_years": "circa 1,2–1,8 m na 10 jaar",
+        "width_after_10_years": "circa 0,9–1,2 m na 10 jaar",
+        "growth_rate": "Niet vermeld"
       },
       "site": {
         "position": "Onbekend; soortspecifieke teeltinformatie moet nog worden toegevoegd.",
@@ -11869,8 +11941,16 @@
       },
       "photos": [],
       "data_completeness": "name only; traits pending",
-      "research_status_batch2": "checked_no_sufficient_direct_profile_found",
-      "research_note_batch2": "In deze batchronde gecontroleerd; de geraadpleegde zoekresultaten leverden geen voldoende betrouwbare, direct cultivar-specifieke bron op om kenmerken te wijzigen. Bestaande waarden daarom niet als geverifieerd aangemerkt."
+      "research_status_batch2": "reviewed_with_cultivar_specific_sources",
+      "research_note_batch2": "Cultivar-specifieke bladkenmerken en vindplaats gecontroleerd; selecteur niet afgeleid uit de naam van de vindplaats.",
+      "research_mode": "review_existing",
+      "research_status": "reviewed_with_cultivar_specific_sources",
+      "field_evidence": {
+        "batch_1_followup_2026_11_30": {
+          "status": "cultivar_specific_sources_reviewed",
+          "reason": "Cultivar-specifieke bladkenmerken en vindplaats gecontroleerd; selecteur niet afgeleid uit de naam van de vindplaats."
+        }
+      }
     },
     {
       "id": "cultivar-acer-palmatum-hanezu-hagoromo",
