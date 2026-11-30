@@ -1,6 +1,6 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.190",
+  "version": "8.2.191",
   "record_count": 1043,
   "note": "Acer Atlas cultivar database; cumulative research through batch 20; batch 1 verification in progress. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Selector/introducer display and historical notes reconciled for all known selectors; introduction years remain separate when unknown. Unresolved research tracker retained.",
   "records": [
@@ -5969,9 +5969,9 @@
       "plant_group": "Onbekend",
       "growth_habit": "Onbekend",
       "seasonal_characteristics": {
-        "spring": "Jong blad kan roze getint zijn; witte bladranden met groene banden langs nerven.",
-        "summer": "Bont blad met witte randen en groene banden langs de hoofdnerven.",
-        "autumn": "Onbekend; onvoldoende betrouwbaar vastgelegd."
+        "spring": "Groen blad met crème-witte bladranden, bij het uitlopen roze getint; groene banden langs de nerven.",
+        "summer": "Groen blad met crème-witte randen.",
+        "autumn": "Geel en rood."
       },
       "growth": {
         "height_after_10_years": "Onbekend",
