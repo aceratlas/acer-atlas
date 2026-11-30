@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.185",
+  "version": "8.2.186",
   "record_count": 1043,
-  "note": "Acer Atlas cultivar database; cumulative research through batch 20. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Unresolved research tracker retained. Amber Ghost selector/introducer text corrected.",
+  "note": "Acer Atlas cultivar database; cumulative research through batch 20. Cultivar-facing descriptions are neutral and do not cite source or nursery names. Original source references remain in provenance metadata. Selector/introducer display and historical notes reconciled for all known selectors; introduction years remain separate when unknown. Unresolved research tracker retained.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -3298,7 +3298,7 @@
       "introduction_year": 1975,
       "selector_or_introducer": {
         "nl": "Trompenburg Arboretum",
-        "en": "Unknown"
+        "en": "Trompenburg Arboretum"
       },
       "origin": {
         "nl": "Nederland",
@@ -3339,8 +3339,8 @@
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur / introducteur: Onbekend totdat een cultivar-specifieke betrouwbare bron dit bevestigt. Introductiejaar niet vastgesteld.",
-        "en": "Selector / introducer: Unknown until a reliable cultivar-specific source confirms it. Introduction year not established."
+        "nl": "Selecteur / introducteur: Trompenburg Arboretum. Introductiejaar niet vastgesteld.",
+        "en": "Selector / introducer: Trompenburg Arboretum. Introduction year not established."
       },
       "review_needed": true,
       "esveld_review_status": "search-link-only",
@@ -4359,7 +4359,7 @@
       "introduction_year": null,
       "selector_or_introducer": {
         "nl": "Talon Buchholz",
-        "en": "Unknown"
+        "en": "Talon Buchholz"
       },
       "origin": {
         "nl": "Onbekend",
@@ -4451,8 +4451,8 @@
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur / introducteur: Onbekend totdat een cultivar-specifieke betrouwbare bron dit bevestigt. Introductiejaar niet vastgesteld.",
-        "en": "Selector / introducer: Unknown until a reliable cultivar-specific source confirms it. Introduction year not established."
+        "nl": "Selecteur / introducteur: Talon Buchholz. Introductiejaar niet vastgesteld.",
+        "en": "Selector / introducer: Talon Buchholz. Introduction year not established."
       },
       "review_needed": true,
       "esveld_review_status": "search-link-only",
@@ -6981,13 +6981,13 @@
         "en": "Goed groeiende Amerikaanse selectie van de gouden vollemaans-esdoorn; minder gevoelig voor bladverbranding dan Aureum en met rode groeitoppen. Hoogte na 10 jaar circa 250 cm."
       },
       "history": {
-        "nl": "noemt bladkleur, ontdekker en herkomst als zaailing van ‘Aureum’. Introductiejaar en oorspronkelijke selecteur: Onbekend.",
-        "en": "noemt bladkleur, ontdekker en herkomst als zaailing van ‘Aureum’. Introduction year and original selector: Unknown."
+        "nl": "De cultivar wordt beschreven als een zaailing van ‘Aureum’. Carl Munn van Munn's Nursery is als selecteur / introduceur vastgelegd. Het introductiejaar is niet vastgesteld.",
+        "en": "The cultivar is described as a seedling of ‘Aureum’. Carl Munn of Munn's Nursery is recorded as the selector / introducer. The introduction year has not been established."
       },
       "introduction_year": null,
       "selector_or_introducer": {
         "nl": "Carl Munn van Munn's Nursery",
-        "en": "Unknown"
+        "en": "Carl Munn van Munn's Nursery"
       },
       "origin": {
         "nl": "Japan; cultivar-specifieke herkomst niet volledig geverifieerd",
@@ -7010,8 +7010,8 @@
         }
       ],
       "historical_notes": {
-        "nl": "Introductiejaar en selecteur niet bevestigd; niet ingevuld op basis van aannames.",
-        "en": "Introduction year and selector unconfirmed; not filled from assumptions."
+        "nl": "Selecteur / introducteur: Carl Munn van Munn's Nursery. Introductiejaar niet vastgesteld; niet ingevuld op basis van aannames.",
+        "en": "Selector / introducer: Carl Munn van Munn's Nursery. Introduction year not established; not inferred from assumptions."
       },
       "review_needed": true,
       "esveld_review_status": "search-link-only",
@@ -9486,7 +9486,7 @@
       "introduction_year": null,
       "selector_or_introducer": {
         "nl": "Talon Buchholz",
-        "en": "Unknown"
+        "en": "Talon Buchholz"
       },
       "origin": {
         "nl": "Onbekend",
@@ -9521,8 +9521,8 @@
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur/introducteur en introductiejaar niet vastgesteld.",
-        "en": "Selector/introducer and introduction year not established."
+        "nl": "Selecteur / introducteur: Talon Buchholz. Introductiejaar niet vastgesteld.",
+        "en": "Selector / introducer: Talon Buchholz. Introduction year not established."
       },
       "review_needed": false,
       "height_after_10_years": "tot 2,5 m",
@@ -10893,7 +10893,7 @@
       "introduction_year": null,
       "selector_or_introducer": {
         "nl": "Talon Buchholz",
-        "en": "Unknown"
+        "en": "Talon Buchholz"
       },
       "origin": {
         "nl": "Onbekend",
@@ -10960,8 +10960,8 @@
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur/introducteur en introductiejaar niet vastgesteld.",
-        "en": "Selector/introducer and introduction year not established."
+        "nl": "Selecteur / introducteur: Talon Buchholz. Introductiejaar niet vastgesteld.",
+        "en": "Selector / introducer: Talon Buchholz. Introduction year not established."
       },
       "review_needed": false,
       "height_after_10_years": "Onbekend",
@@ -11321,8 +11321,8 @@
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur/introducteur en introductiejaar niet vastgesteld.",
-        "en": "Selector/introducer and introduction year not established."
+        "nl": "Selecteur / introducteur: Mr Maple. Introductiejaar niet vastgesteld.",
+        "en": "Selector / introducer: Mr Maple. Introduction year not established."
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
@@ -12129,7 +12129,7 @@
       "introduction_year": null,
       "selector_or_introducer": {
         "nl": "Billy Schwartz",
-        "en": "Unknown"
+        "en": "Billy Schwartz"
       },
       "origin": {
         "nl": "Onbekend",
@@ -12172,8 +12172,8 @@
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur/introducteur en introductiejaar niet vastgesteld.",
-        "en": "Selector/introducer and introduction year not established."
+        "nl": "Selecteur / introducteur: Billy Schwartz. Introductiejaar niet vastgesteld.",
+        "en": "Selector / introducer: Billy Schwartz. Introduction year not established."
       },
       "review_needed": false,
       "height_after_10_years": "Onbekend",
@@ -14265,7 +14265,7 @@
       "introduction_year": null,
       "selector_or_introducer": {
         "nl": "Dick van der Maat",
-        "en": "Unknown"
+        "en": "Dick van der Maat"
       },
       "origin": {
         "nl": "Onbekend",
@@ -14319,8 +14319,8 @@
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur/introducteur en introductiejaar niet vastgesteld.",
-        "en": "Selector/introducer and introduction year not established."
+        "nl": "Selecteur / introducteur: Dick van der Maat. Introductiejaar niet vastgesteld.",
+        "en": "Selector / introducer: Dick van der Maat. Introduction year not established."
       },
       "review_needed": false,
       "height_after_10_years": "Onbekend",
@@ -14608,7 +14608,7 @@
       "introduction_year": "",
       "selector_or_introducer": {
         "nl": "Mr Maple",
-        "en": "Unknown"
+        "en": "Mr Maple"
       },
       "origin": {
         "nl": "Onbekend",
@@ -14627,8 +14627,8 @@
         }
       ],
       "historical_notes": {
-        "nl": "Selecteur/introducteur en introductiejaar niet vastgesteld.",
-        "en": "Selector/introducer and introduction year not established."
+        "nl": "Selecteur / introducteur: Mr Maple. Introductiejaar niet vastgesteld.",
+        "en": "Selector / introducer: Mr Maple. Introduction year not established."
       },
       "review_needed": true,
       "height_after_10_years": "Onbekend",
@@ -19884,7 +19884,7 @@
       "introduction_year": null,
       "selector_or_introducer": {
         "nl": "Harold Johnston",
-        "en": "Unknown"
+        "en": "Harold Johnston"
       },
       "origin": {
         "nl": "Onbekend",
@@ -29827,13 +29827,13 @@
         "en": "Japanese maple with red summer foliage. The leaf shape is lobed and the leaf color is wine-red. The plant blooms in May with red flowers. In autumn, the plant displays reasonably to good autumn colors. The growth habit is upright. The fruits are brown and appear in August and September."
       },
       "history": {
-        "nl": "De plant werd geïntroduceerd door. Oorspronkelijk groeide hij op als Atropurpureum Superbum, een naam die niet langer toegestaan was na 1953. Omdat de plant te mooi was om te negeren, kreeg hij een nieuwe naam.",
-        "en": "The plant was introduced by. Originally it grew as Atropurpureum Superbum, a name that was no longer allowed after 1953. Because the plant was too beautiful to ignore, it received a new name."
+        "nl": "De cultivar werd geïntroduceerd door Plantentuin Esveld. Oorspronkelijk groeide hij op als Atropurpureum Superbum, een naam die na 1953 niet langer was toegestaan. De plant kreeg vervolgens de naam Attraction.",
+        "en": "The cultivar was introduced by Plantentuin Esveld. It was originally grown under the name Atropurpureum Superbum, a name that was no longer permitted after 1953. The plant was subsequently named Attraction."
       },
       "introduction_year": null,
       "selector_or_introducer": {
         "nl": "Plantentuin Esveld",
-        "en": "Unknown"
+        "en": "Plantentuin Esveld"
       },
       "origin": {
         "nl": "Onbekend",
@@ -29845,8 +29845,8 @@
         "en": "Cultivar name found in an inventory list; traits not yet enriched"
       },
       "historical_notes": {
-        "nl": "Selecteur/introducteur en introductiejaar niet vastgesteld; niet afleiden uit de inventarislijst.",
-        "en": "Selector/introducer and introduction year not established; do not infer from the inventory list."
+        "nl": "Selecteur / introducteur: Plantentuin Esveld. Introductiejaar niet vastgesteld; dit wordt niet afgeleid uit de inventarislijst.",
+        "en": "Selector / introducer: Plantentuin Esveld. Introduction year not established; this is not inferred from the inventory list."
       },
       "review_needed": true,
       "last_checked": "2026-11-15",
@@ -39059,7 +39059,7 @@
       },
       "introduction_year": "",
       "selector_or_introducer": {
-        "nl": "Onbekend",
+        "nl": "Talon Buchholz",
         "en": "Talon Buchholz"
       },
       "origin": {
@@ -39072,8 +39072,8 @@
         "en": "Cultivar name found in an inventory list; traits not yet enriched"
       },
       "historical_notes": {
-        "nl": "Selecteur/introducteur en introductiejaar niet vastgesteld; niet afleiden uit de inventarislijst.",
-        "en": "Selector/introducer and introduction year not established; do not infer from the inventory list."
+        "nl": "Selecteur / introducteur: Talon Buchholz. Introductiejaar niet vastgesteld; dit wordt niet afgeleid uit de inventarislijst.",
+        "en": "Selector / introducer: Talon Buchholz. Introduction year not established; this is not inferred from the inventory list."
       },
       "review_needed": true,
       "last_checked": "2026-10-22",
@@ -77814,7 +77814,8 @@
         "en": "The cultivar was found by Bart Eykemans and named after his wife, who is the Secretary of the North American Branch of."
       },
       "selector_or_introducer": {
-        "nl": "Bart Eykemans"
+        "nl": "Bart Eykemans",
+        "en": "Bart Eykemans"
       },
       "origin": {
         "nl": "Onbekend"
@@ -77845,7 +77846,11 @@
       "photos": [],
       "evidence_status": "partial",
       "review_needed": true,
-      "last_checked": "2026-11-12"
+      "last_checked": "2026-11-12",
+      "historical_notes": {
+        "nl": "",
+        "en": ""
+      }
     },
     {
       "id": "aa-1794598499161",
@@ -77939,7 +77944,7 @@
       },
       "selector_or_introducer": {
         "nl": "Jan Willem Wezelenburg",
-        "en": ""
+        "en": "Jan Willem Wezelenburg"
       },
       "origin": {
         "nl": "",
@@ -77972,6 +77977,10 @@
       "growth": {
         "height_after_10_years": "300 cm",
         "width_after_10_years": "1–1,5 m"
+      },
+      "historical_notes": {
+        "nl": "",
+        "en": ""
       }
     },
     {
@@ -78163,7 +78172,8 @@
         "en": "The cultivar was discovered as a seedling by Dick van der Maat, originating from a Japanese maple he had planted years earlier. The name 'Falling Flames' refers to its beautiful autumn colors."
       },
       "selector_or_introducer": {
-        "nl": "Dick van der Maat"
+        "nl": "Dick van der Maat",
+        "en": "Dick van der Maat"
       },
       "origin": {
         "nl": "Onbekend"
@@ -78186,7 +78196,11 @@
       "photos": [],
       "evidence_status": "partial",
       "review_needed": true,
-      "last_checked": "2026-11-16"
+      "last_checked": "2026-11-16",
+      "historical_notes": {
+        "nl": "",
+        "en": ""
+      }
     },
     {
       "id": "aa-1794842425282",
@@ -78245,7 +78259,8 @@
         "en": "Unknown"
       },
       "selector_or_introducer": {
-        "nl": "Crispin Silva"
+        "nl": "Crispin Silva",
+        "en": "Crispin Silva"
       },
       "origin": {
         "nl": "Onbekend"
@@ -78277,6 +78292,10 @@
       "growth": {
         "height_after_10_years": "1,5 m",
         "width_after_10_years": "50–75 cm"
+      },
+      "historical_notes": {
+        "nl": "",
+        "en": ""
       }
     },
     {
@@ -78295,7 +78314,8 @@
         "en": "'Kin pai' is a newer selection from Yutaka Tanaka at Tsukasa Maple in Japan. It was found as a variegated sport on the ever popular 'Osakazuki' on the grounds of Tsukasa Maple. The name literally means 'variegated from Osakazuki'."
       },
       "selector_or_introducer": {
-        "nl": "Yutaka Tanaka"
+        "nl": "Yutaka Tanaka",
+        "en": "Yutaka Tanaka"
       },
       "origin": {
         "nl": "Japan"
@@ -78322,7 +78342,11 @@
       "photos": [],
       "evidence_status": "partial",
       "review_needed": true,
-      "last_checked": "2026-11-19"
+      "last_checked": "2026-11-19",
+      "historical_notes": {
+        "nl": "",
+        "en": ""
+      }
     },
     {
       "id": "aa-1795112308535",
@@ -78340,7 +78364,8 @@
         "en": "Found as a chance seedling from 'Amber Ghost' by our friend, Talon Buchholz."
       },
       "selector_or_introducer": {
-        "nl": "Talon Buchholz"
+        "nl": "Talon Buchholz",
+        "en": "Talon Buchholz"
       },
       "origin": {
         "nl": "Onbekend"
@@ -78363,7 +78388,11 @@
       "photos": [],
       "evidence_status": "partial",
       "review_needed": true,
-      "last_checked": "2026-11-19"
+      "last_checked": "2026-11-19",
+      "historical_notes": {
+        "nl": "",
+        "en": ""
+      }
     },
     {
       "id": "aa-1795294666994",
@@ -78643,7 +78672,8 @@
         "en": "The selection was introduced and offered to us by our good friend and fellow maple lover Mike Francis."
       },
       "selector_or_introducer": {
-        "nl": "Mike Francis"
+        "nl": "Mike Francis",
+        "en": "Mike Francis"
       },
       "origin": {
         "nl": "Onbekend",
@@ -78738,7 +78768,11 @@
       "name_data": {
         "botanical_name": "Acer palmatum 'Dixie Delight'"
       },
-      "conflicts": []
+      "conflicts": [],
+      "historical_notes": {
+        "nl": "",
+        "en": ""
+      }
     },
     {
       "id": "aa-1795767130100",
@@ -78852,7 +78886,8 @@
       "species": "Acer palmatum",
       "plant_group": "Corallinum Group",
       "selector_or_introducer": {
-        "nl": "Dick van der Maat"
+        "nl": "Dick van der Maat",
+        "en": "Dick van der Maat"
       },
       "growth": {
         "height": "tot 4 m",
@@ -79015,7 +79050,11 @@
       "last_checked": "2026-11-30",
       "research_status": "reviewed",
       "review_needed": false,
-      "evidence_status": "documented"
+      "evidence_status": "documented",
+      "historical_notes": {
+        "nl": "",
+        "en": ""
+      }
     },
     {
       "id": "cultivar-ainbow-1795973845298",
@@ -79040,7 +79079,8 @@
       "species": "Acer palmatum",
       "plant_group": "Matsumurae Group",
       "selector_or_introducer": {
-        "nl": "Buchholz Nursery"
+        "nl": "Buchholz Nursery",
+        "en": "Buchholz Nursery"
       },
       "growth": {
         "height": "8 ft (2,44 m) in 10 years",
@@ -79199,7 +79239,11 @@
       "conflicts": [],
       "last_checked": "2026-11-29",
       "research_status": "reviewed",
-      "review_needed": false
+      "review_needed": false,
+      "historical_notes": {
+        "nl": "",
+        "en": ""
+      }
     },
     {
       "id": "cultivar-ebshop-ler-1795976004478",
@@ -79217,7 +79261,8 @@
       "accepted_name": "Acer palmatum 'Cascade Emerald'",
       "species": "Acer palmatum",
       "selector_or_introducer": {
-        "nl": "Botanic Experience BV"
+        "nl": "Botanic Experience BV",
+        "en": "Botanic Experience BV"
       },
       "introduction_year": "2021",
       "growth": {
@@ -79369,7 +79414,11 @@
       "research_status": "reviewed",
       "review_needed": false,
       "plant_group": "",
-      "name_data": {}
+      "name_data": {},
+      "historical_notes": {
+        "nl": "",
+        "en": ""
+      }
     },
     {
       "id": "cultivar-www-shootgardening-com-1795977057430",
