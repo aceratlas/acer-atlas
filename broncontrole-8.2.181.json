@@ -1,5 +1,5 @@
 {
-  "database_version": "8.2.181",
+  "database_version": "8.2.183",
   "total_records": 1043,
   "unprocessed_tracker_count": 653,
   "source_title_occurrences": {
@@ -411,11 +411,12 @@
     "Plantentuin Esveld — Acer palmatum ‘Sonkoot6’ (CASCADE RUBY)": 1
   },
   "source_cleanup": {
-    "version": "8.2.181",
+    "version": "8.2.183",
     "date": "2026-11-30",
-    "description": "Neutralized nursery and source attributions in descriptive fields. Original source titles, URLs and supports metadata remain unchanged in each record's sources array.",
-    "changed_records": 129,
-    "changed_text_fields": 591,
-    "remaining_source_mentions_in_descriptive_fields": 0
+    "description": "Neutralized source/nursery attributions in cultivar-facing prose, with a manual language-quality correction pass. Original sources and URLs remain in provenance metadata.",
+    "changed_records": 118,
+    "changed_text_fields": 280,
+    "remaining_source_mentions_in_cultivar_descriptions": 0,
+    "manual_language_corrections": 21
   }
 }
