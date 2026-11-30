@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.200",
+  "version": "8.2.201",
   "record_count": 1043,
-  "note": "Version 8.2.200: batch 1 recheck (records 1–105) reviewed; 48 records received content updates, five records remain without sufficient cultivar-specific evidence. Sources reordered by the agreed priority and duplicate URLs checked.",
+  "note": "Version 8.2.201: corrected batch 1 review summary; 105 records reviewed, 48 content updates, five unresolved records. Source priority order retained.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -88436,7 +88436,7 @@
         105
       ],
       "records_reviewed": 105,
-      "records_with_content_updates": 52,
+      "records_with_content_updates": 48,
       "unresolved_records": [
         {
           "record_number": 68,
@@ -88467,7 +88467,7 @@
         "Baumschule Nielsen",
         "The Maple Nursery"
       ],
-      "note": "Bronnen zijn per record volgens de afgesproken prioriteit gerangschikt. Exacte dubbele bron-URL's zijn verwijderd. Onbevestigde kenmerken zijn niet ingevuld."
+      "note": "105 records reviewed. In this recheck, 48 records received content updates; five records remain without sufficient cultivar-specific evidence. Sources are ranked by the agreed priority; duplicate URLs were checked."
     }
   ]
 }
