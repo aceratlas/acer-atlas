@@ -2592,7 +2592,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
  const labels=names[lang]||names.en;
  const seasonOptions=['spring','summer','autumn','winter','unknown'];
  function close(){document.querySelector('.community-share-overlay')?.remove()}
- function dataFile(data,name){return fetch(data).then(r=>r.blob()).then(blob=>new File([blob],name,{type:blob.type||'image/jpeg'}))}
+ async function dataFile(data,name,user){const headers={};if(!String(data).startsWith('data:'))headers.Authorization='Bearer '+await user.getIdToken();const response=await fetch(data,{headers});if(!response.ok)throw new Error('Bestaande foto kon niet worden opgehaald ('+response.status+').');const blob=await response.blob();return new File([blob],name,{type:blob.type||'image/jpeg'})}
  async function open(plantId,specimenId){
   const plant=collection.find(x=>String(x.id)===String(plantId)),sp=plant?.specimens?.find(x=>String(x.id)===String(specimenId));
   if(!plant||!sp){toast('Exemplaar niet gevonden');return}
@@ -2620,7 +2620,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
    try{
     const photos=[];
     for(const check of chosen){
-     const i=Number(check.dataset.submitExistingPhoto),file=await dataFile(sourcePhotos[i],'acer-atlas-'+(i+1)+'.jpg');
+     const i=Number(check.dataset.submitExistingPhoto),file=await dataFile(sourcePhotos[i],'acer-atlas-'+(i+1)+'.jpg',user);
      photos.push({data:await compressAtlasPhoto(file),season:box.querySelector('[data-submit-existing-season="'+i+'"]').value});
     }
     for(let i=0;i<files.length;i++)photos.push({data:await compressAtlasPhoto(files[i]),season:newSeasons[i]||'unknown'});
