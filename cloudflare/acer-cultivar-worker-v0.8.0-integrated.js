@@ -769,7 +769,7 @@ async function handleAtlasAccountDataRequest(request, env, url, user) {
 
 
 const ATLAS_COMMUNITY_GITHUB_REPO="aceratlas/acer-atlas";
-const ATLAS_COMMUNITY_BACKUPS=["database-backups/backup-1.json","database-backups/backup-2.json","database-backups/backup-3.json"];
+const ATLAS_COMMUNITY_BACKUPS=["database-backups/backup-1.json","database-backups/backup-2.json","database-backups/backup-3.json","database-backups/backup-4.json","database-backups/backup-5.json"];
 function communityGithubHeaders(token){return {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};}
 async function communityGithubRead(path,token){const r=await fetch("https://api.github.com/repos/"+ATLAS_COMMUNITY_GITHUB_REPO+"/contents/"+path+"?ref=main",{headers:communityGithubHeaders(token)});if(r.status===404)return null;const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||"GitHub leesfout "+path);return d;}
 async function communityGithubRaw(path){const r=await fetch("https://raw.githubusercontent.com/"+ATLAS_COMMUNITY_GITHUB_REPO+"/main/"+path+"?v="+Date.now(),{cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw new Error("Bestand niet leesbaar: "+path);return await r.text();}
