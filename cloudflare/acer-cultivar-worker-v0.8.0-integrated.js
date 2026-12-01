@@ -14,7 +14,7 @@ const corsHeaders = {
 
 
 
-const WORKER_VERSION = "0.8.2"
+const WORKER_VERSION = "0.8.3"
 
 const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 
@@ -768,6 +768,17 @@ async function handleAtlasAccountDataRequest(request, env, url, user) {
 }
 
 
+const ATLAS_COMMUNITY_GITHUB_REPO="aceratlas/acer-atlas";
+const ATLAS_COMMUNITY_BACKUPS=["database-backups/backup-1.json","database-backups/backup-2.json","database-backups/backup-3.json"];
+function communityGithubHeaders(token){return {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};}
+async function communityGithubRead(path,token){const r=await fetch("https://api.github.com/repos/"+ATLAS_COMMUNITY_GITHUB_REPO+"/contents/"+path+"?ref=main",{headers:communityGithubHeaders(token)});if(r.status===404)return null;const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||"GitHub leesfout "+path);return d;}
+async function communityGithubRaw(path){const r=await fetch("https://raw.githubusercontent.com/"+ATLAS_COMMUNITY_GITHUB_REPO+"/main/"+path+"?v="+Date.now(),{cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw new Error("Bestand niet leesbaar: "+path);return await r.text();}
+async function communityGithubWrite(path,content,message,token){const old=await communityGithubRead(path,token),bytes=new TextEncoder().encode(content);let binary="";for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+32768,bytes.length)));const body={message,content:btoa(binary),branch:"main"};if(old&&old.sha)body.sha=old.sha;const r=await fetch("https://api.github.com/repos/"+ATLAS_COMMUNITY_GITHUB_REPO+"/contents/"+path,{method:"PUT",headers:communityGithubHeaders(token),body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||"GitHub schrijffout "+path);return d;}
+function communityNameKey(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");}
+function communityBumpVersion(v){const p=String(v||"1.0.0").split(".").map(x=>Number(x)||0);while(p.length<3)p.push(0);p[p.length-1]++;return p.join(".");}
+function communityCompareVersion(a,b){const x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(y[i]||0)-(x[i]||0);if(d)return d;}return 0;}
+async function communityBackupCurrent(raw,token){const list=[];const add=t=>{const d=JSON.parse(t),v=String(d.version||"0");if(!list.some(x=>x.version===v))list.push({version:v,content:t});};add(raw);for(const path of ATLAS_COMMUNITY_BACKUPS){const t=await communityGithubRaw(path);if(t)add(t);}list.sort((a,b)=>communityCompareVersion(a.version,b.version));for(let i=0;i<Math.min(3,list.length);i++)await communityGithubWrite(ATLAS_COMMUNITY_BACKUPS[i],list[i].content,"Acer Atlas database back-up v"+list[i].version,token);}
+async function publishCommunitySubmission(record,request,env){const token=env.GITHUB_TOKEN;if(!token)throw new Error("Secret GITHUB_TOKEN ontbreekt.");const raw=await communityGithubRaw("cultivar-database.json");if(!raw)throw new Error("cultivar-database.json ontbreekt op main.");const db=JSON.parse(raw);if(!Array.isArray(db.records))throw new Error("Database bevat geen records-array.");const key=communityNameKey(record.cultivar),matches=db.records.filter(x=>communityNameKey(x.name)===key);if(matches.length!==1)throw new Error(matches.length?"Dubbele cultivarnaam; publicatie afgebroken.":"Cultivar niet gevonden; publicatie afgebroken.");const cultivar=matches[0];if(!Array.isArray(cultivar.photos))cultivar.photos=[];const seasons={spring:"Lente",summer:"Zomer",autumn:"Herfst",winter:"Winter",unknown:"Onbekend"};let added=0;for(const p of record.photos||[]){if(cultivar.photos.some(x=>x.community_submission_id===record.id&&Number(x.community_photo_index)===Number(p.index)))continue;const url=new URL("/community/photos/"+encodeURIComponent(record.id)+"/"+Number(p.index),request.url).href;cultivar.photos.push({url,author:record.photographer,license:"Toestemming voor gebruik in Acer Atlas",license_url:"",credit:record.photographer,season:seasons[p.season]||"Onbekend",date_taken:"",page_url:"",community_submission_id:record.id,community_photo_index:Number(p.index)});added++;}if(!added)return {version:String(db.version||"0"),added:0,alreadyPublished:true};await communityBackupCurrent(raw,token);db.version=communityBumpVersion(db.version);db.record_count=db.records.length;db.records_count=db.records.length;db.photo_count=db.records.reduce((n,x)=>n+(Array.isArray(x.photos)?x.photos.length:0),0);await communityGithubWrite("cultivar-database.json",JSON.stringify(db),"Communityfoto toevoegen aan database v"+db.version,token);return {version:db.version,added,photoCount:db.photo_count};}
 const ATLAS_COMMUNITY_ADMIN_EMAIL = "aceratlas.maple@outlook.com";
 const ATLAS_COMMUNITY_SEASONS = new Set(["spring","summer","autumn","winter","unknown"]);
 const ATLAS_COMMUNITY_MAX_PHOTOS = 12;
@@ -776,7 +787,7 @@ function communityMetaKey(id){return "community/submissions/"+id+"/submission.js
 function communityPhotoKey(id,index){return "community/submissions/"+id+"/photo-"+index+".webp";}
 async function handleCommunityRequest(request,env,url,user){
  if(!env.ATLAS_R2)return accountError("De R2-binding ATLAS_R2 ontbreekt.",503);
- const admin=user.email===ATLAS_COMMUNITY_ADMIN_EMAIL;
+ const admin=user?.email===ATLAS_COMMUNITY_ADMIN_EMAIL;
  const parts=url.pathname.split("/").filter(Boolean);
  if(request.method==="POST"&&url.pathname==="/community/submissions"){
   const body=await request.json().catch(()=>null);
@@ -784,6 +795,7 @@ async function handleCommunityRequest(request,env,url,user){
   const cultivar=String(body.cultivar||"").trim().slice(0,160);
   const photographer=String(body.photographer||"").trim().slice(0,120);
   if(!cultivar||!photographer)return accountError("Cultivar en fotograaf zijn verplicht.",400);
+  if(body.rightsConsent!==true)return accountError("Bevestig de gebruiksrechten en toestemming voor Acer Atlas.",400);
   const id=crypto.randomUUID();
   const photos=[];
   try{
@@ -799,7 +811,7 @@ async function handleCommunityRequest(request,env,url,user){
     await env.ATLAS_R2.put(communityPhotoKey(id,i),bytes,{httpMetadata:{contentType:"image/webp",cacheControl:"public, max-age=31536000, immutable"},customMetadata:{submissionId:id,season}});
     photos.push({index:i,season,size:bytes.byteLength});
    }
-   const record={id,status:"pending",cultivar,photographer,note:String(body.note||"").trim().slice(0,2000),submittedBy:user.uid,submittedAt:new Date().toISOString(),photos};
+   const record={id,status:"pending",cultivar,photographer,rightsConsent:true,rightsConsentAt:new Date().toISOString(),note:String(body.note||"").trim().slice(0,2000),submittedBy:user.uid,submittedAt:new Date().toISOString(),photos};
    await env.ATLAS_R2.put(communityMetaKey(id),JSON.stringify(record),{httpMetadata:{contentType:"application/json"}});
    return response({success:true,id,status:"pending",photoCount:photos.length});
   }catch(error){for(let i=0;i<photos.length;i++)await env.ATLAS_R2.delete(communityPhotoKey(id,i));return accountError(error.message||"Foto-inzending mislukt.",400);}
@@ -834,9 +846,14 @@ async function handleCommunityRequest(request,env,url,user){
    const record=await obj.json(),body=await request.json().catch(()=>({}));
    const status=String(body.status||"");
    if(!["approved","rejected"].includes(status))return accountError("Kies goedkeuren of afwijzen.",400);
+   if(status==="approved"&&record.status!=="approved"){
+    if(record.rightsConsent!==true)return accountError("Geen expliciete toestemming; goedkeuren geblokkeerd.",409);
+    try{record.publication=await publishCommunitySubmission(record,request,env);record.publication.publishedAt=new Date().toISOString();}
+    catch(error){return accountError("Publiceren mislukt: "+(error.message||"onbekende fout"),502);}
+   }
    record.status=status;record.reviewedAt=new Date().toISOString();record.reviewedBy=user.uid;
    await env.ATLAS_R2.put(communityMetaKey(id),JSON.stringify(record),{httpMetadata:{contentType:"application/json"}});
-   return response({success:true,id,status});
+   return response({success:true,id,status,publication:record.publication||null});
   }
  }
  return accountError("Onbekend communityverzoek.",404);
@@ -1156,6 +1173,18 @@ export default {
 
     const url = new URL(request.url);
 
+    // Community endpoints: authenticated submission and moderation; approved photos are public.
+    if (url.pathname.startsWith("/community/")) {
+      const publicPhoto = request.method === "GET" && url.pathname.startsWith("/community/photos/");
+      let user = null;
+      if (!publicPhoto || request.headers.get("Authorization")) {
+        try { user = await verifyFirebaseUser(request); }
+        catch (error) { if (!publicPhoto) return accountError(error.message || "Firebase-authenticatie mislukt.", 401); }
+      }
+      if (!user && !publicPhoto) return accountError("Inloggen met een geverifieerd account is verplicht.", 401);
+      return handleCommunityRequest(request, env, url, user);
+    }
+
     // Personal account endpoints (Firebase-authenticated, stored in R2).
     if (url.pathname.startsWith("/account/")) {
       return handleAccountRequest(request, env, url);
@@ -1177,7 +1206,7 @@ export default {
 
         version: WORKER_VERSION,
 
-        endpoints: ["/process", "/research", "/account/*", "/usage"],
+        endpoints: ["/process", "/research", "/account/*", "/community/*", "/usage"],
 
         ai_model: AI_MODEL,
 
