@@ -651,7 +651,7 @@ async function verifyFirebaseUser(request) {
   );
   if (!valid) throw new Error("Firebase-token handtekening is ongeldig.");
 
-  return { uid: claims.sub };
+  return { uid: claims.sub, email: String(claims.email || "").toLowerCase() };
 }
 
 function accountError(message, status = 401) {
@@ -765,6 +765,81 @@ async function handleAtlasAccountDataRequest(request, env, url, user) {
   }
 
   return response({ success: true, dataset, revision: body.baseRevision + 1, size: bytes.byteLength });
+}
+
+
+const ATLAS_COMMUNITY_ADMIN_EMAIL = "aceratlas.maple@outlook.com";
+const ATLAS_COMMUNITY_SEASONS = new Set(["spring","summer","autumn","winter","unknown"]);
+const ATLAS_COMMUNITY_MAX_PHOTOS = 12;
+const ATLAS_COMMUNITY_MAX_BYTES = 8 * 1024 * 1024;
+function communityMetaKey(id){return "community/submissions/"+id+"/submission.json";}
+function communityPhotoKey(id,index){return "community/submissions/"+id+"/photo-"+index+".webp";}
+async function handleCommunityRequest(request,env,url,user){
+ if(!env.ATLAS_R2)return accountError("De R2-binding ATLAS_R2 ontbreekt.",503);
+ const admin=user.email===ATLAS_COMMUNITY_ADMIN_EMAIL;
+ const parts=url.pathname.split("/").filter(Boolean);
+ if(request.method==="POST"&&url.pathname==="/community/submissions"){
+  const body=await request.json().catch(()=>null);
+  if(!body||!Array.isArray(body.photos)||!body.photos.length||body.photos.length>ATLAS_COMMUNITY_MAX_PHOTOS)return accountError("Voeg 1 tot 12 foto's toe.",400);
+  const cultivar=String(body.cultivar||"").trim().slice(0,160);
+  const photographer=String(body.photographer||"").trim().slice(0,120);
+  if(!cultivar||!photographer)return accountError("Cultivar en fotograaf zijn verplicht.",400);
+  const id=crypto.randomUUID();
+  const photos=[];
+  try{
+   for(let i=0;i<body.photos.length;i++){
+    const p=body.photos[i]||{};
+    const season=String(p.season||"unknown");
+    if(!ATLAS_COMMUNITY_SEASONS.has(season))throw new Error("Ongeldig seizoen bij foto "+(i+1)+".");
+    const data=String(p.data||"");
+    const match=data.match(/^data:image\/webp;base64,([A-Za-z0-9+/=]+)$/);
+    if(!match)throw new Error("Foto "+(i+1)+" is geen geldige gecomprimeerde WebP.");
+    const binary=atob(match[1]),bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
+    if(!bytes.length||bytes.byteLength>ATLAS_COMMUNITY_MAX_BYTES)throw new Error("Foto "+(i+1)+" is leeg of te groot.");
+    await env.ATLAS_R2.put(communityPhotoKey(id,i),bytes,{httpMetadata:{contentType:"image/webp",cacheControl:"public, max-age=31536000, immutable"},customMetadata:{submissionId:id,season}});
+    photos.push({index:i,season,size:bytes.byteLength});
+   }
+   const record={id,status:"pending",cultivar,photographer,note:String(body.note||"").trim().slice(0,2000),submittedBy:user.uid,submittedAt:new Date().toISOString(),photos};
+   await env.ATLAS_R2.put(communityMetaKey(id),JSON.stringify(record),{httpMetadata:{contentType:"application/json"}});
+   return response({success:true,id,status:"pending",photoCount:photos.length});
+  }catch(error){for(let i=0;i<photos.length;i++)await env.ATLAS_R2.delete(communityPhotoKey(id,i));return accountError(error.message||"Foto-inzending mislukt.",400);}
+ }
+ if(request.method==="GET"&&parts[0]==="community"&&parts[1]==="photos"&&parts[2]){
+  const id=parts[2],index=Number(parts[3]);
+  if(!Number.isInteger(index)||index<0||index>=ATLAS_COMMUNITY_MAX_PHOTOS)return accountError("Foto niet gevonden.",404);
+  const meta=await env.ATLAS_R2.get(communityMetaKey(id));
+  if(!meta)return accountError("Foto niet gevonden.",404);
+  const record=await meta.json();
+  if(record.status!=="approved"&&!admin)return accountError("Foto niet beschikbaar.",404);
+  const object=await env.ATLAS_R2.get(communityPhotoKey(id,index));
+  if(!object)return accountError("Foto niet gevonden.",404);
+  const headers=new Headers(corsHeaders);object.writeHttpMetadata(headers);headers.set("Cache-Control","public, max-age=86400");
+  return new Response(object.body,{status:200,headers});
+ }
+ if(parts[0]==="community"&&parts[1]==="submissions"){
+  if(!admin)return accountError("Alleen de beheerder kan community-inzendingen beheren.",403);
+  if(request.method==="GET"&&parts.length===2){
+   const listed=await env.ATLAS_R2.list({prefix:"community/submissions/",delimiter:"/"});
+   const records=[];
+   for(const prefix of listed.delimitedPrefixes||[]){
+    const obj=await env.ATLAS_R2.get(prefix+"submission.json");if(!obj)continue;
+    const record=await obj.json();if(record.status==="pending")records.push(record);
+   }
+   records.sort((a,b)=>String(b.submittedAt).localeCompare(String(a.submittedAt)));
+   return response({success:true,submissions:records});
+  }
+  if(request.method==="PATCH"&&parts.length===3){
+   const id=parts[2];if(!/^[0-9a-f-]{36}$/i.test(id))return accountError("Ongeldig inzendingsnummer.",400);
+   const obj=await env.ATLAS_R2.get(communityMetaKey(id));if(!obj)return accountError("Inzending niet gevonden.",404);
+   const record=await obj.json(),body=await request.json().catch(()=>({}));
+   const status=String(body.status||"");
+   if(!["approved","rejected"].includes(status))return accountError("Kies goedkeuren of afwijzen.",400);
+   record.status=status;record.reviewedAt=new Date().toISOString();record.reviewedBy=user.uid;
+   await env.ATLAS_R2.put(communityMetaKey(id),JSON.stringify(record),{httpMetadata:{contentType:"application/json"}});
+   return response({success:true,id,status});
+  }
+ }
+ return accountError("Onbekend communityverzoek.",404);
 }
 
 async function handleAccountRequest(request, env, url) {
