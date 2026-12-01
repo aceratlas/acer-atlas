@@ -2,7 +2,7 @@ const corsHeaders = {
 
   "Access-Control-Allow-Origin": "https://aceratlas.github.io",
 
-  "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
 
   "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Atlas-Key",
 
@@ -14,7 +14,7 @@ const corsHeaders = {
 
 
 
-const WORKER_VERSION = "0.8.1"
+const WORKER_VERSION = "0.8.2"
 
 const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 
