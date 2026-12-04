@@ -30,11 +30,14 @@ jobs:
           const patchPath = process.argv[2];
           const patch = JSON.parse(fs.readFileSync(patchPath, 'utf8'));
           const records = Array.isArray(patch.records) ? patch.records : [patch];
+          const logoPath = patch.watermark_asset || 'assets/the-maple-nursery-watermark.png';
+          const logoPng = fs.readFileSync(logoPath);
           (async () => {
+            // Load every image from each cultivar's Shopify product gallery.
             for (const record of records) {
               if (!record.source_page_url) continue;
               const page = new URL(record.source_page_url);
-              page.pathname = page.pathname + '.js';
+              page.pathname += '.js';
               const productResponse = await fetch(page, {redirect:'follow'});
               if (!productResponse.ok) throw new Error('Shopify product gallery request failed: HTTP ' + productResponse.status + ' for ' + record.source_page_url);
               const product = await productResponse.json();
@@ -49,16 +52,12 @@ jobs:
               delete record.source_page_url;
               console.log('Found ' + uniqueImages.length + ' gallery photos for ' + record.record_id);
             }
-          })().then(() => {
             const photos = records.flatMap(record => [...(record.append_photos || []), ...(record.replace_photos || [])]);
-          const logoPath = patch.watermark_asset || 'assets/the-maple-nursery-watermark.png';
-          const logoPng = fs.readFileSync(logoPath);
-          (async () => {
             for (const photo of photos) {
               if (!photo.source_url) continue;
               const u = new URL(photo.source_url);
-              if (u.protocol !== 'https:' || !['themaplenursery.com','www.themaplenursery.com'].includes(u.hostname)) {
-                throw new Error('Photo source must be an HTTPS URL on themaplenursery.com');
+              if (u.protocol !== 'https:' || !['themaplenursery.com','www.themaplenursery.com','cdn.shopify.com'].includes(u.hostname)) {
+                throw new Error('Photo source must be HTTPS on The Maple Nursery or Shopify CDN');
               }
               const response = await fetch(u, {redirect:'follow'});
               if (!response.ok) throw new Error('Photo download failed: HTTP ' + response.status);
@@ -84,12 +83,13 @@ jobs:
                 .webp({quality:82,effort:5}).toBuffer();
               photo.url = 'data:image/webp;base64,' + output.toString('base64');
               delete photo.source_url;
+              delete photo.season;
               photo.author = photo.author || 'The Maple Nursery';
               photo.credit = photo.credit || 'Photo used with permission · The Maple Nursery';
             }
             fs.writeFileSync(patchPath, JSON.stringify(patch,null,2));
             console.log('Prepared ' + photos.filter(p => p.url && p.url.startsWith('data:image/webp;base64,')).length + ' watermarked photos.');
-          }).catch(e => { console.error(e); process.exit(1); });
+          })().catch(e => { console.error(e); process.exit(1); });
           NODE
 
       - name: Apply validated cultivar patch, optimize embedded photos and back up database
