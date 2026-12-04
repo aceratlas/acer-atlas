@@ -30,7 +30,27 @@ jobs:
           const patchPath = process.argv[2];
           const patch = JSON.parse(fs.readFileSync(patchPath, 'utf8'));
           const records = Array.isArray(patch.records) ? patch.records : [patch];
-          const photos = records.flatMap(record => [...(record.append_photos || []), ...(record.replace_photos || [])]);
+          (async () => {
+            for (const record of records) {
+              if (!record.source_page_url) continue;
+              const page = new URL(record.source_page_url);
+              page.pathname = page.pathname.replace(/\\/$/, '') + '.js';
+              const productResponse = await fetch(page, {redirect:'follow'});
+              if (!productResponse.ok) throw new Error('Shopify product gallery request failed: HTTP ' + productResponse.status + ' for ' + record.source_page_url);
+              const product = await productResponse.json();
+              if (!Array.isArray(product.images) || !product.images.length) throw new Error('No gallery images found for ' + record.record_id);
+              const uniqueImages = [...new Set(product.images.map(item => typeof item === 'string' ? item : item.src).filter(Boolean))];
+              if (!uniqueImages.length) throw new Error('No usable gallery image URLs for ' + record.record_id);
+              record.replace_photos = uniqueImages.map(source_url => ({
+                source_url,
+                author:'The Maple Nursery',
+                credit:'Photo used with permission · The Maple Nursery'
+              }));
+              delete record.source_page_url;
+              console.log('Found ' + uniqueImages.length + ' gallery photos for ' + record.record_id);
+            }
+          })().then(() => {
+            const photos = records.flatMap(record => [...(record.append_photos || []), ...(record.replace_photos || [])]);
           const logoPath = patch.watermark_asset || 'assets/the-maple-nursery-watermark.png';
           const logoPng = fs.readFileSync(logoPath);
           (async () => {
@@ -51,7 +71,15 @@ jobs:
               const logo = await sharp(logoPng).resize({width:logoWidth}).png().toBuffer();
               const logoMeta = await sharp(logo).metadata();
               const pad = Math.max(8, Math.round(meta.width * 0.009));
-              const output = await base.composite([{input:logo,left:Math.max(0,meta.width-logoMeta.width-pad),top:Math.max(0,meta.height-logoMeta.height-pad),blend:'over'}])
+              const x = Math.max(pad, meta.width - logoMeta.width - pad * 2);
+              const y = Math.max(pad, meta.height - logoMeta.height - pad * 2);
+              const plateWidth = logoMeta.width + pad * 2;
+              const plateHeight = logoMeta.height + pad * 2;
+              const plate = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="' + plateWidth + '" height="' + plateHeight + '"><rect x="0" y="0" width="100%" height="100%" rx="' + Math.round(pad * 0.8) + '" fill="#ffffff" fill-opacity="0.10"/></svg>');
+              const output = await base.composite([
+                {input:plate,left:x-pad,top:y-pad,blend:'over'},
+                {input:logo,left:x,top:y,blend:'over'}
+              ])
                 .resize({width:1600,height:1600,fit:'inside',withoutEnlargement:true})
                 .webp({quality:82,effort:5}).toBuffer();
               photo.url = 'data:image/webp;base64,' + output.toString('base64');
@@ -61,7 +89,7 @@ jobs:
             }
             fs.writeFileSync(patchPath, JSON.stringify(patch,null,2));
             console.log('Prepared ' + photos.filter(p => p.url && p.url.startsWith('data:image/webp;base64,')).length + ' watermarked photos.');
-          })().catch(e => { console.error(e); process.exit(1); });
+          }).catch(e => { console.error(e); process.exit(1); });
           NODE
 
       - name: Apply validated cultivar patch, optimize embedded photos and back up database

@@ -1,0 +1,263 @@
+{
+  "expected_database_version": "8.2.241",
+  "new_database_version": "8.2.242",
+  "database_note": "Batch 1 reprocessed — original transparent Maple Nursery logo with 10% white contrast backing; all available product-gallery photos; unknown seasons omitted.",
+  "watermark_asset": "assets/the-maple-nursery-watermark.png",
+  "watermark_white_opacity": 0.1,
+  "watermark_engine_version": "original-transparent-png-white-10-v1",
+  "records": [
+    {
+      "record_id": "cultivar-benimaiko",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-beni-maiko",
+      "updates": {
+        "sources": [
+          {
+            "title": "The Maple Nursery — cultivarprofiel",
+            "url": "https://themaplenursery.com/products/acer-palmatum-beni-maiko",
+            "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+          },
+          {
+            "title": "Plantentuin Esveld — cultivarprofiel",
+            "url": "https://esveld.nl/a/product/acer-palmatum-beni-maiko/",
+            "supports": "Helderrood tot zuurstokroze jong blad, later rood met groene nerven; herfstkleur door bron omschreven als niet spectaculair; introductiehistorie noemt zowel eind jaren 70 als 1989."
+          },
+          {
+            "title": "RHS — Acer palmatum 'Beni-maiko'",
+            "url": "https://www.rhs.org.uk/plants/86481/acer-palmatum-beni-maiko-p/details",
+            "supports": "Rood voorjaarsblad, roze en groenrood in de zomer, geel-oranje-dieprode herfstkleur."
+          }
+        ]
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-benitsukasa",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-beni-tsukasa",
+      "updates": {
+        "sources": [
+          {
+            "title": "The Maple Nursery — cultivarprofiel",
+            "url": "https://themaplenursery.com/products/acer-palmatum-beni-tsukasa",
+            "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+          },
+          {
+            "title": "Plantentuin Esveld — cultivarprofiel",
+            "url": "https://esveld.nl/a/product/acer-palmatum-beni-tsukasa/",
+            "supports": "Habit, bladkleurverloop, bladgrootte, hoogte na 10 jaar en winterhardheid."
+          },
+          {
+            "title": "Royal Horticultural Society — cultivarprofiel",
+            "url": "https://www.rhs.org.uk/plants/47997/acer-palmatum-beni-tsukasa-p-v/details",
+            "supports": "Cultivar-specifieke bladontwikkeling, herfstkleur, habitus, hoogte/breedteklasse en teeltomstandigheden."
+          }
+        ]
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-chitoseyama",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-chitoseyama",
+      "updates": {
+        "sources": [
+          {
+            "title": "The Maple Nursery — cultivarprofiel",
+            "url": "https://themaplenursery.com/nl/products/acer-palmatum-chitoseyama",
+            "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+          },
+          {
+            "title": "Plantentuin Esveld — cultivarprofiel",
+            "url": "https://esveld.nl/a/product/acer-palmatum-chitose-yama/",
+            "supports": "Compacte groei; lichtrood jong blad dat naar bronsgroen verkleurt; scharlakenrode herfstkleur."
+          },
+          {
+            "title": "RHS Award of Garden Merit — ornamental plants (naamvermelding; geen bewijs van historische introductie)",
+            "url": "https://www.rhs.org.uk/plants/pdfs/agm-lists/agm-ornamentals.pdf",
+            "supports": "RHS AGM-listing only"
+          },
+          {
+            "title": "RHS Plant Profile — Acer palmatum Chitose-yama",
+            "url": "https://www.rhs.org.uk/plants/91365/acer-palmatum-chitose-yama-m/details",
+            "supports": "Compacte groei; lichtrood jong blad dat naar bronsgroen verkleurt; scharlakenrode herfstkleur."
+          }
+        ]
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-orangeola",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-orangeola",
+      "updates": {
+        "sources": [
+          {
+            "title": "The Maple Nursery — cultivarprofiel",
+            "url": "https://themaplenursery.com/nl/products/acer-palmatum-orangeola",
+            "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+          },
+          {
+            "title": "Plantentuin Esveld — Acer palmatum ‘Orangeola’",
+            "url": "https://esveld.nl/a/product/acer-palmatum-orangeola/",
+            "supports": "cultivar identity and the explicitly described habit, foliage, seasonal characteristics and/or dimensions; fields not stated on the page remain unfilled"
+          },
+          {
+            "title": "RHS Award of Garden Merit — ornamental plants (naamvermelding; geen bewijs van historische introductie)",
+            "url": "https://www.rhs.org.uk/plants/pdfs/agm-lists/agm-ornamentals.pdf",
+            "supports": "RHS AGM-listing only"
+          },
+          {
+            "title": "RHS Plant Profile — Acer palmatum ‘Orangeola’",
+            "url": "https://www.rhs.org.uk/plants/117758/acer-palmatum-orangeola-d/details",
+            "supports": "mound-forming habit, finely cut leaves, spring/summer/autumn colour and RHS size range"
+          }
+        ]
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-trompenburg",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-trompenburg",
+      "updates": {
+        "sources": [
+          {
+            "title": "The Maple Nursery — cultivarprofiel",
+            "url": "https://themaplenursery.com/products/acer-palmatum-trompenburg",
+            "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+          },
+          {
+            "title": "Plantentuin Esveld — cultivarprofiel",
+            "url": "https://esveld.nl/a/product/acer-palmatum-trompenburg/",
+            "supports": "Toevalszaailing uit Trompenburg Arboretum, bolstaand wijnrood blad, introductie in 1975, habitus en hoogte na 10 jaar."
+          },
+          {
+            "title": "mrmaple.com",
+            "url": "https://mrmaple.com/products/buy-acer-palmatum-trompenburg-japanese-maple?variant=43141653233891"
+          },
+          {
+            "title": "themaplenursery.com",
+            "url": "https://themaplenursery.com/nl/products/acer-palmatum-trompenburg"
+          },
+          {
+            "title": "RHS Award of Garden Merit — ornamental plants (naamvermelding; geen bewijs van historische introductie)",
+            "url": "https://www.rhs.org.uk/plants/pdfs/agm-lists/agm-ornamentals.pdf",
+            "supports": "RHS AGM-listing only"
+          },
+          {
+            "title": "Spaargaren — catalogus Acer-cultivars",
+            "url": "https://spaargaren.com/wp-content/uploads/2023/09/USA-COMPLEET_Spaargaren_us2023_2eProef.pdf",
+            "supports": "Groeivorm en bladkenmerken"
+          },
+          {
+            "title": "HortFlora — Acer palmatum cultivaraccount",
+            "url": "https://hortflora.rbg.vic.gov.au/taxon/ad9c508e-5340-11e7-b82b-005056b0018f",
+            "supports": "Cultivaraccount: toevalszaailing ontdekt en benoemd in Trompenburg Arboretum; geïntroduceerd door C. Esveld."
+          }
+        ]
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-villataranto",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-villa-taranto",
+      "updates": {
+        "sources": [
+          {
+            "title": "The Maple Nursery — cultivarprofiel",
+            "url": "https://themaplenursery.com/products/acer-palmatum-villa-taranto",
+            "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+          },
+          {
+            "title": "Plantentuin Esveld — Acer palmatum ‘Villa Taranto’",
+            "url": "https://esveld.nl/a/product/acer-palmatum-villa-taranto/",
+            "supports": "cultivar identity and the explicitly described habit, foliage, seasonal characteristics and/or dimensions; fields not stated on the page remain unfilled"
+          },
+          {
+            "title": "RHS Award of Garden Merit — ornamental plants (naamvermelding; geen bewijs van historische introductie)",
+            "url": "https://www.rhs.org.uk/plants/pdfs/agm-lists/agm-ornamentals.pdf",
+            "supports": "RHS AGM-listing only"
+          },
+          {
+            "title": "RHS Plant Profile — Acer palmatum Villa Taranto",
+            "url": "https://www.rhs.org.uk/plants/92504/acer-palmatum-villa-taranto-l/details",
+            "supports": "Dome-shaped habit, narrow lobes, spring and autumn foliage colours, RHS size range."
+          }
+        ]
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-firstghost",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-first-ghost",
+      "updates": {
+        "sources": [
+          {
+            "title": "The Maple Nursery — cultivarprofiel",
+            "url": "https://themaplenursery.com/products/acer-palmatum-first-ghost",
+            "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+          },
+          {
+            "name": "Junker's Nursery",
+            "url": "https://www.junker.co.uk/acer9a.htm",
+            "title": "Rare Maples from Junker's Nursery (9a)",
+            "priority": 1
+          },
+          {
+            "name": "Junker's Nursery",
+            "url": "https://www.junker.co.uk/catalogue_acer_palmatum_cultivars.htm",
+            "title": "Acers palmatum cultivars from Junker's Nursery",
+            "priority": 1
+          },
+          {
+            "name": "Plantentuin Esveld",
+            "url": "https://www.esveld.nl/collecties/collentotaal.htm",
+            "title": "Collection list PlantenTuin Esveld : Complete",
+            "priority": 1
+          },
+          {
+            "name": "Plantentuin Esveld",
+            "url": "https://www.esveld.nl/collecties/collenb02.htm",
+            "title": "Collection list PlantenTuin Esveld : Locationcode b02",
+            "priority": 1
+          },
+          {
+            "title": "Plantentuin Esveld — Acer palmatum ‘First Ghost’",
+            "url": "https://www.esveld.nl/htmldia/a/acpfgo.htm",
+            "supports": "white-veined spring foliage, green-white leaf colour and height after 10 years"
+          },
+          {
+            "title": "Mr Maple — Ghost Series",
+            "url": "https://mrmaple.com/blogs/news/ghost-series",
+            "supports": "Seizoenskenmerken en standplaats"
+          },
+          {
+            "name": "MrMaple",
+            "url": "https://mrmaple.com/products/buy-acer-palmatum-first-ghost-japanese-maple",
+            "title": "Buy Acer palmatum 'First Ghost' Japanese Maple — Mr Maple │ Buy Japanese Maple Trees",
+            "priority": 2
+          },
+          {
+            "name": "Baumschule Nielsen",
+            "url": "https://baumschule-nielsen.de/ahorn/acer-palmatum-first-ghost",
+            "title": "Acer palmatum 'First Ghost', Fächerahorn | 30- 40 | C 3 | 27565002",
+            "priority": 3
+          },
+          {
+            "name": "Baumschule Nielsen",
+            "url": "https://baumschule-nielsen.de/Acer-palmatum-First-Ghost-Faecherahorn/27565009",
+            "title": "Acer palmatum 'First Ghost', Fächerahorn | 80- 100 | Sol C 15 | 27565009",
+            "priority": 3
+          },
+          {
+            "title": "The Dawes Arboretum — cultivarprofiel",
+            "url": "https://dawesarb.arboretumexplorer.org/taxon-19433.aspx",
+            "supports": "Hoogte na 10 jaar, herfstkleur, hardheidszone en herkomst"
+          },
+          {
+            "title": "Royal Horticultural Society — Acer palmatum ‘First Ghost’",
+            "url": "https://www.rhs.org.uk/plants/222260/acer-palmatum-first-ghost-m-v/details",
+            "supports": "Naamstatus en botanische groepscontext"
+          }
+        ]
+      },
+      "replace_photos": []
+    }
+  ]
+}
