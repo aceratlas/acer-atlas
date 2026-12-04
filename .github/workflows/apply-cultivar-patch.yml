@@ -18,6 +18,57 @@ jobs:
       - name: Install WebP optimizer
         run: npm install --no-save sharp
 
+      - name: Download and watermark authorized Maple Nursery photos
+        run: |
+          PATCH_FILE=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'incoming/cultivar-patches/*.json' | head -n 1)
+          if [ -z "$PATCH_FILE" ]; then echo "No cultivar patch file found"; exit 1; fi
+          node - "$PATCH_FILE" <<'NODE'
+          const fs = require('fs');
+          const sharp = require('sharp');
+          const patchPath = process.argv[2];
+          const patch = JSON.parse(fs.readFileSync(patchPath, 'utf8'));
+          const photos = patch.append_photos || [];
+          const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+          const watermark = (w,h) => {
+            const width = Math.round(w * 0.46), height = Math.round(width * 0.115);
+            const font = Math.max(18, Math.round(width * 0.074));
+            return Buffer.from(`<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 112">
+              <g transform="translate(8 7) scale(.92)">
+                <path d="M56 2 L70 35 L101 19 L91 52 L125 58 L96 78 L108 108 L73 91 L55 119 L44 88 L10 102 L24 72 L0 53 L35 47 L29 17 L52 35 Z" fill="#a71925" stroke="#fff" stroke-width="2"/>
+              </g>
+              <text x="142" y="58" font-family="Arial,sans-serif" font-size="48" font-weight="300" letter-spacing="1.2" fill="#fff">THE MAPLE NURSERY</text>
+              <text x="500" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" fill="#fff">themaplenursery.com</text>
+            </svg>`);
+          };
+          (async () => {
+            for (const photo of photos) {
+              if (!photo.source_url) continue;
+              const u = new URL(photo.source_url);
+              if (u.protocol !== 'https:' || !['themaplenursery.com','www.themaplenursery.com'].includes(u.hostname)) {
+                throw new Error('Photo source must be an HTTPS URL on themaplenursery.com');
+              }
+              const response = await fetch(u, {redirect:'follow'});
+              if (!response.ok) throw new Error('Photo download failed: HTTP ' + response.status);
+              const input = Buffer.from(await response.arrayBuffer());
+              if (input.length > 12 * 1024 * 1024) throw new Error('Source image exceeds 12 MB');
+              const base = sharp(input, {failOn:'error'});
+              const meta = await base.metadata();
+              if (!meta.width || !meta.height) throw new Error('Invalid image dimensions');
+              const overlay = watermark(meta.width, meta.height);
+              const wm = await sharp(overlay).resize({width:Math.round(meta.width*.46)}).png().toBuffer();
+              const output = await base.composite([{input:wm,gravity:'southeast',blend:'over'}])
+                .resize({width:1600,height:1600,fit:'inside',withoutEnlargement:true})
+                .webp({quality:82,effort:5}).toBuffer();
+              photo.url = 'data:image/webp;base64,' + output.toString('base64');
+              delete photo.source_url;
+              photo.author = photo.author || 'The Maple Nursery';
+              photo.credit = photo.credit || 'Photo used with permission · The Maple Nursery';
+            }
+            fs.writeFileSync(patchPath, JSON.stringify(patch,null,2));
+            console.log('Prepared ' + photos.filter(p => p.url && p.url.startsWith('data:image/webp;base64,')).length + ' watermarked photos.');
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
+
       - name: Apply validated cultivar patch, optimize embedded photos and back up database
         run: |
           PATCH_FILE=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'incoming/cultivar-patches/*.json' | head -n 1)
