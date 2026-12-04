@@ -1,6 +1,6 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.237",
+  "version": "8.2.238",
   "record_count": 1043,
   "note": "Version 8.2.210: batch 3 (records 156–205) continued; Shin hikasa, Sweet Lorraine, Taro yama, Usu midori, Usugumo, Wako nishiki, Watnong, Waveleaf, Yellow Cascade and Yellow Threads enriched. Wako nishiki corrected to Acer buergerianum; duplicate URLs checked. | Hercontrole opnieuw gestart op 2026-12-01 vanaf record 1; batch 1 (records 1–50) verwerkt. | Hercontrole opnieuw gestart op 2026-12-01; batch 2 (records 51–100) verwerkt. Broncontrole batch 2 opgeschoond: zoekresultaatlinks en niet-relevante/dubbele productlinks verwijderd. Batch 10 (records 451–500) reviewed; database version 8.2.220. | Batch 14 (records 651–700) gecontroleerd en verwerkt; databaseversie 8.2.224. | Batch 15 (records 701–750) gecontroleerd en verwerkt; winterseizoen aangevuld, cultivarprofielen waar directe bronnen beschikbaar waren verdiept, bron-URL duplicaten verwijderd; databaseversie 8.2.225. | Batch 21 (records 1001–1043) gecontroleerd en verwerkt; wintervelden gecontroleerd, directe cultivarprofielen toegevoegd voor White Tigress, Akikaze nishiki en Annae; databaseversie 8.2.231. | Nulmeting laatst bijgewerkt ingesteld op 2026-12-01 voor alle bestaande cultivars; vanaf deze datum wordt de datum bijgewerkt wanneer een cultivar daadwerkelijk wordt gewijzigd.",
   "records": [
@@ -83829,16 +83829,22 @@
       "photos": [],
       "sources": [
         {
+          "name": "The Maple Nursery",
+          "url": "https://themaplenursery.com/",
+          "title": "The Maple Nursery — themaplenursery.com",
+          "priority": 1
+        },
+        {
           "name": "Eerste opgegeven bron",
           "url": "https://mrmaple.com/products/buy-acer-palmatum-rainbow-pink-variegated-red-japanese-maple",
           "title": "Buy Acer palmatum 'Rainbow' Pink Variegated Red Japanese Maple — Mr Maple │ Buy Japanese Maple Trees",
-          "priority": 1
+          "priority": 2
         },
         {
           "name": "Tweede opgegeven bron",
           "url": "https://www.coniferkingdom.com/acer-palmatum-rainbow-japanese-maple/",
           "title": "Acer palmatum 'Rainbow' Japanese Maple | Conifer Kingdom",
-          "priority": 2
+          "priority": 3
         }
       ],
       "accepted_name": "Acer palmatum 'Rainbow'",
