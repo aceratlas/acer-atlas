@@ -1,0 +1,8 @@
+Acer Atlas v10.8.90
+
+- Localized the photo-placeholder call-to-action for Dutch, English, German and French.
+- Added a crisp, responsive text overlay so the call-to-action remains readable at phone and desktop sizes.
+- Localized the image alternative text as well.
+- Kept the existing photo-submission click handler unchanged.
+- Updated app version labels, backup metadata and service-worker cache to v10.8.90.
+- No cultivar database or photo-submission workflow changes.
