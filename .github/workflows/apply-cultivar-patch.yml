@@ -80,12 +80,9 @@ jobs:
           const sharp = require('sharp');
 
           (async () => {
-            const patchFile = fs.readdirSync('incoming/cultivar-patches')
-              .filter(name => name.endsWith('.json'))
-              .map(name => ({ name, mtime: fs.statSync(path.join('incoming/cultivar-patches', name)).mtimeMs }))
-              .sort((a, b) => b.mtime - a.mtime)[0]?.name;
-            if (!patchFile) throw new Error('No cultivar patch JSON found');
-            const patchPath = path.join('incoming/cultivar-patches', patchFile);
+            const patchFile = process.env.PATCH_FILE;
+            if (!patchFile) throw new Error('PATCH_FILE environment variable is missing');
+            const patchPath = path.join(process.env.GITHUB_WORKSPACE, patchFile);
             const livePath = 'cultivar-database.json';
             const patch = JSON.parse(fs.readFileSync(patchPath, 'utf8'));
             const patches = Array.isArray(patch.records) ? patch.records : [patch];
