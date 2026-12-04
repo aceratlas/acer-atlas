@@ -34,7 +34,7 @@ jobs:
             for (const record of records) {
               if (!record.source_page_url) continue;
               const page = new URL(record.source_page_url);
-              page.pathname = page.pathname.replace(/\\/$/, '') + '.js';
+              page.pathname = page.pathname + '.js';
               const productResponse = await fetch(page, {redirect:'follow'});
               if (!productResponse.ok) throw new Error('Shopify product gallery request failed: HTTP ' + productResponse.status + ' for ' + record.source_page_url);
               const product = await productResponse.json();
