@@ -1,0 +1,8 @@
+Acer Atlas v10.8.88 — Foto-placeholder
+
+- Vervangt de tekstuele melding bij cultivars zonder foto door de aangeleverde Acer Atlas-placeholder.
+- De volledige placeholder is één toegankelijke, aanklikbare knop.
+- Klikken opent de bestaande foto-inzendfunctie met de betreffende cultivarnaam vooraf ingevuld.
+- Bestaande foto’s, inzendformulier, community-worker en overige functies zijn ongemoeid gelaten.
+- Placeholder-afbeelding toegevoegd als geoptimaliseerde WebP.
+- PWA-cacheversie verhoogd en placeholder opgenomen in de precache-lijst.
