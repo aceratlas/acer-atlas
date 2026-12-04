@@ -1,0 +1,7 @@
+Acer Atlas v10.8.89
+
+- Replaced the damaged cultivar photo placeholder with a clean, high-quality WebP generated from the original PNG.
+- Preserved the existing click action that opens the current photo submission flow for the selected cultivar.
+- Updated app version labels and backup metadata to v10.8.89.
+- Updated the service-worker cache to acer-atlas-pwa-v10.8.89 so devices fetch the corrected image.
+- No cultivar database, collection, wishlist, seedling, or photo-submission logic was changed.
