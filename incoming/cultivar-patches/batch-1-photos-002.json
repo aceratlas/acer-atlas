@@ -4,7 +4,7 @@
   "database_note": "Batch 1 reprocessed — original transparent Maple Nursery logo with 10% white contrast backing; all available product-gallery photos; unknown seasons omitted.",
   "watermark_asset": "assets/the-maple-nursery-watermark.png",
   "watermark_white_opacity": 0.1,
-  "watermark_engine_version": "original-transparent-png-white-10-v3",
+  "watermark_engine_version": "original-transparent-png-white-10-v4",
   "records": [
     {
       "record_id": "cultivar-benimaiko",

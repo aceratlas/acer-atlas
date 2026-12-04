@@ -42,7 +42,7 @@ jobs:
               if (!productResponse.ok) throw new Error('Shopify product gallery request failed: HTTP ' + productResponse.status + ' for ' + record.source_page_url);
               const product = await productResponse.json();
               if (!Array.isArray(product.images) || !product.images.length) throw new Error('No gallery images found for ' + record.record_id);
-              const uniqueImages = [...new Set(product.images.map(item => typeof item === 'string' ? item : item.src).filter(Boolean))];
+              const uniqueImages = [...new Set(product.images.map(item => typeof item === 'string' ? item : item.src).filter(Boolean).map(src => new URL(src, record.source_page_url).href))];
               if (!uniqueImages.length) throw new Error('No usable gallery image URLs for ' + record.record_id);
               record.replace_photos = uniqueImages.map(source_url => ({
                 source_url,
