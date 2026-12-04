@@ -27,8 +27,8 @@ jobs:
           const sharp = require('sharp');
           const patchPath = process.argv[2];
           const patch = JSON.parse(fs.readFileSync(patchPath, 'utf8'));
-          const photos = patch.append_photos || [];
-          const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+          const records = Array.isArray(patch.records) ? patch.records : [patch];
+          const photos = records.flatMap(record => record.append_photos || []);
           const watermark = (w,h) => {
             const width = Math.round(w * 0.46), height = Math.round(width * 0.115);
             const font = Math.max(18, Math.round(width * 0.074));
@@ -83,34 +83,47 @@ jobs:
             const patchPath = process.env.GITHUB_WORKSPACE + '/' + process.env.PATCH_FILE;
             const livePath = 'cultivar-database.json';
             const patch = JSON.parse(fs.readFileSync(patchPath, 'utf8'));
+            const patches = Array.isArray(patch.records) ? patch.records : [patch];
             const db = JSON.parse(fs.readFileSync(livePath, 'utf8'));
 
             if (!Array.isArray(db.records)) throw new Error('Database records array missing');
             if (db.version !== patch.expected_database_version) {
               throw new Error('Database version mismatch: expected ' + patch.expected_database_version + ', found ' + db.version);
             }
-            const record = db.records.find(item => item.id === patch.record_id);
-            if (!record) throw new Error('Cultivar record not found: ' + patch.record_id);
+            if (!patch.new_database_version || !patch.database_note) {
+              throw new Error('New database version and database note are required');
+            }
 
-            const photosBefore = JSON.stringify(record.photos || []);
-            for (const [key, value] of Object.entries(patch.updates || {})) {
-              if (key === 'id' || key === 'photos') throw new Error('Patch cannot replace id or photos');
-              record[key] = value;
-            }
-            if (JSON.stringify(record.photos || []) !== photosBefore) {
-              throw new Error('Existing cultivar photos changed unexpectedly');
-            }
-            if (Array.isArray(patch.append_photos) && patch.append_photos.length) {
-              record.photos = Array.isArray(record.photos) ? record.photos : [];
-              for (const photo of patch.append_photos) {
-                if (!photo || typeof photo.url !== 'string' || !photo.url.startsWith('data:image/webp;base64,')) {
-                  throw new Error('Each appended photo must be an embedded WebP data URL');
-                }
-                if (!photo.author || !photo.credit) {
-                  throw new Error('Each appended photo must include author and credit');
-                }
-                record.photos.push(photo);
+            const seenIds = new Set();
+            const changedNames = [];
+            for (const itemPatch of patches) {
+              if (!itemPatch || typeof itemPatch.record_id !== 'string') throw new Error('Every batch item needs a record_id');
+              if (seenIds.has(itemPatch.record_id)) throw new Error('Duplicate record in batch: ' + itemPatch.record_id);
+              seenIds.add(itemPatch.record_id);
+              const record = db.records.find(item => item.id === itemPatch.record_id);
+              if (!record) throw new Error('Cultivar record not found: ' + itemPatch.record_id);
+
+              const photosBefore = JSON.stringify(record.photos || []);
+              for (const [key, value] of Object.entries(itemPatch.updates || {})) {
+                if (key === 'id' || key === 'photos') throw new Error('Patch cannot replace id or photos');
+                record[key] = value;
               }
+              if (JSON.stringify(record.photos || []) !== photosBefore) {
+                throw new Error('Existing cultivar photos changed unexpectedly');
+              }
+              if (Array.isArray(itemPatch.append_photos) && itemPatch.append_photos.length) {
+                record.photos = Array.isArray(record.photos) ? record.photos : [];
+                for (const photo of itemPatch.append_photos) {
+                  if (!photo || typeof photo.url !== 'string' || !photo.url.startsWith('data:image/webp;base64,')) {
+                    throw new Error('Each appended photo must be an embedded WebP data URL');
+                  }
+                  if (!photo.author || !photo.credit) {
+                    throw new Error('Each appended photo must include author and credit');
+                  }
+                  record.photos.push(photo);
+                }
+              }
+              changedNames.push(record.name);
             }
 
             let optimized = 0;
@@ -207,7 +220,7 @@ jobs:
             db.photo_count = db.records.reduce((sum, item) => sum + (Array.isArray(item.photos) ? item.photos.length : 0), 0);
 
             fs.writeFileSync(livePath, JSON.stringify(db));
-            console.log('Applied patch to ' + record.name + '; database v' + db.version);
+            console.log('Applied patch to ' + changedNames.length + ' cultivars: ' + changedNames.join(', ') + '; database v' + db.version);
             console.log('Preserved ' + totalPhotos + ' photos across all cultivars');
             console.log('Optimized ' + optimized + ' embedded WebP photos; saved ' + savedBytes + ' bytes');
             console.log('Skipped photo optimizations: ' + skipped);
