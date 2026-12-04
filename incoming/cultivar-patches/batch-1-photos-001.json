@@ -88,5 +88,6 @@
       ]
     }
   ],
-  "watermark_asset": "assets/the-maple-nursery-watermark.png"
+  "watermark_asset": "assets/the-maple-nursery-watermark.png",
+  "watermark_engine_version": "original-transparent-png-v1"
 }
