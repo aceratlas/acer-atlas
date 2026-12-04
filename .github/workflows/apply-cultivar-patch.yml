@@ -73,7 +73,7 @@ jobs:
         run: |
           PATCH_FILE=$(find incoming/cultivar-patches -maxdepth 1 -type f -name '*.json' | sort -r | head -n 1)
           if [ -z "$PATCH_FILE" ]; then echo "No cultivar patch file found in this push"; exit 1; fi
-          echo "PATCH_FILE=$PATCH_FILE" >> "$GITHUB_ENV"
+          export PATCH_FILE
           node <<'NODE'
           const fs = require('fs');
           const path = require('path');
