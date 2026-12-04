@@ -28,18 +28,8 @@ jobs:
           const patchPath = process.argv[2];
           const patch = JSON.parse(fs.readFileSync(patchPath, 'utf8'));
           const records = Array.isArray(patch.records) ? patch.records : [patch];
-          const photos = records.flatMap(record => record.append_photos || []);
-          const watermark = (w,h) => {
-            const width = Math.round(w * 0.46), height = Math.round(width * 0.115);
-            const font = Math.max(18, Math.round(width * 0.074));
-            return Buffer.from(`<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 112">
-              <g transform="translate(8 7) scale(.92)">
-                <path d="M56 2 L70 35 L101 19 L91 52 L125 58 L96 78 L108 108 L73 91 L55 119 L44 88 L10 102 L24 72 L0 53 L35 47 L29 17 L52 35 Z" fill="#a71925" stroke="#fff" stroke-width="2"/>
-              </g>
-              <text x="142" y="58" font-family="Arial,sans-serif" font-size="48" font-weight="300" letter-spacing="1.2" fill="#fff">THE MAPLE NURSERY</text>
-              <text x="500" y="99" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" fill="#fff">themaplenursery.com</text>
-            </svg>`);
-          };
+          const photos = records.flatMap(record => [...(record.append_photos || []), ...(record.replace_photos || [])]);
+          const logoSvg = fs.readFileSync('assets/the-maple-nursery-logo.svg');
           (async () => {
             for (const photo of photos) {
               if (!photo.source_url) continue;
@@ -54,8 +44,12 @@ jobs:
               const base = sharp(input, {failOn:'error'});
               const meta = await base.metadata();
               if (!meta.width || !meta.height) throw new Error('Invalid image dimensions');
-              const overlay = watermark(meta.width, meta.height);
-              const wm = await sharp(overlay).resize({width:Math.round(meta.width*.46)}).png().toBuffer();
+              const logoWidth = Math.round(meta.width * 0.34);
+              const logo = await sharp(logoSvg).resize({width:logoWidth}).png().toBuffer();
+              const logoMeta = await sharp(logo).metadata();
+              const pad = Math.max(8, Math.round(meta.width * 0.009));
+              const plate = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+(logoMeta.width+pad*2)+'" height="'+(logoMeta.height+pad*2)+'"><rect x="0" y="0" width="100%" height="100%" rx="'+Math.round(pad*1.5)+'" fill="#ffffff" fill-opacity="0.88"/></svg>');
+              const wm = await sharp(plate).composite([{input:logo,left:pad,top:pad}]).png().toBuffer();
               const output = await base.composite([{input:wm,gravity:'southeast',blend:'over'}])
                 .resize({width:1600,height:1600,fit:'inside',withoutEnlargement:true})
                 .webp({quality:82,effort:5}).toBuffer();
@@ -113,15 +107,22 @@ jobs:
               if (JSON.stringify(record.photos || []) !== photosBefore) {
                 throw new Error('Existing cultivar photos changed unexpectedly');
               }
-              if (Array.isArray(itemPatch.append_photos) && itemPatch.append_photos.length) {
-                record.photos = Array.isArray(record.photos) ? record.photos : [];
-                for (const photo of itemPatch.append_photos) {
+              if (Array.isArray(itemPatch.replace_photos)) {
+                record.photos = [];
+                for (const photo of itemPatch.replace_photos) {
                   if (!photo || typeof photo.url !== 'string' || !photo.url.startsWith('data:image/webp;base64,')) {
                     throw new Error('Each appended photo must be an embedded WebP data URL');
                   }
                   if (!photo.author || !photo.credit) {
                     throw new Error('Each appended photo must include author and credit');
                   }
+                  record.photos.push(photo);
+                }
+              }
+              if (Array.isArray(itemPatch.append_photos) && itemPatch.append_photos.length) {
+                record.photos = Array.isArray(record.photos) ? record.photos : [];
+                for (const photo of itemPatch.append_photos) {
+                  if (!photo || typeof photo.url !== 'string' || !photo.url.startsWith('data:image/webp;base64,') || !photo.author || !photo.credit) throw new Error('Invalid appended photo metadata');
                   record.photos.push(photo);
                 }
               }
