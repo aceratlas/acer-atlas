@@ -30,8 +30,6 @@ jobs:
           const patchPath = process.argv[2];
           const patch = JSON.parse(fs.readFileSync(patchPath, 'utf8'));
           const records = Array.isArray(patch.records) ? patch.records : [patch];
-          const logoPath = patch.watermark_asset || 'assets/the-maple-nursery-watermark.png';
-          const logoPng = fs.readFileSync(logoPath);
           (async () => {
             // Load every image from each cultivar's Shopify product gallery.
             for (const record of records) {
@@ -47,7 +45,8 @@ jobs:
               record.replace_photos = uniqueImages.map(source_url => ({
                 source_url,
                 author:'The Maple Nursery',
-                credit:'Photo used with permission · The Maple Nursery'
+                credit:'Photo used with permission · The Maple Nursery',
+                page_url:record.source_page_url
               }));
               delete record.source_page_url;
               console.log('Found ' + uniqueImages.length + ' gallery photos for ' + record.record_id);
@@ -66,21 +65,7 @@ jobs:
               const base = sharp(input, {failOn:'error'});
               const meta = await base.metadata();
               if (!meta.width || !meta.height) throw new Error('Invalid image dimensions');
-              const logoWidth = Math.round(meta.width * 0.34);
-              const logoRaw = await sharp(logoPng).resize({width:logoWidth}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
-              for (let i = 3; i < logoRaw.data.length; i += 4) logoRaw.data[i] = Math.round(logoRaw.data[i] * 0.5);
-              const logo = await sharp(logoRaw.data, {raw:logoRaw.info}).png().toBuffer();
-              const logoMeta = await sharp(logo).metadata();
-              const pad = Math.max(8, Math.round(meta.width * 0.009));
-              const x = Math.max(pad, meta.width - logoMeta.width - pad * 2);
-              const y = Math.max(pad, meta.height - logoMeta.height - pad * 2);
-              const plateWidth = logoMeta.width + pad * 2;
-              const plateHeight = logoMeta.height + pad * 2;
-              const plate = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="' + plateWidth + '" height="' + plateHeight + '"><rect x="0" y="0" width="100%" height="100%" rx="' + Math.round(pad * 0.8) + '" fill="#ffffff" fill-opacity="0.10"/></svg>');
-              const output = await base.composite([
-                {input:plate,left:x-pad,top:y-pad,blend:'over'},
-                {input:logo,left:x,top:y,blend:'over'}
-              ])
+              const output = await base
                 .resize({width:1600,height:1600,fit:'inside',withoutEnlargement:true})
                 .webp({quality:82,effort:5}).toBuffer();
               photo.url = 'data:image/webp;base64,' + output.toString('base64');
