@@ -1,0 +1,35 @@
+{
+  "expected_database_version": "8.2.242",
+  "new_database_version": "8.2.243",
+  "database_note": "Batch 1 watermark correction — seven cultivar galleries refreshed from The Maple Nursery; official transparent logo at 50% opacity with 10% white backing; unknown seasons omitted.",
+  "records": [
+    {
+      "record_id": "cultivar-benimaiko",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-beni-maiko"
+    },
+    {
+      "record_id": "cultivar-benitsukasa",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-beni-tsukasa"
+    },
+    {
+      "record_id": "cultivar-chitoseyama",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-chitose-yama"
+    },
+    {
+      "record_id": "cultivar-orangeola",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-orangeola"
+    },
+    {
+      "record_id": "cultivar-trompenburg",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-trompenburg"
+    },
+    {
+      "record_id": "cultivar-villataranto",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-villa-taranto"
+    },
+    {
+      "record_id": "cultivar-firstghost",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-first-ghost"
+    }
+  ]
+}
