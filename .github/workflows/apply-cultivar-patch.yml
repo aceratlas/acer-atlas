@@ -20,13 +20,16 @@ jobs:
 
       - name: Apply validated cultivar patch, optimize embedded photos and back up database
         run: |
+          PATCH_FILE=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'incoming/cultivar-patches/*.json' | head -n 1)
+          if [ -z "$PATCH_FILE" ]; then echo "No cultivar patch file found in this push"; exit 1; fi
+          echo "PATCH_FILE=$PATCH_FILE" >> "$GITHUB_ENV"
           node <<'NODE'
           const fs = require('fs');
           const path = require('path');
           const sharp = require('sharp');
 
           (async () => {
-            const patchPath = process.env.GITHUB_WORKSPACE + '/incoming/cultivar-patches/hyohtei.json';
+            const patchPath = process.env.GITHUB_WORKSPACE + '/' + process.env.PATCH_FILE;
             const livePath = 'cultivar-database.json';
             const patch = JSON.parse(fs.readFileSync(patchPath, 'utf8'));
             const db = JSON.parse(fs.readFileSync(livePath, 'utf8'));
@@ -39,12 +42,24 @@ jobs:
             if (!record) throw new Error('Cultivar record not found: ' + patch.record_id);
 
             const photosBefore = JSON.stringify(record.photos || []);
-            for (const [key, value] of Object.entries(patch.updates)) {
+            for (const [key, value] of Object.entries(patch.updates || {})) {
               if (key === 'id' || key === 'photos') throw new Error('Patch cannot replace id or photos');
               record[key] = value;
             }
             if (JSON.stringify(record.photos || []) !== photosBefore) {
               throw new Error('Existing cultivar photos changed unexpectedly');
+            }
+            if (Array.isArray(patch.append_photos) && patch.append_photos.length) {
+              record.photos = Array.isArray(record.photos) ? record.photos : [];
+              for (const photo of patch.append_photos) {
+                if (!photo || typeof photo.url !== 'string' || !photo.url.startsWith('data:image/webp;base64,')) {
+                  throw new Error('Each appended photo must be an embedded WebP data URL');
+                }
+                if (!photo.author || !photo.credit) {
+                  throw new Error('Each appended photo must include author and credit');
+                }
+                record.photos.push(photo);
+              }
             }
 
             let optimized = 0;
@@ -158,5 +173,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add cultivar-database.json backups/
           VERSION=$(node -p "require('./cultivar-database.json').version")
-          git commit -m "Publish Acer Atlas cultivar database v${VERSION} — Hyohtei and photo optimization"
+          git commit -m "Publish Acer Atlas cultivar database v${VERSION} — cultivar patch"
           git push
