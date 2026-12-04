@@ -1,0 +1,91 @@
+{
+  "expected_database_version": "8.2.240",
+  "new_database_version": "8.2.241",
+  "database_note": "Batch 1 photo enrichment — verified cultivar images from The Maple Nursery, used with permission.",
+  "records": [
+    {
+      "record_id": "cultivar-benimaiko",
+      "append_photos": [
+        {
+          "source_url": "https://themaplenursery.com/cdn/shop/files/benimaiko1.jpg?v=1691931017&width=1946",
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-beni-maiko",
+          "season": "Onbekend"
+        }
+      ]
+    },
+    {
+      "record_id": "cultivar-benitsukasa",
+      "append_photos": [
+        {
+          "source_url": "https://themaplenursery.com/cdn/shop/files/rn-image_picker_lib_temp_c3f52de0-25a9-4009-8964-8146a0fbc3b9.jpg?v=1745192177&width=1946",
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-beni-tsukasa",
+          "season": "Onbekend"
+        }
+      ]
+    },
+    {
+      "record_id": "cultivar-chitoseyama",
+      "append_photos": [
+        {
+          "source_url": "https://themaplenursery.com/cdn/shop/files/chitoseyama.jpg?v=1786735332&width=1946",
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-chitose-yama",
+          "season": "Onbekend"
+        }
+      ]
+    },
+    {
+      "record_id": "cultivar-orangeola",
+      "append_photos": [
+        {
+          "source_url": "https://themaplenursery.com/cdn/shop/files/Orangeola1.jpg?v=1727277675&width=1946",
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/nl/products/acer-palmatum-orangeola",
+          "season": "Onbekend"
+        }
+      ]
+    },
+    {
+      "record_id": "cultivar-trompenburg",
+      "append_photos": [
+        {
+          "source_url": "https://themaplenursery.com/cdn/shop/files/acer-trompenburg.jpg?v=1745192229&width=1946",
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-trompenburg",
+          "season": "Onbekend"
+        }
+      ]
+    },
+    {
+      "record_id": "cultivar-villataranto",
+      "append_photos": [
+        {
+          "source_url": "https://themaplenursery.com/cdn/shop/files/VillaTaranto1.jpg?v=1727962156&width=1946",
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/nl/products/acer-palmatum-villa-taranto",
+          "season": "Onbekend"
+        }
+      ]
+    },
+    {
+      "record_id": "cultivar-firstghost",
+      "append_photos": [
+        {
+          "source_url": "https://themaplenursery.com/cdn/shop/files/Firstghost4_1.jpg?v=1743497815&width=1946",
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-first-ghost",
+          "season": "Onbekend"
+        }
+      ]
+    }
+  ]
+}
