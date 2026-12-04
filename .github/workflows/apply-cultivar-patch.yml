@@ -20,7 +20,7 @@ jobs:
 
       - name: Download and watermark authorized Maple Nursery photos
         run: |
-          PATCH_FILE=$(find incoming/cultivar-patches -maxdepth 1 -type f -name '*.json' -printf '%T@ %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)
+          PATCH_FILE=$(find incoming/cultivar-patches -maxdepth 1 -type f -name '*.json' | sort -r | head -n 1)
           if [ -z "$PATCH_FILE" ]; then echo "No cultivar patch file found"; exit 1; fi
           node - "$PATCH_FILE" <<'NODE'
           const fs = require('fs');
@@ -71,7 +71,7 @@ jobs:
 
       - name: Apply validated cultivar patch, optimize embedded photos and back up database
         run: |
-          PATCH_FILE=$(find incoming/cultivar-patches -maxdepth 1 -type f -name '*.json' -printf '%T@ %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)
+          PATCH_FILE=$(find incoming/cultivar-patches -maxdepth 1 -type f -name '*.json' | sort -r | head -n 1)
           if [ -z "$PATCH_FILE" ]; then echo "No cultivar patch file found in this push"; exit 1; fi
           echo "PATCH_FILE=$PATCH_FILE" >> "$GITHUB_ENV"
           node <<'NODE'
