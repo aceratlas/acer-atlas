@@ -1,0 +1,11 @@
+{
+  "expected_database_version": "8.2.244",
+  "new_database_version": "8.2.245",
+  "database_note": "First Ghost fotogalerij van The Maple Nursery toegevoegd. Originele foto's blijven ongewijzigd; The Maple Nursery-logo wordt als afzonderlijke overlay met 50% dekking getoond.",
+  "records": [
+    {
+      "record_id": "cultivar-firstghost",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-first-ghost"
+    }
+  ]
+}
