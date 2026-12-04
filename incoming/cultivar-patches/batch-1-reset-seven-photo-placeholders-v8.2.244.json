@@ -1,0 +1,56 @@
+{
+  "expected_database_version": "8.2.243",
+  "new_database_version": "8.2.244",
+  "database_note": "Zeven testcultivars teruggezet naar de standaard Acer Atlas-placeholder; foto's verwijderd, overige records en foto's behouden.",
+  "records": [
+    {
+      "record_id": "cultivar-benimaiko",
+      "updates": {
+        "photo_status": "no-photo-yet"
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-benitsukasa",
+      "updates": {
+        "photo_status": "no-photo-yet"
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-chitoseyama",
+      "updates": {
+        "photo_status": "no-photo-yet"
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-orangeola",
+      "updates": {
+        "photo_status": "no-photo-yet"
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-trompenburg",
+      "updates": {
+        "photo_status": "no-photo-yet"
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-villataranto",
+      "updates": {
+        "photo_status": "no-photo-yet"
+      },
+      "replace_photos": []
+    },
+    {
+      "record_id": "cultivar-firstghost",
+      "updates": {
+        "photo_status": "no-photo-yet"
+      },
+      "replace_photos": []
+    }
+  ]
+}
