@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.88"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.88</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.89"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.89</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.88</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.89</span></div>
  </div>
 </header>
 <main class="page">
@@ -1215,19 +1215,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
  let discoveredImages=[];
  async function discoverProductImages(){
   const page=$w('wmPageUrl').value.trim();if(!/^https:\/\//i.test(page))throw Error('Vul eerst een geldige https-productpagina in.');
-  const productUrl=new URL(page);if(!/\.js$/i.test(productUrl.pathname))productUrl.pathname=productUrl.pathname.replace(/\/$/,'')+'.js';
-  const response=await fetch(productUrl.href,{mode:'cors',credentials:'omit',cache:'no-store'});
-  if(!response.ok)throw Error('Productgegevens niet bereikbaar (HTTP '+response.status+').');
-  const product=await response.json();if(!Array.isArray(product.images)||!product.images.length)throw Error('Geen automatisch uitleesbare productfoto’s gevonden.');
-  const seen=new Set();discoveredImages=product.images.map(u=>{try{const x=new URL(u);if(x.protocol!=='https:')return '';x.searchParams.set('width','1600');return x.href;}catch{return '';}}).filter(u=>u&&!seen.has(u)&&seen.add(u));
-  if(!discoveredImages.length)throw Error('Geen bruikbare afbeeldingslinks gevonden.');
-  if(product.vendor)$w('wmAuthor').value=product.vendor;
+  const endpoint=PHOTO_API_BASE+'/source-images?url='+encodeURIComponent(page);
+  const response=await fetch(endpoint,{method:'GET',headers:{'Authorization':'Bearer '+$('photoApiToken').value.trim()},mode:'cors',credentials:'omit',cache:'no-store'});
+  const result=await response.json().catch(()=>({success:false,error:'De Worker gaf geen geldige JSON terug.'}));
+  if(!response.ok||result.success!==true)throw Error(result.error||('Foto’s ophalen mislukt (HTTP '+response.status+').'));
+  if(!Array.isArray(result.images)||!result.images.length)throw Error('De Worker vond geen productfoto’s op deze pagina.');
+  const seen=new Set();discoveredImages=result.images.map(x=>typeof x==='string'?x:x.url).filter(u=>{try{return new URL(u).protocol==='https:'&&!seen.has(u)&&seen.add(u);}catch{return false;}});
+  if(!discoveredImages.length)throw Error('Geen bruikbare afbeeldingslinks ontvangen.');
+  if(result.vendor)$w('wmAuthor').value=result.vendor;
   $w('wmImageChoices').innerHTML=discoveredImages.map((url,i)=>'<label style="display:block;border:1px solid #dce4dc;border-radius:10px;padding:8px;margin:0;cursor:pointer"><img src="'+esc(url)+'" alt="Productfoto '+(i+1)+'" style="width:100%;height:115px;object-fit:cover;border-radius:6px"><span style="display:flex;gap:6px;align-items:center;margin-top:7px"><input type="radio" name="wmChosenImage" value="'+i+'" '+(i===0?'checked':'')+' style="width:auto"> Foto '+(i+1)+'</span></label>').join('');
   $w('wmImageUrl').value=discoveredImages[0];
   $w('wmImageChoices').querySelectorAll('input[name="wmChosenImage"]').forEach(r=>r.addEventListener('change',()=>{$w('wmImageUrl').value=discoveredImages[Number(r.value)]||'';}));
-  status(discoveredImages.length+' foto’s gevonden voor '+(product.title||'dit product')+'. Kies één foto om eerst te testen.');
+  status(discoveredImages.length+' foto’s gevonden voor '+(result.title||'dit product')+'. Kies één foto om eerst te testen.');
  }
- $w('wmFetchImages').onclick=async()=>{const btn=$w('wmFetchImages');btn.disabled=true;status('Productpagina uitlezen…');try{await discoverProductImages();}catch(e){status('Foto’s ophalen mislukt: '+e.message+' Deze automatische uitlezing ondersteunt momenteel Shopify-productpagina’s met een publiek .js-endpoint.');}finally{btn.disabled=false;}};
+ $w('wmFetchImages').onclick=async()=>{const btn=$w('wmFetchImages');btn.disabled=true;status('Productpagina uitlezen…');try{await discoverProductImages();}catch(e){status('Foto’s ophalen mislukt: '+e.message+' Controleer of de foto-ophaalroute op de Cloudflare Worker is bijgewerkt.');}finally{btn.disabled=false;}};
 
  async function watermark(bitmap,logoData,p){const logoBlob=await (await fetch(logoData)).blob();const logoBitmap=await createImageBitmap(logoBlob);const maxEdge=2400,scale=Math.min(1,maxEdge/Math.max(bitmap.width,bitmap.height));const w=Math.round(bitmap.width*scale),h=Math.round(bitmap.height*scale);const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0,w,h);
  const lc=document.createElement('canvas');lc.width=logoBitmap.width;lc.height=logoBitmap.height;const lx=lc.getContext('2d',{willReadFrequently:true});lx.drawImage(logoBitmap,0,0);const im=lx.getImageData(0,0,lc.width,lc.height);for(let i=0;i<im.data.length;i+=4){if(im.data[i]>=246&&im.data[i+1]>=246&&im.data[i+2]>=246)im.data[i+3]=0;}lx.putImageData(im,0,0);
