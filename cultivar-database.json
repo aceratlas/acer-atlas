@@ -1,8 +1,8 @@
 {
   "app": "Acer Atlas",
-  "version": "8.2.253",
+  "version": "8.2.254",
   "record_count": 1043,
-  "note": "Batch 4 — pagina 3 van The Maple Nursery vergeleken; alleen bestaande cultivars zonder foto aangevuld met directe Shopify CDN-verwijzingen (600 px); bestaande foto's behouden; geen watermerk; geen R2-upload.",
+  "note": "Batch 5 — pagina 4 van The Maple Nursery vergeleken; alleen bestaande cultivars zonder foto aangevuld met directe Shopify CDN-verwijzingen (600 px); bestaande foto's behouden; geen watermerk; geen R2-upload.",
   "records": [
     {
       "id": "cultivar-ariadne",
@@ -13209,6 +13209,11 @@
       },
       "sources": [
         {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-japanese-princess",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        },
+        {
           "title": "Mr Maple — A–Z Cultivar Guide",
           "url": "https://mrmaple.com/pages/r-cultivars",
           "supports": "Cultivar/botanical name listing only; no trait claims inferred"
@@ -13236,7 +13241,7 @@
       "review_needed": true,
       "height_after_10_years": "Onbekend",
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-rights-verified",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Japanese Princess'",
         "cultivar_name": "Japanese Princess",
@@ -13263,7 +13268,14 @@
         "climate_zone": "Onbekend",
         "source_scope": "A–Z-gids bevestigt hier alleen de naam, niet de teeltkenmerken."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-japanese-princess",
+          "url": "https://themaplenursery.com/cdn/shop/files/Japaneseprincess.jpg?v=1786736758&width=600"
+        }
+      ],
       "data_completeness": "name only; traits pending",
       "research_status": "reviewed_with_cultivar_specific_sources",
       "research_notes": "Naam en bestaande bronverwijzingen gecontroleerd; in deze ronde geen voldoende betrouwbare cultivar-specifieke kenmerken gevonden om bestaande velden te wijzigen.",
@@ -42872,7 +42884,7 @@
       },
       "review_needed": true,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Green Fingers'",
         "cultivar_name": "Green Fingers",
@@ -42899,12 +42911,25 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-green-fingers",
+          "url": "https://themaplenursery.com/cdn/shop/files/Greenfingers_1.jpg?v=1743497854&width=600"
+        }
+      ],
       "data_completeness": "name-only",
       "esveld_inventory_codes": [
         "c05"
       ],
-      "sources": null
+      "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-green-fingers",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        }
+      ]
     },
     {
       "id": "esveld-acer-palmatum-green-globe",
@@ -43083,7 +43108,7 @@
       },
       "review_needed": true,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Green Lace'",
         "cultivar_name": "Green Lace",
@@ -43110,12 +43135,24 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-green-lace",
+          "url": "https://themaplenursery.com/cdn/shop/files/GreenLace.jpg?v=1756652990&width=600"
+        }
+      ],
       "data_completeness": "name-only",
       "esveld_inventory_codes": [
         "c22"
       ],
       "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-green-lace",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        },
         {
           "title": "Van den Berk Boomkwekerijen — Acer palmatum ‘Green Lace’",
           "url": "https://www.vdberk.nl/bomen/acer-palmatum-green-lace/",
@@ -43301,7 +43338,7 @@
       },
       "review_needed": true,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Green Star'",
         "cultivar_name": "Green Star",
@@ -43328,13 +43365,26 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-green-star",
+          "url": "https://themaplenursery.com/cdn/shop/files/Greenstar.jpg?v=1775307522&width=600"
+        }
+      ],
       "data_completeness": "name-only",
       "esveld_inventory_codes": [
         "c12",
         "wes"
       ],
-      "sources": null
+      "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-green-star",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        }
+      ]
     },
     {
       "id": "esveld-acer-palmatum-green-weeper",
@@ -44686,7 +44736,7 @@
       },
       "review_needed": true,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Heartbeat'",
         "cultivar_name": "Heartbeat",
@@ -44713,13 +44763,26 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-heartbeat",
+          "url": "https://themaplenursery.com/cdn/shop/files/Heartbeat.jpg?v=1727170094&width=600"
+        }
+      ],
       "data_completeness": "name-only",
       "esveld_inventory_codes": [
         "c20",
         "wes"
       ],
-      "sources": null
+      "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-heartbeat",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        }
+      ]
     },
     {
       "id": "esveld-acer-palmatum-hefners-red",
@@ -44823,7 +44886,7 @@
       },
       "review_needed": true,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Heguri'",
         "cultivar_name": "Heguri",
@@ -44850,12 +44913,25 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-heguri",
+          "url": "https://themaplenursery.com/cdn/shop/files/rn-image_picker_lib_temp_bb27a6dd-b80a-40af-9b0b-86b4c939e1d7.jpg?v=1758473312&width=600"
+        }
+      ],
       "data_completeness": "name-only",
       "esveld_inventory_codes": [
         "c05"
       ],
-      "sources": null
+      "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-heguri",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        }
+      ]
     },
     {
       "id": "esveld-acer-palmatum-heisei-nishiki",
@@ -44959,7 +45035,7 @@
       },
       "review_needed": true,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Heiwa'",
         "cultivar_name": "Heiwa",
@@ -44986,12 +45062,25 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-heiwa",
+          "url": "https://themaplenursery.com/cdn/shop/files/heiwa.jpg?v=1786736377&width=600"
+        }
+      ],
       "data_completeness": "name-only",
       "esveld_inventory_codes": [
         "c14"
       ],
-      "sources": null
+      "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-heiwa",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        }
+      ]
     },
     {
       "id": "esveld-acer-palmatum-helena",
@@ -45246,7 +45335,7 @@
       },
       "review_needed": true,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Heptalobum'",
         "cultivar_name": "Heptalobum",
@@ -45273,12 +45362,24 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-heptalobum",
+          "url": "https://themaplenursery.com/cdn/shop/files/Heptalobum.jpg?v=1756575708&width=600"
+        }
+      ],
       "data_completeness": "name-only",
       "esveld_inventory_codes": [
         "c07"
       ],
       "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-heptalobum",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        },
         {
           "title": "RHS — Acer palmatum Heptalobum Group",
           "url": "https://www.rhs.org.uk/plants/233/acer-palmatum-heptalobum-group/details",
@@ -47313,7 +47414,7 @@
       },
       "review_needed": false,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'In The Pink'",
         "cultivar_name": "In The Pink",
@@ -47340,12 +47441,24 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-in-the-pink",
+          "url": "https://themaplenursery.com/cdn/shop/files/inthepink.jpg?v=1786736371&width=600"
+        }
+      ],
       "data_completeness": "synonym-confirmed",
       "esveld_inventory_codes": [
         "c05"
       ],
       "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-in-the-pink",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        },
         {
           "title": "Plantentuin Esveld — synoniemvermelding ‘In The Pink’",
           "url": "https://esveld.nl/a/product/Acer-palmatum-In-The-Pink/",
@@ -47387,7 +47500,7 @@
       },
       "review_needed": true,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Inazuma'",
         "cultivar_name": "Inazuma",
@@ -47414,10 +47527,24 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-inazuma",
+          "url": "https://themaplenursery.com/cdn/shop/files/Inazuma.jpg?v=1756575953&width=600"
+        }
+      ],
       "data_completeness": "name-only",
       "esveld_inventory_codes": [
         "c12"
+      ],
+      "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-inazuma",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        }
       ]
     },
     {
@@ -48948,7 +49075,7 @@
       },
       "review_needed": false,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Kagiri nishiki'",
         "cultivar_name": "Kagiri nishiki",
@@ -48975,13 +49102,25 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-kagiri-nishiki",
+          "url": "https://themaplenursery.com/cdn/shop/files/KagiriNishiki1.jpg?v=1727866133&width=600"
+        }
+      ],
       "data_completeness": "partially-enriched",
       "esveld_inventory_codes": [
         "c05",
         "c21"
       ],
       "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-kagiri-nishiki",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        },
         {
           "title": "Plantentuin Esveld — Acer palmatum ‘Kagiri nishiki’",
           "url": "https://esveld.nl/a/product/acer-palmatum-kagiri-nishiki/",
@@ -49824,7 +49963,7 @@
       },
       "review_needed": true,
       "last_checked": "2026-12-01",
-      "photo_status": "no-photo-yet",
+      "photo_status": "photo-present-rights-recorded",
       "name_data": {
         "botanical_name": "Acer palmatum 'Kawahara no midori'",
         "cultivar_name": "Kawahara no midori",
@@ -49851,10 +49990,24 @@
         "climate_zone": "Onbekend",
         "source_scope": "Nog niet onderzocht; geen teeltadvies afgeleid uit de inventarislijst."
       },
-      "photos": [],
+      "photos": [
+        {
+          "author": "The Maple Nursery",
+          "credit": "Photo used with permission · The Maple Nursery",
+          "page_url": "https://themaplenursery.com/products/acer-palmatum-kawahara-no-midori",
+          "url": "https://themaplenursery.com/cdn/shop/files/kawaharanomidori.jpg?v=1786736355&width=600"
+        }
+      ],
       "data_completeness": "name-only",
       "esveld_inventory_codes": [
         "c10"
+      ],
+      "sources": [
+        {
+          "title": "The Maple Nursery — cultivarprofiel",
+          "url": "https://themaplenursery.com/products/acer-palmatum-kawahara-no-midori",
+          "supports": "Cultivarprofiel en bijbehorend beeldmateriaal"
+        }
       ]
     },
     {
@@ -85901,7 +86054,7 @@
       "evidence_status": "documented"
     }
   ],
-  "photo_count": 323,
+  "photo_count": 335,
   "records_count": 1043,
   "source_cleanup": {
     "version": "8.2.184",
