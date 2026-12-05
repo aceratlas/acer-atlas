@@ -593,7 +593,7 @@ $('startMapleBatch')?.addEventListener('click',async()=>{
  try{await runMapleBatch();}catch(e){$('mapleBatchStatus').textContent='Batch gestopt: '+e.message+' Eventuele eerdere resultaten staan veilig in het lokale concept.';}finally{btn.disabled=false;updateMapleBatchCount();}
 });
 
-function saveLocalDraft(data){
+async function saveLocalDraft(data){
  const database=await openDraftStore();
  await new Promise((resolve,reject)=>{
   const tx=database.transaction('drafts','readwrite');
