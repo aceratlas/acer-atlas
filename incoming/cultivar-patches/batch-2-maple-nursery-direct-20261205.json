@@ -1,0 +1,119 @@
+{
+  "expected_database_version": "8.2.246",
+  "new_database_version": "8.2.247",
+  "database_note": "Batch 1 — The Maple Nursery product gallery photos embedded directly as WebP data in cultivar-database.json; existing photos preserved; no watermark.",
+  "records": [
+    {
+      "record_id": "cultivar-benimaiko",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-beni-maiko"
+    },
+    {
+      "record_id": "cultivar-benitsukasa",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-beni-tsukasa"
+    },
+    {
+      "record_id": "cultivar-chitoseyama",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-chitoseyama"
+    },
+    {
+      "record_id": "cultivar-orangeola",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-orangeola"
+    },
+    {
+      "record_id": "cultivar-trompenburg",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-trompenburg"
+    },
+    {
+      "record_id": "cultivar-villataranto",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-villa-taranto"
+    },
+    {
+      "record_id": "shira-jordan",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-shirasawanum-jordan"
+    },
+    {
+      "record_id": "cultivar-acer-palmatum-amagi-shigure",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-amagi-shigure"
+    },
+    {
+      "record_id": "cultivar-acer-palmatum-amber-ghost",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-amber-ghost"
+    },
+    {
+      "record_id": "cultivar-acer-japonicum-emmett-s-pumpkin",
+      "source_page_url": "https://themaplenursery.com/products/acer-japonicum-emmets-pumpkin"
+    },
+    {
+      "record_id": "cultivar-acer-palmatum-grandma-ghost",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-grandma-ghost"
+    },
+    {
+      "record_id": "cultivar-acer-palmatum-isobel",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-isobel"
+    },
+    {
+      "record_id": "cultivar-acer-palmatum-jerre-schwartz",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-jerre-schwartz"
+    },
+    {
+      "record_id": "cultivar-acer-palmatum-kurenai-jishi",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-kurenai-jishi"
+    },
+    {
+      "record_id": "cultivar-acer-palmatum-lileeanne-s-jewel",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-lileeannes-jewel"
+    },
+    {
+      "record_id": "cultivar-acer-shirasawanum-sensu",
+      "source_page_url": "https://themaplenursery.com/products/acer-shirasawanum-sensu"
+    },
+    {
+      "record_id": "esveld-acer-palmatum-berrima-bridge",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-berima-bridge"
+    },
+    {
+      "record_id": "esveld-acer-palmatum-demi-sec",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-demi-sec"
+    },
+    {
+      "record_id": "esveld-acer-palmatum-gentaku",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-gentaku"
+    },
+    {
+      "record_id": "esveld-acer-palmatum-hana-matoi",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-hana-matoi"
+    },
+    {
+      "record_id": "esveld-acer-palmatum-mirte",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-mirte"
+    },
+    {
+      "record_id": "esveld-acer-palmatum-peve-dave",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-peve-dave"
+    },
+    {
+      "record_id": "esveld-acer-palmatum-red-feathers",
+      "source_page_url": "https://themaplenursery.com/products/acer-palmatum-red-feathers"
+    },
+    {
+      "record_id": "esveld-acer-palmatum-reticulatum-como",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-reticulatum-como"
+    },
+    {
+      "record_id": "aa-1794774760589",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-ikandi"
+    },
+    {
+      "record_id": "aa-1794842335979",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-falling-flames"
+    },
+    {
+      "record_id": "aa-1794842425282",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-wills-devine"
+    },
+    {
+      "record_id": "cultivar-ila-1795963660909",
+      "source_page_url": "https://themaplenursery.com/nl/products/acer-palmatum-mila"
+    }
+  ]
+}
