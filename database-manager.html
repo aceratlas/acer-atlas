@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.90"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.90</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.91"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.91</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.89</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.91</span></div>
  </div>
 </header>
 <main class="page">
@@ -157,12 +157,6 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="search-wrap"><input id="search" placeholder="Zoek op cultivarnaam of synoniem…" autocomplete="off" aria-label="Zoek cultivar"><div id="suggestions" class="suggestions hidden"></div></div>
   <div class="stats"><div class="stat"><b id="count">—</b><span class="hint">cultivars in database</span></div><div class="stat"><b id="photosCount">—</b><span class="hint">gekoppelde foto’s</span></div><div class="stat"><b id="databaseVersion">—</b><span class="hint">databaseversie</span></div></div>
   <div class="hint" id="nextVersion" style="margin-top:8px;font-weight:700">Volgende publicatie: wordt berekend na het laden van de database.</div>
-  <div class="tool-card" id="mapleBatchImport" style="margin-top:14px;padding:16px">
-   <b>Fotobatch · The Maple Nursery</b>
-   <p class="hint">Importeert productgalerijen rechtstreeks via de Cloudflare Worker naar R2, zonder watermerk. Alleen cultivars zonder gekoppelde foto en met een directe productpagina worden meegenomen. De import wordt als lokaal databaseconcept opgeslagen; publiceren blijft een aparte stap.</p>
-   <div class="toolbar"><button type="button" class="primary" id="startMapleBatch">Start batch (max. 75 cultivars)</button><span class="hint" id="mapleBatchCount">Wordt berekend na het laden van de database.</span></div>
-   <div class="status" id="mapleBatchStatus" role="status" aria-live="polite">Nog niet gestart.</div>
-  </div>
   <div class="toolbar">
    <label class="filebtn">Database openen<input id="file" type="file" accept=".json,application/json"></label>
    
@@ -266,7 +260,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.90</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.91</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -513,7 +507,7 @@ function photoHtml(p,i){
 function load(data){
  if(!data||!Array.isArray(data.records))throw Error('JSON heeft geen records-array.');
  db=clone(data);db.records.forEach(r=>{if(!Array.isArray(r.photos))r.photos=[];});
- selected=null;syncMeta();updateMapleBatchCount();backToSearch();$('status').textContent=`Database geladen: ${db.records.length} cultivars en ${db.photo_count||0} foto’s. Zoek hierboven een cultivar om te beginnen.`;
+ selected=null;syncMeta();backToSearch();$('status').textContent=`Database geladen: ${db.records.length} cultivars en ${db.photo_count||0} foto’s. Zoek hierboven een cultivar om te beginnen.`;
 }
 function openDraftStore(){
  return new Promise((resolve,reject)=>{
@@ -524,75 +518,6 @@ function openDraftStore(){
   request.onerror=()=>reject(request.error||new Error('Lokale conceptopslag kon niet worden geopend.'));
  });
 }
-async 
-function mapleProductPage(record){
- const entries=Array.isArray(record.sources)?record.sources:[];
- const urls=entries.map(x=>typeof x==='string'?x:(x?.url||'')).filter(Boolean);
- for(const value of urls){
-  try{
-   const u=new URL(value);
-   if(u.protocol==='https:'&&u.hostname.toLowerCase()==='themaplenursery.com'&&/^\/(?:[a-z]{2}\/)?products\/[a-z0-9][a-z0-9-]*\/?$/i.test(u.pathname))return u.href;
-  }catch(e){}
- }
- return '';
-}
-function mapleBatchCandidates(){
- if(!db||!Array.isArray(db.records))return [];
- return db.records.filter(r=>(!Array.isArray(r.photos)||r.photos.length===0)&&mapleProductPage(r)).slice(0,75);
-}
-function updateMapleBatchCount(){
- const count=mapleBatchCandidates().length;
- const el=$('mapleBatchCount');
- if(el)el.textContent=count+' geschikte cultivars gevonden (maximaal 75 per batch).';
-}
-async function runMapleBatch(){
- if(!db)throw Error('Laad eerst de database.');
- const token=$('photoApiToken')?.value.trim()||localStorage.getItem('aa-photo-api-token')||sessionStorage.getItem('aa-photo-api-token')||'';
- if(!token)throw Error('Vul eerst het Foto-API-token in bij de instellingen bovenaan.');
- const candidates=mapleBatchCandidates();
- if(!candidates.length)throw Error('Geen cultivars zonder foto met een directe productpagina van The Maple Nursery gevonden.');
- if(!confirm('Er worden maximaal '+candidates.length+' productgalerijen opgehaald en zonder watermerk in R2 opgeslagen. De database wordt tussentijds als lokaal concept bewaard. Doorgaan?'))return;
- const btn=$('startMapleBatch'),statusEl=$('mapleBatchStatus');
- btn.disabled=true;
- let done=0,uploaded=0,skipped=0,failed=0,photoCount=0;
- try{
-  showProcessing('Fotobatch The Maple Nursery','Galerijen worden één voor één opgehaald en in R2 opgeslagen…');
-  for(const record of candidates){
-   const pageUrl=mapleProductPage(record);
-   statusEl.textContent='Bezig met '+(done+1)+'/'+candidates.length+': '+record.name;
-   const response=await fetch(PHOTO_API_BASE+'/import-product',{
-    method:'POST',mode:'cors',credentials:'omit',
-    headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},
-    body:JSON.stringify({cultivar_id:String(record.id),page_url:pageUrl})
-   });
-   const result=await response.json().catch(()=>({error:'Worker gaf geen geldige JSON terug.'}));
-   if(!Array.isArray(result.photos))throw Error(record.name+': '+(result.error||'Worker gaf geen fotolijst terug.'));
-   const good=result.photos.filter(p=>p&&p.url&&(p.import_status==='uploaded'||p.import_status==='already_present'));
-   if(good.length){
-    record.photos=Array.isArray(record.photos)?record.photos:[];
-    const existing=new Set(record.photos.map(p=>p.url));
-    good.forEach(p=>{if(!existing.has(p.url)){record.photos.push({url:p.url,author:p.author||'The Maple Nursery',credit:p.credit||'Photo © The Maple Nursery',license:p.license||'Permission granted by The Maple Nursery',page_url:p.page_url||pageUrl,source_url:p.source_url||''});photoCount++;}});
-   }
-   uploaded+=Number(result.uploaded)||0;skipped+=Number(result.skipped)||0;failed+=Number(result.failed)||0;
-   if(!response.ok&&!good.length)failed++;
-   done++;
-   syncMeta();
-   await saveLocalDraft(db);
-   statusEl.textContent='Voortgang '+done+'/'+candidates.length+' cultivars · '+uploaded+' nieuw opgeslagen · '+skipped+' al aanwezig · '+failed+' fouten · '+photoCount+' fotoverwijzingen toegevoegd.';
-  }
-  renderEditor?.();
-  updateMapleBatchCount();
-  statusEl.textContent='Batch afgerond: '+done+' cultivars gecontroleerd, '+uploaded+' foto’s nieuw in R2, '+skipped+' al aanwezig, '+failed+' fouten. '+photoCount+' fotoverwijzingen zijn aan het lokale databaseconcept toegevoegd. Publiceer pas na controle.';
- }finally{
-  btn.disabled=false;
-  hideProcessing();
- }
-}
-$('startMapleBatch')?.addEventListener('click',async()=>{
- const btn=$('startMapleBatch');
- try{await runMapleBatch();}catch(e){$('mapleBatchStatus').textContent='Batch gestopt: '+e.message+' Eventuele eerdere resultaten staan veilig in het lokale concept.';}finally{btn.disabled=false;updateMapleBatchCount();}
-});
-
 async function saveLocalDraft(data){
  const database=await openDraftStore();
  await new Promise((resolve,reject)=>{
