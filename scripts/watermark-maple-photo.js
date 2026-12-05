@@ -26,17 +26,14 @@ function makeWhiteTransparent(raw, width, height, channels) {
   for (let i = 0; i < width * height; i++) {
     const p = i * channels;
     const r = raw[p], g = raw[p + 1], b = raw[p + 2];
-    const whiteness = Math.min(r, g, b);
-    const alpha = 255 - whiteness;
-    if (alpha <= 8) {
+    // Make only near-white background pixels transparent. Keep all logo
+    // artwork RGB values unchanged so the supplied red and black colours
+    // are not recoloured or reconstructed.
+    if (r >= 246 && g >= 246 && b >= 246) {
       raw[p + 3] = 0;
-      continue;
+    } else {
+      raw[p + 3] = 255;
     }
-    const background = 255 - alpha;
-    raw[p] = Math.max(0, Math.min(255, Math.round((r - background) * 255 / alpha)));
-    raw[p + 1] = Math.max(0, Math.min(255, Math.round((g - background) * 255 / alpha)));
-    raw[p + 2] = Math.max(0, Math.min(255, Math.round((b - background) * 255 / alpha)));
-    raw[p + 3] = alpha;
   }
   return raw;
 }
