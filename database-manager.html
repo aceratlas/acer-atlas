@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.91"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.91</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.92"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.91</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.91</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.92</span></div>
  </div>
 </header>
 <main class="page">
@@ -188,7 +188,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="tool-card" style="margin-top:14px;padding:14px">
    <b>Publiceren naar Acer Atlas</b>
    <p class="hint">Publiceer de geladen database. De voortgang en resultaten verschijnen hieronder.</p>
-   <div class="toolbar"><button class="primary" id="uploadGithub">Database publiceren</button></div>
+   <div class="toolbar"><button class="primary" id="uploadGithub">Database publiceren</button><button type="button" id="migrateAllPhotos">Alle bestaande foto’s naar eigen opslag overzetten</button></div><div class="hint" id="photoMigrationInfo" role="status" aria-live="polite">Migratie verplaatst bestaande externe foto-bestanden naar Acer Atlas R2. Foto’s die al op eigen opslag staan, worden overgeslagen. Bron- en creditgegevens blijven behouden.</div>
    <label class="hint" style="display:flex;align-items:center;gap:8px;margin-top:10px"><input id="uploadPhotosToCloudflare" type="checkbox" checked style="width:auto;margin:0"> Ook foto’s naar Cloudflare uploaden (alleen foto’s die in de JSON zijn ingesloten)</label>
    <p class="hint">Standaard aan: ingesloten foto’s worden tijdens publicatie naar Cloudflare geüpload. Zet het vinkje uit als je alleen de database wilt publiceren. Bestaande foto-URL’s worden niet opnieuw geüpload.</p>
    <div class="hint" id="uploadInfo" role="status" aria-live="polite">Klaar om te publiceren. Na het starten zie je hier de foto-upload, database-upload en validatie.</div>
@@ -1167,6 +1167,82 @@ $('uploadGithub').onclick=async()=>{
   $('status').textContent='Upload naar incoming geslaagd. GitHub Actions voert nu de validatie en publicatie uit.';
  }catch(e){$('uploadInfo').textContent='Upload mislukt: '+e.message;alert('Upload mislukt: '+e.message);}
  finally{btn.disabled=false;btn.textContent='Database publiceren';}
+};
+
+$('migrateAllPhotos').onclick=async()=>{
+ if(!db||!Array.isArray(db.records)){alert('Laad eerst de actuele database.');return;}
+ const photoToken=$('photoApiToken').value.trim()||localStorage.getItem('aa-photo-api-token')||sessionStorage.getItem('aa-photo-api-token')||'';
+ const githubToken=$('githubToken').value.trim()||localStorage.getItem('aa-github-token')||sessionStorage.getItem('aa-github-token')||'';
+ if(!photoToken){alert('Vul eerst de bestaande Cloudflare-fototoken in.');$('photoApiToken').focus();return;}
+ if(!githubToken){alert('Vul eerst je GitHub-token in.');$('githubToken').focus();return;}
+ const work=clone(db);
+ const items=[];
+ for(const record of work.records){
+  for(let index=0;index<(record.photos||[]).length;index++){
+   const photo=record.photos[index];
+   if(photo&&typeof photo.url==='string'&&photo.url.trim()&&!photo.url.startsWith(PHOTO_API_BASE+'/photo/'))items.push({record,photo,index});
+  }
+ }
+ if(!items.length){$('photoMigrationInfo').textContent='Alle gekoppelde foto’s staan al op de eigen Acer Atlas-opslag. Er is niets te migreren.';return;}
+ if(!confirm('Er zijn '+items.length+' fotoverwijzingen naar externe bestanden. Deze bestanden worden naar de eigen Acer Atlas R2-opslag gekopieerd. Daarna worden de databaseverwijzingen bijgewerkt en gepubliceerd. De bestaande bron- en creditgegevens blijven behouden. Doorgaan?'))return;
+ const button=$('migrateAllPhotos');button.disabled=true;button.textContent='Foto’s migreren…';
+ const status=$('photoMigrationInfo');let uploaded=0,already=0,failed=0;const failures=[];const bySource=new Map();
+ const hex=bytes=>Array.from(new Uint8Array(bytes)).map(x=>x.toString(16).padStart(2,'0')).join('');
+ const slugify=value=>String(value||'cultivar').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'cultivar';
+ const canvasBlob=async(blob,quality)=>{
+  const bitmap=await createImageBitmap(blob);let width=bitmap.width,height=bitmap.height;
+  const scale=Math.min(1,2400/Math.max(width,height));width=Math.max(1,Math.round(width*scale));height=Math.max(1,Math.round(height*scale));
+  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+  const context=canvas.getContext('2d');context.drawImage(bitmap,0,0,width,height);bitmap.close?.();
+  return await new Promise((resolve,reject)=>canvas.toBlob(result=>result?resolve(result):reject(new Error('Afbeelding kon niet naar WebP worden omgezet.')),'image/webp',quality));
+ };
+ try{
+  for(let n=0;n<items.length;n++){
+   const item=items[n],photo=item.photo,record=item.record,source=photo.url.trim();
+   try{
+    if(bySource.has(source)){photo.url=bySource.get(source);already++;continue;}
+    let blob;
+    if(source.startsWith('data:'))blob=await (await fetch(source)).blob();
+    else{
+     const response=await fetch(source,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store'});
+     if(!response.ok)throw new Error('Bronbestand gaf HTTP '+response.status);
+     blob=await response.blob();
+    }
+    if(!blob||!blob.size||!String(blob.type||'').startsWith('image/'))throw new Error('De URL leverde geen geldig afbeeldingsbestand op.');
+    let type=String(blob.type||'').split(';')[0].toLowerCase();
+    if(!['image/webp','image/jpeg','image/png'].includes(type)||blob.size>8*1024*1024){
+     blob=await canvasBlob(blob,0.88);type='image/webp';
+    }
+    if(blob.size>8*1024*1024)throw new Error('Afbeelding blijft groter dan de R2-limiet van 8 MB.');
+    const digest=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+    const hash=hex(digest).slice(0,24);
+    const ext=type==='image/jpeg'?'jpg':type==='image/png'?'png':'webp';
+    const key='cultivars/'+slugify(record.id||record.name)+'/migration-'+hash+'.'+ext;
+    const put=await fetch(PHOTO_API_BASE+'/upload/'+key,{method:'PUT',headers:{'Authorization':'Bearer '+photoToken,'Content-Type':type},body:blob});
+    const result=await put.json().catch(()=>({}));
+    if(!put.ok||!result.success)throw new Error(result.error||('R2-upload gaf HTTP '+put.status));
+    const ownUrl=PHOTO_API_BASE+'/photo/'+key;
+    photo.url=ownUrl;bySource.set(source,ownUrl);uploaded++;
+   }catch(error){failed++;failures.push((record.name||record.id||'Onbekende cultivar')+' · foto '+(item.index+1)+': '+error.message);}
+   status.textContent='Migratie bezig: '+(n+1)+' / '+items.length+' gecontroleerd · '+uploaded+' opgeslagen · '+failed+' fouten';
+  }
+  db=work;syncMeta();
+  try{await saveLocalDraft(db);}catch(ignore){}
+  if(failed){
+   status.textContent='Gedeeltelijk uitgevoerd: '+uploaded+' foto’s veilig op eigen opslag gezet; '+failed+' konden niet worden opgehaald. Database is nog NIET gepubliceerd. Herhaal de migratie na controle van de foutmeldingen.';
+   alert('Migratie gedeeltelijk uitgevoerd. Er is niets gepubliceerd.\n\n'+failures.slice(0,12).join('\n')+(failures.length>12?'\n… en '+(failures.length-12)+' overige fouten.':''));
+   return;
+  }
+  status.textContent='Alle '+items.length+' externe fotoverwijzingen zijn naar eigen R2-opslag gekopieerd. Database wordt nu gepubliceerd…';
+  $('uploadPhotosToCloudflare').checked=false;
+  await $('uploadGithub').onclick();
+  status.textContent+=' Controleer na publicatie de databaseversie en foto’s in Acer Atlas.';
+ }catch(error){
+  status.textContent='Migratie afgebroken: '+error.message+'. De online database is niet aangepast.';
+  alert('Migratie afgebroken: '+error.message);
+ }finally{
+  button.disabled=false;button.textContent='Alle bestaande foto’s naar eigen opslag overzetten';
+ }
 };
 
 $('review').onclick=()=>{if(!db)return;syncMeta();const issues=[],ids=new Set();db.records.forEach((r,i)=>{if(!r.name?.trim())issues.push(`Record ${i+1}: naam ontbreekt`);if(ids.has(r.id))issues.push(`Dubbel ID: ${r.id}`);ids.add(r.id);(r.photos||[]).forEach((p,j)=>{if(!p.url?.trim())issues.push(`${r.name}: foto ${j+1} heeft geen URL`);});});$('status').innerHTML=issues.length?`<b class="danger">Controle: ${issues.length} aandachtspunt(en)</b><br>${issues.slice(0,30).map(esc).join('<br>')}`:`<b>Controle geslaagd.</b><br>${db.records.length} cultivars · ${db.photo_count} foto’s · geen lege namen of dubbele ID’s gevonden.<br>Dit is nog geen publicatie.`;};
