@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.93"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.93</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.94"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.94</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.93</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.94</span></div>
  </div>
 </header>
 <main class="page">
@@ -209,6 +209,12 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
      <p class="hint">De manager bewaart automatisch de vijf meest recente gepubliceerde databases in GitHub. Bij iedere publicatie schuiven de back-ups één plaats op.</p>
      <div class="toolbar"><button class="primary" id="createBackup" type="button">Back-up maken</button><button id="refreshBackups" type="button">Back-ups vernieuwen</button><select id="backupSelect" aria-label="Kies een databaseback-up" style="min-width:220px;max-width:100%"><option value="">Back-ups laden…</option></select><button id="restoreBackup" type="button">Back-up herstellen en publiceren</button></div>
      <div class="hint" id="backupInfo">Back-ups worden in de GitHub-repository bewaard en zijn daardoor ook op andere apparaten beschikbaar.</div>
+     <div style="border-top:1px solid #dce4dc;margin-top:14px;padding-top:12px">
+      <b>Volledige R2-fotoback-up</b>
+      <p class="hint">Kopieert alle bestanden uit acer-atlas-photos naar de aparte bucket acer-atlas-backup. Gebruikt de bestaande Foto-API-token hierboven. De bronbestanden worden niet gewijzigd.</p>
+      <div class="toolbar"><button class="primary" id="createR2Backup" type="button">R2-fotoback-up starten</button></div>
+      <div class="hint" id="r2BackupInfo" role="status" aria-live="polite">Nog geen R2-back-up gestart.</div>
+     </div>
     </div>
   <div class="tool-card" style="margin-top:14px;padding:14px">
    <b>Beschikbare databaseback-ups</b>
@@ -260,7 +266,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.93</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.94</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -1007,6 +1013,38 @@ $('rememberPhotoApiToken').checked=!!localStorage.getItem('aa-photo-api-token');
 $('photoApiToken').addEventListener('input',()=>{const t=$('photoApiToken').value.trim();if($('rememberPhotoApiToken').checked){if(t)localStorage.setItem('aa-photo-api-token',t);else localStorage.removeItem('aa-photo-api-token');}else sessionStorage.setItem('aa-photo-api-token',t);});
 $('rememberPhotoApiToken').onchange=()=>{const t=$('photoApiToken').value.trim();if($('rememberPhotoApiToken').checked){if(t)localStorage.setItem('aa-photo-api-token',t);}else localStorage.removeItem('aa-photo-api-token');};
 $('clearPhotoApiToken').onclick=()=>{localStorage.removeItem('aa-photo-api-token');sessionStorage.removeItem('aa-photo-api-token');$('photoApiToken').value='';$('rememberPhotoApiToken').checked=false;$('uploadInfo').textContent='Cloudflare-fototoken uit deze browser verwijderd.';};
+
+// R2-bucketback-up: herhaalt de worker-batches totdat alle objecten zijn verwerkt.
+$('createR2Backup').onclick=async()=>{
+ const button=$('createR2Backup'),status=$('r2BackupInfo');
+ const photoToken=$('photoApiToken').value.trim()||localStorage.getItem('aa-photo-api-token')||sessionStorage.getItem('aa-photo-api-token')||'';
+ if(!photoToken){status.textContent='De bestaande Foto-API-token ontbreekt. Vul deze in het veld hierboven in.';$('photoApiToken').focus();return;}
+ if(!confirm('Alle bestanden uit acer-atlas-photos worden gekopieerd naar acer-atlas-backup. De bronbucket blijft ongewijzigd. Dit kan meerdere batches duren. Doorgaan?'))return;
+ button.disabled=true;button.textContent='R2-back-up bezig…';
+ let cursor=null,batches=0,processed=0,copied=0,skipped=0,bytesCopied=0;
+ const formatBytes=n=>{if(!n)return '0 B';const units=['B','KB','MB','GB','TB'];let i=0,v=n;while(v>=1024&&i<units.length-1){v/=1024;i++;}return v.toFixed(i?1:0)+' '+units[i];};
+ try{
+  if($('rememberPhotoApiToken').checked)localStorage.setItem('aa-photo-api-token',photoToken);else sessionStorage.setItem('aa-photo-api-token',photoToken);
+  do{
+   const endpoint=PHOTO_API_BASE+'/backup-r2'+(cursor?'?cursor='+encodeURIComponent(cursor):'');
+   const response=await fetch(endpoint,{method:'POST',headers:{'Authorization':'Bearer '+photoToken,'Accept':'application/json'},cache:'no-store'});
+   const result=await response.json().catch(()=>({error:'De Worker gaf geen geldige JSON terug.'}));
+   if(!response.ok||result.success!==true){
+    const detail=Array.isArray(result.errors)&&result.errors.length?result.errors.slice(0,5).map(x=>x.key+': '+x.error).join(' | '):(result.error||'HTTP '+response.status);
+    throw new Error('Batch '+(batches+1)+' niet volledig: '+detail+' Eerder gekopieerde bestanden blijven in de back-upbucket staan; start na herstel opnieuw om verder te controleren.');
+   }
+   batches++;processed+=Number(result.processed||0);copied+=Number(result.copied||0);skipped+=Number(result.skipped||0);bytesCopied+=Number(result.bytesCopied||0);
+   status.textContent='R2-back-up bezig · batch '+batches+' · '+processed+' bestanden gecontroleerd · '+copied+' gekopieerd · '+skipped+' al gelijk · '+formatBytes(bytesCopied)+' gekopieerd';
+   if(result.complete===true){cursor=null;break;}
+   if(!result.nextCursor)throw new Error('De Worker meldde dat de back-up nog niet compleet is, maar gaf geen vervolgcursor terug.');
+   cursor=result.nextCursor;
+   if(batches>100000)throw new Error('Veiligheidsstop: meer dan 100.000 batches.');
+  }while(cursor);
+  status.textContent='R2-fotoback-up voltooid · '+processed+' bestanden gecontroleerd · '+copied+' nieuw gekopieerd · '+skipped+' al gelijk · '+formatBytes(bytesCopied)+' gekopieerd naar acer-atlas-backup. De bronbucket is niet gewijzigd.';
+  alert('R2-fotoback-up voltooid. '+processed+' bestanden gecontroleerd; '+copied+' gekopieerd en '+skipped+' waren al gelijk.');
+ }catch(error){status.textContent='R2-fotoback-up gestopt: '+error.message;alert('R2-fotoback-up niet volledig afgerond: '+error.message);}
+ finally{button.disabled=false;button.textContent='R2-fotoback-up starten';}
+};
 async function uploadDataPhotosToR2(data,token){
  const photos=data.records.flatMap(record=>(record.photos||[]).map((photo,index)=>({record,photo,index})).filter(x=>typeof x.photo.url==='string'&&x.photo.url.startsWith('data:')));
  if(!photos.length)return {uploaded:0,kept:0};
