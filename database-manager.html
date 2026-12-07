@@ -223,7 +223,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
         <div><label for="batchWatermarkFile">Watermerklogo (optioneel)</label><input id="batchWatermarkFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
         <div><label for="batchTargetKB">Doelbestand (KB)</label><input id="batchTargetKB" type="number" min="40" max="500" value="120"></div>
         <div><label for="batchLogoWidth">Logobreedte (%)</label><input id="batchLogoWidth" type="number" min="5" max="80" value="50"></div>
-        <div><label for="batchOpacity">Logo-opacity (%)</label><input id="batchOpacity" type="number" min="10" max="100" value="80"></div>
+        <div><label for="batchOpacity">Logo-transparantie (%)</label><input id="batchOpacity" type="number" min="0" max="95" value="80"></div>
         <div><label for="batchMargin">Marge (%)</label><input id="batchMargin" type="number" min="0" max="10" value="2"></div>
         <div><label for="batchPosition">Positie</label><select id="batchPosition"><option value="bottom-right">Rechtsonder</option><option value="bottom-left">Linksonder</option><option value="top-right">Rechtsboven</option><option value="top-left">Linksboven</option></select></div>
         <div><label for="batchLimit">Batchgrootte</label><select id="batchLimit"><option value="10">10 foto's</option><option value="25">25 foto's</option><option value="50" selected>50 foto's</option></select></div>
@@ -1080,11 +1080,22 @@ async function batchEncode(canvas,targetBytes){
 }
 async function batchMakeWebp(sourceBlob,logoBlob,opts){
  const bitmap=await createImageBitmap(sourceBlob),canvas=document.createElement('canvas');
+ // Canvas gebruikt exact de bronafmetingen: nooit croppen, schalen of beeldverhouding wijzigen.
  canvas.width=bitmap.width;canvas.height=bitmap.height;
  const ctx=canvas.getContext('2d',{alpha:false});ctx.drawImage(bitmap,0,0);
  if(logoBlob){
-  const logo=await createImageBitmap(logoBlob),w=Math.max(1,Math.round(canvas.width*opts.logoWidth/100)),h=Math.round(logo.height*w/logo.width),pad=Math.round(canvas.width*opts.margin/100);
-  let x=pad,y=pad;if(opts.position.endsWith('right'))x=canvas.width-w-pad;if(opts.position.startsWith('bottom'))y=canvas.height-h-pad;
+  const logo=await createImageBitmap(logoBlob);
+  // Pas het logo aan zowel de beschikbare breedte als hoogte aan. Dit voorkomt
+  // dat het watermerk bij lage/liggende foto's buiten het canvas valt.
+  const pad=Math.round(Math.min(canvas.width,canvas.height)*opts.margin/100);
+  const maxW=Math.max(1,canvas.width-2*pad),maxH=Math.max(1,canvas.height-2*pad);
+  const wantedW=Math.max(1,canvas.width*opts.logoWidth/100);
+  const scale=Math.min(wantedW/logo.width,maxW/logo.width,maxH/logo.height);
+  const w=Math.max(1,Math.round(logo.width*scale)),h=Math.max(1,Math.round(logo.height*scale));
+  let x=pad,y=pad;
+  if(opts.position.endsWith('right'))x=canvas.width-w-pad;
+  if(opts.position.startsWith('bottom'))y=canvas.height-h-pad;
+  x=Math.max(0,Math.min(canvas.width-w,x));y=Math.max(0,Math.min(canvas.height-h,y));
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   const radius=Math.min(w,h)*.14;
   ctx.save();ctx.beginPath();ctx.moveTo(x+radius,y);ctx.lineTo(x+w-radius,y);ctx.quadraticCurveTo(x+w,y,x+w,y+radius);ctx.lineTo(x+w,y+h-radius);ctx.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);ctx.lineTo(x+radius,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-radius);ctx.lineTo(x,y+radius);ctx.quadraticCurveTo(x,y,x+radius,y);ctx.closePath();ctx.clip();
@@ -1113,7 +1124,7 @@ $('batchRun').onclick=async()=>{
  if(!noWatermark&&!logoFile){status.textContent='Selecteer een logo of kies alleen comprimeren.';return;}
  const items=batchMatches();if(!items.length){status.textContent='Geen nog niet verwerkte foto’s gevonden.';return;}
  const newAuthor=$('batchNewAuthor').value.trim(),size=Number($('batchLimit').value)||50;
- const opts={targetKB:batchVal('batchTargetKB',100,40,500),logoWidth:batchVal('batchLogoWidth',42,5,80),opacity:batchVal('batchOpacity',80,10,100),margin:batchVal('batchMargin',2,0,10),position:$('batchPosition').value};
+ const opts={targetKB:batchVal('batchTargetKB',100,40,500),logoWidth:batchVal('batchLogoWidth',42,5,80),opacity:100-batchVal('batchOpacity',80,0,95),margin:batchVal('batchMargin',2,0,10),position:$('batchPosition').value};
  if(!confirm(items.length+' foto’s van "'+author+'" verwerken in groepen van '+size+'? Originele bestanden blijven behouden. Databasewijzigingen worden als lokaal concept opgeslagen; publiceren doe je daarna apart.'))return;
  button.disabled=true;button.textContent='Fotobatch bezig…';let done=0,failed=[],totalBytes=0;
  try{
