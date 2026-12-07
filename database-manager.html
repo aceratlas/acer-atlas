@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.94"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.94</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.95"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.95</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.94</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.95</span></div>
  </div>
 </header>
 <main class="page">
@@ -214,6 +214,24 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
       <p class="hint">Kopieert alle bestanden uit acer-atlas-photos naar de aparte bucket acer-atlas-backup. Gebruikt de bestaande Foto-API-token hierboven. De bronbestanden worden niet gewijzigd.</p>
       <div class="toolbar"><button class="primary" id="createR2Backup" type="button">R2-fotoback-up starten</button></div>
       <div class="hint" id="r2BackupInfo" role="status" aria-live="polite">Nog geen R2-back-up gestart.</div>
+      <div style="border-top:1px solid #dce4dc;margin-top:14px;padding-top:12px">
+       <b>Algemene watermerk- en fotobatch</b>
+       <p class="hint">Selecteer foto's op exacte fotograaf/auteur. Watermerk is optioneel. Originele R2-bestanden blijven behouden; de database verwijst na verwerking naar een nieuwe WebP-kopie. Daarna publiceer je het databaseconcept via de bestaande knop.</p>
+       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+        <div><label for="batchPhotographer">Fotograaf / auteur (selectie)</label><input id="batchPhotographer" value="The Maple Nursery"></div>
+        <div><label for="batchNewAuthor">Fotograaf / auteur opslaan als (optioneel)</label><input id="batchNewAuthor" placeholder="Leeg = niet wijzigen"></div>
+        <div><label for="batchWatermarkFile">Watermerklogo (optioneel)</label><input id="batchWatermarkFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+        <div><label for="batchTargetKB">Doelbestand (KB)</label><input id="batchTargetKB" type="number" min="40" max="500" value="100"></div>
+        <div><label for="batchLogoWidth">Logobreedte (%)</label><input id="batchLogoWidth" type="number" min="5" max="80" value="42"></div>
+        <div><label for="batchOpacity">Logo-opacity (%)</label><input id="batchOpacity" type="number" min="10" max="100" value="80"></div>
+        <div><label for="batchMargin">Marge (%)</label><input id="batchMargin" type="number" min="0" max="10" value="2"></div>
+        <div><label for="batchPosition">Positie</label><select id="batchPosition"><option value="bottom-right">Rechtsonder</option><option value="bottom-left">Linksonder</option><option value="top-right">Rechtsboven</option><option value="top-left">Linksboven</option></select></div>
+        <div><label for="batchLimit">Batchgrootte</label><select id="batchLimit"><option value="10">10 foto's</option><option value="25">25 foto's</option><option value="50" selected>50 foto's</option></select></div>
+       </div>
+       <div class="toolbar" style="margin-top:10px"><label style="margin:0;font-weight:500"><input id="batchNoWatermark" type="checkbox" style="width:auto;margin-right:6px">Alleen comprimeren, geen watermerk</label><button type="button" id="batchPreview">Voorbeeld / telling</button><button type="button" class="primary" id="batchRun">Start fotobatch</button></div>
+       <div class="hint" id="batchInfo" role="status" aria-live="polite">Vul de fotograaf in. De verwerking gebruikt de bestaande Foto-API-token hierboven.</div>
+       <div id="batchPreviewArea" style="margin-top:10px"></div>
+      </div>
      </div>
     </div>
   <div class="tool-card" style="margin-top:14px;padding:14px">
@@ -266,7 +284,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.94</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.95</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -1045,6 +1063,82 @@ $('createR2Backup').onclick=async()=>{
  }catch(error){status.textContent='R2-fotoback-up gestopt: '+error.message;alert('R2-fotoback-up niet volledig afgerond: '+error.message);}
  finally{button.disabled=false;button.textContent='R2-fotoback-up starten';}
 };
+
+// Algemene fotobatch op basis van photo.author. Schrijft naar nieuwe R2-objecten;
+// de originele objecten blijven intact.
+function batchVal(id,def,min,max){const n=Number($(id).value);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):def;}
+async function batchEncode(canvas,targetBytes){
+ let best=null,bestSize=Infinity;
+ for(let q=.90;q>=.36;q-=.06){
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',q));
+  if(!blob)throw Error('WebP-encoder niet beschikbaar.');
+  if(blob.size<bestSize){best=blob;bestSize=blob.size;}
+  if(blob.size<=targetBytes)return blob;
+ }
+ return best;
+}
+async function batchMakeWebp(sourceBlob,logoBlob,opts){
+ const bitmap=await createImageBitmap(sourceBlob),canvas=document.createElement('canvas');
+ canvas.width=bitmap.width;canvas.height=bitmap.height;
+ const ctx=canvas.getContext('2d',{alpha:false});ctx.drawImage(bitmap,0,0);
+ if(logoBlob){
+  const logo=await createImageBitmap(logoBlob),w=Math.max(1,Math.round(canvas.width*opts.logoWidth/100)),h=Math.round(logo.height*w/logo.width),pad=Math.round(canvas.width*opts.margin/100);
+  let x=pad,y=pad;if(opts.position.endsWith('right'))x=canvas.width-w-pad;if(opts.position.startsWith('bottom'))y=canvas.height-h-pad;
+  ctx.save();ctx.globalAlpha=opts.opacity/100;ctx.drawImage(logo,x,y,w,h);ctx.restore();logo.close();
+ }
+ bitmap.close();return await batchEncode(canvas,opts.targetKB*1024);
+}
+function batchMatches(){
+ const author=$('batchPhotographer').value.trim().toLocaleLowerCase();
+ return (db?.records||[]).flatMap(record=>(record.photos||[]).map((photo,index)=>({record,photo,index})))
+  .filter(x=>String(x.photo.author||'').trim().toLocaleLowerCase()===author&&!String(x.photo.url||'').includes('-wm.webp'));
+}
+$('batchPreview').onclick=()=>{
+ if(!db?.records){$('batchInfo').textContent='Laad eerst de actuele database.';return;}
+ if(!$('batchPhotographer').value.trim()){$('batchInfo').textContent='Vul de exacte fotograaf/auteur in.';return;}
+ const all=batchMatches();$('batchInfo').textContent=all.length+' nog niet verwerkte foto’s gevonden voor "'+$('batchPhotographer').value.trim()+'".';
+ $('batchPreviewArea').textContent=all.slice(0,12).map(x=>x.record.name+' · '+(x.photo.season||'seizoen onbekend')).join(' | ')+(all.length>12?' | …':'');
+};
+$('batchRun').onclick=async()=>{
+ const status=$('batchInfo'),button=$('batchRun');
+ if(!db?.records){status.textContent='Laad eerst de actuele database.';return;}
+ const token=$('photoApiToken').value.trim()||localStorage.getItem('aa-photo-api-token')||sessionStorage.getItem('aa-photo-api-token')||'';
+ if(!token){status.textContent='Vul de bestaande Foto-API-token hierboven in.';$('photoApiToken').focus();return;}
+ const author=$('batchPhotographer').value.trim(),noWatermark=$('batchNoWatermark').checked,logoFile=$('batchWatermarkFile').files[0]||null;
+ if(!author){status.textContent='Vul de exacte fotograaf/auteur in.';return;}
+ if(!noWatermark&&!logoFile){status.textContent='Selecteer een logo of kies alleen comprimeren.';return;}
+ const items=batchMatches();if(!items.length){status.textContent='Geen nog niet verwerkte foto’s gevonden.';return;}
+ const newAuthor=$('batchNewAuthor').value.trim(),size=Number($('batchLimit').value)||50;
+ const opts={targetKB:batchVal('batchTargetKB',100,40,500),logoWidth:batchVal('batchLogoWidth',42,5,80),opacity:batchVal('batchOpacity',80,10,100),margin:batchVal('batchMargin',2,0,10),position:$('batchPosition').value};
+ if(!confirm(items.length+' foto’s van "'+author+'" verwerken in groepen van '+size+'? Originele bestanden blijven behouden. Databasewijzigingen worden als lokaal concept opgeslagen; publiceren doe je daarna apart.'))return;
+ button.disabled=true;button.textContent='Fotobatch bezig…';let done=0,failed=[],totalBytes=0;
+ try{
+  const logoBlob=logoFile?logoFile.slice(0,logoFile.size,logoFile.type):null;
+  for(let start=0;start<items.length;start+=size){
+   for(const item of items.slice(start,start+size)){
+    try{
+     const u=new URL(item.photo.url);if(!u.pathname.includes('/photo/'))throw Error('Geen ondersteunde R2-fotolink');
+     const key=u.pathname.split('/photo/')[1],get=await fetch(item.photo.url,{cache:'no-store'});
+     if(!get.ok)throw Error('Bronfoto niet bereikbaar: HTTP '+get.status);
+     const source=await get.blob(),webp=await batchMakeWebp(source,logoBlob,opts);
+     const newKey=key.replace(/\.[^.\/]+$/,'')+'-wm.webp';
+     const put=await fetch(PHOTO_API_BASE+'/upload/'+newKey,{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':'image/webp'},body:webp});
+     const result=await put.json().catch(()=>({}));if(!put.ok||!result.success)throw Error(result.error||'Upload mislukt HTTP '+put.status);
+     item.photo.url=PHOTO_API_BASE+'/photo/'+newKey+'?v='+Date.now();
+     if(newAuthor)item.photo.author=newAuthor;
+     item.photo.watermark_applied=!!logoBlob;item.photo.processed_at=new Date().toISOString();item.photo.processed_size_bytes=webp.size;
+     done++;totalBytes+=webp.size;
+    }catch(e){failed.push(item.record.name+': '+e.message);}
+   }
+   status.textContent='Bezig · '+done+'/'+items.length+' verwerkt · '+failed.length+' fouten · '+Math.round(totalBytes/1024)+' KB nieuwe bestanden';
+  }
+  syncMeta();await saveLocalDraft(db);
+  status.textContent='Batch afgerond: '+done+'/'+items.length+' verwerkt · '+failed.length+' fouten. Concept lokaal opgeslagen. Klik daarna op Database publiceren.'+(failed.length?' Eerste fouten: '+failed.slice(0,6).join(' | '):'');
+  alert('Fotobatch afgerond: '+done+' verwerkt, '+failed.length+' fouten. Publiceer nu het databaseconcept.');
+ }catch(e){status.textContent='Batch gestopt: '+e.message;}
+ finally{button.disabled=false;button.textContent='Start fotobatch';}
+};
+
 async function uploadDataPhotosToR2(data,token){
  const photos=data.records.flatMap(record=>(record.photos||[]).map((photo,index)=>({record,photo,index})).filter(x=>typeof x.photo.url==='string'&&x.photo.url.startsWith('data:')));
  if(!photos.length)return {uploaded:0,kept:0};
