@@ -1113,13 +1113,36 @@ export default {
           return response({success:false,error:error.message || "Ongeldige afbeeldings-URL."},400);
         }
         try {
-          let upstream = await fetch(sourceUrl.href, {
-            method:"GET",
-            headers:{"User-Agent":"AcerAtlasPhotoImporter/1.0","Accept":"image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8"},
-            redirect:"follow",
-            signal:AbortSignal.timeout(20000)
-          });
-          if (!upstream.ok) return response({success:false,error:"Bronserver gaf HTTP "+upstream.status+"."},502);
+          const validateImageUrl = value => {
+            const candidate = new URL(value);
+            const host = candidate.hostname.toLowerCase();
+            if (!["https:","http:"].includes(candidate.protocol) || candidate.username || candidate.password ||
+                host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") ||
+                host.endsWith(".internal") || host === "0.0.0.0" ||
+                /^127\\./.test(host) || /^10\\./.test(host) || /^192\\.168\\./.test(host) ||
+                /^172\\.(1[6-9]|2\\d|3[01])\\./.test(host) || host.includes(":")) {
+              throw new Error("Deze afbeeldingshost of doorverwijzing is niet toegestaan.");
+            }
+            return candidate;
+          };
+          let currentUrl = sourceUrl;
+          let upstream;
+          for (let hop=0; hop<6; hop++) {
+            upstream = await fetch(currentUrl.href, {
+              method:"GET",
+              headers:{"User-Agent":"AcerAtlasPhotoImporter/1.0","Accept":"image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8"},
+              redirect:"manual",
+              signal:AbortSignal.timeout(20000)
+            });
+            if (upstream.status >= 300 && upstream.status < 400) {
+              const location = upstream.headers.get("Location");
+              if (!location || hop === 5) return response({success:false,error:"Bronfoto heeft te veel of ongeldige doorverwijzingen."},502);
+              currentUrl = validateImageUrl(new URL(location,currentUrl).href);
+              continue;
+            }
+            break;
+          }
+          if (!upstream || !upstream.ok) return response({success:false,error:"Bronserver gaf HTTP "+(upstream?.status || 502)+"."},502);
           const contentType = (upstream.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
           if (!["image/jpeg","image/png","image/webp","image/avif","image/gif"].includes(contentType)) {
             return response({success:false,error:"Bron-URL leverde geen ondersteund afbeeldingsbestand op ("+(contentType || "onbekend type")+")."},415);
