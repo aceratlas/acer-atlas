@@ -1,9 +1,9 @@
-/* Acer Atlas v10.8.90 — network-first validated database cache */
-const CACHE = 'acer-atlas-pwa-v10.8.90';
-const DATABASE_KEY = './cultivar-database.json?v=10.8.68';
+/* Acer Atlas v10.8.95 — network-first validated database cache */
+const CACHE = 'acer-atlas-pwa-v10.8.95';
+const DATABASE_KEY = './cultivar-database.json?v=10.8.95';
 const APP_FILES = [
   './', './index.html', './community-preview.html', './acer-pot-detailed.webp', './acer-ground-detailed.webp', './manifest.webmanifest', './icon.svg',
-  './apple-touch-icon.png', './acer-maple-leaf.png', './acer-atlas-logo.webp', './acer-atlas-photo-placeholder.webp', './database-manager.html?v=0.4.86'
+  './apple-touch-icon.png', './acer-maple-leaf.png', './acer-atlas-logo.webp', './acer-atlas-photo-placeholder.webp', './database-manager.html?v=0.4.93'
 ];
 
 // A database is cacheable only when it parses and its complete record count matches.
@@ -43,7 +43,12 @@ self.addEventListener('install', event => {
       for (const key of existingKeys) {
         if (key === CACHE || !key.startsWith('acer-atlas-')) continue;
         const oldCache = await caches.open(key);
-        const candidate = await oldCache.match(DATABASE_KEY) || await oldCache.match('./cultivar-database.json');
+        let candidate = await oldCache.match(DATABASE_KEY) || await oldCache.match('./cultivar-database.json');
+        if (!candidate) {
+          const oldRequests = await oldCache.keys();
+          const databaseRequest = oldRequests.find(request => new URL(request.url).pathname.endsWith('/cultivar-database.json'));
+          if (databaseRequest) candidate = await oldCache.match(databaseRequest);
+        }
         if (await isCompleteDatabase(candidate)) {
           retainedDatabase = candidate;
           await cache.put(DATABASE_KEY, candidate.clone());
