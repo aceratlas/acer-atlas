@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#234b36">
+<title>Acer Atlas Community</title>
+<style>
+:root{--forest:#234b36;--leaf:#496b58;--sage:#e5ede5;--cream:#f7f7f1;--ink:#24352b;--muted:#68776c;--line:#dce4da;--danger:#9c4137}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(900px,calc(100% - 28px));margin:auto}
+header{background:var(--forest);color:#fff;padding:19px 0 23px}.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:.04em}.brand small{display:block;font-weight:450;letter-spacing:0;color:#dbe7dc;font-size:12px}.headlinks{display:flex;gap:8px;align-items:center}.headlinks a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:10px;padding:7px 10px;font-size:12px}.headlinks button{color:#fff;background:transparent;border:1px solid #ffffff55;border-radius:10px;padding:7px 10px;font-size:12px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:24px 0 5px}header p{margin:0;color:#e0e9e1;font-size:13px}
+main{padding:22px 0 55px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:15px}.panel h2{margin:0 0 6px;font-size:20px}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+.notice{padding:14px;border-radius:12px;background:#fff8e9;border:1px solid #eadbb6;color:#70571f;margin-bottom:15px}.notice strong{display:block;margin-bottom:3px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink)}textarea{min-height:84px;resize:vertical}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}
+.btn{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#fff;color:var(--forest);font-weight:700}.btn.primary{background:var(--forest);border-color:var(--forest);color:#fff}.btn:disabled{opacity:.55;cursor:not-allowed}
+.status{font-size:13px;margin-top:10px;min-height:20px}.status.error{color:var(--danger)}.status.ok{color:#28623c}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.member{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;background:#fff;color:var(--ink);min-width:0}.member strong{display:block;overflow-wrap:anywhere}.member small{display:block;color:var(--muted);margin-top:3px}
+.profilehead{display:flex;gap:13px;align-items:center;margin-bottom:14px}.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--sage);color:var(--forest);font-size:22px;font-weight:800;flex:none}.profilehead h2{margin:0}.profilebio{white-space:pre-wrap;overflow-wrap:anywhere}
+.footer{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:13px;margin-top:24px}
+@media(min-width:650px){.results{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:390px){.headlinks a,.headlinks button{padding:6px 7px;font-size:11px}.row{align-items:stretch;flex-direction:column}.row .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="headrow"><div class="brand">ACER ATLAS<small>Community · besloten voor leden</small></div><div class="headlinks"><a href="./index.html">Terug naar Acer Atlas</a><button id="logout" type="button" class="hidden">Uitloggen</button></div></div>
+ <h1>Community</h1><p>Ontmoet andere liefhebbers van Japanse esdoorns.</p>
+</div></header>
+<main class="wrap">
+ <section id="signedOut" class="panel hidden"><h2>Inloggen vereist</h2><p class="muted">De Acer Atlas Community is alleen toegankelijk voor leden met een bevestigd account. Log eerst in via Acer Atlas en open daarna de community opnieuw.</p><a class="btn primary" href="./index.html">Naar Acer Atlas en inloggen</a><p id="authStatus" class="status"></p></section>
+ <section id="profileSetup" class="panel hidden">
+  <h2>Maak je communityprofiel</h2><p class="muted">Kies een gebruikersnaam waarmee andere leden je kunnen vinden. Je e-mailadres en echte naam worden niet getoond.</p>
+  <form id="profileForm">
+   <label for="username">Gebruikersnaam</label><input id="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9._-]{3,20}" autocomplete="nickname" required placeholder="Bijvoorbeeld MapleFan">
+   <p class="muted">3–20 tekens: letters, cijfers, punt, streepje of underscore. De gebruikersnaam kan na registratie niet worden gewijzigd.</p>
+   <label for="bio">Korte introductie (optioneel)</label><textarea id="bio" maxlength="240" placeholder="Vertel iets over je interesse in Japanse esdoorns…"></textarea>
+   <button class="btn primary" id="createProfile" type="submit">Profiel aanmaken</button><p id="profileStatus" class="status" role="status"></p>
+  </form>
+ </section>
+ <div id="communityApp" class="hidden">
+  <section class="panel">
+   <div class="row" style="justify-content:space-between">
+    <div><h2>Leden zoeken</h2><p class="muted">Zoek communityleden op gebruikersnaam.</p></div>
+    <button class="btn" id="myProfile" type="button">Mijn profiel</button>
+   </div>
+   <form id="searchForm"><label for="searchInput">Gebruikersnaam</label><div class="row"><input id="searchInput" maxlength="20" placeholder="Begin met een gebruikersnaam…"><button class="btn primary" type="submit">Zoeken</button></div></form>
+   <p id="searchStatus" class="status" role="status"></p><div id="memberResults" class="results"></div>
+  </section>
+  <section id="profileView" class="panel hidden">
+   <div class="row" style="justify-content:space-between"><span class="muted">Ledenprofiel</span><button class="btn" id="backToMembers" type="button">Terug naar leden</button></div>
+   <div id="profileContent"></div>
+  </section>
+  <section id="editProfile" class="panel hidden">
+   <h2>Mijn profiel aanpassen</h2><p class="muted">Je gebruikersnaam blijft vast. Je introductie kun je altijd aanpassen.</p>
+   <label for="editBio">Korte introductie</label><textarea id="editBio" maxlength="240"></textarea>
+   <button class="btn primary" id="saveBio" type="button">Introductie opslaan</button><p id="editStatus" class="status" role="status"></p>
+  </section>
+ </div>
+ <div class="footer">Acer Atlas Community · Alleen zichtbaar voor ingelogde leden. E-mailadressen en accountgegevens worden niet in ledenprofielen gepubliceerd.</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyA7rngg93Gt37SeTMnad6NyKvxtTB934as",authDomain:"acer-atlas.firebaseapp.com",projectId:"acer-atlas",storageBucket:"acer-atlas.firebasestorage.app",messagingSenderId:"236357012316",appId:"1:236357012316:web:0e67b44a2a6df01e34cf99"};
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+const $=id=>document.getElementById(id);
+let currentUser=null,currentProfile=null;
+const show=(id,on=true)=>$(id).classList.toggle("hidden",!on);
+const status=(id,message,error=false)=>{const el=$(id);el.textContent=message;el.className="status"+(error?" error":"")};
+const safeText=(value)=>String(value||"").trim();
+function showMemberProfile(profile){$("profileContent").replaceChildren();const head=document.createElement("div");head.className="profilehead";const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=(profile.username||"?").slice(0,1).toUpperCase();const details=document.createElement("div");const title=document.createElement("h2");title.textContent=profile.username;const sub=document.createElement("p");sub.className="muted";sub.textContent="Acer Atlas Communitylid";details.append(title,sub);head.append(avatar,details);const bio=document.createElement("p");bio.className="profilebio";bio.textContent=profile.bio||"Dit lid heeft nog geen introductie toegevoegd."; $("profileContent").append(head,bio);show("profileView");show("editProfile",false);}
+function renderMembers(docs){const host=$("memberResults");host.replaceChildren();if(!docs.length){status("searchStatus","Geen leden gevonden.");return;}status("searchStatus",docs.length+" leden gevonden.");for(const doc of docs){const data=doc.data();const button=document.createElement("button");button.type="button";button.className="member";const name=document.createElement("strong");name.textContent=data.username||"Acer Atlas-lid";const bio=document.createElement("small");bio.textContent=data.bio||"Communitylid";button.append(name,bio);button.addEventListener("click",()=>showMemberProfile(data));host.append(button);}}
+async function loadMembers(prefix=""){status("searchStatus","Leden laden…");$("memberResults").replaceChildren();try{let query=db.collection("communityProfiles").orderBy("usernameLower");const term=prefix.toLowerCase().trim();if(term)query=query.startAt(term).endAt(term+"\uf8ff");const snap=await query.limit(30).get();renderMembers(snap.docs);}catch(error){console.error(error);status("searchStatus","Leden konden niet worden geladen. Controleer of de community-Firestore-regels zijn gepubliceerd.",true);}}
+async function initializeMember(user){currentUser=user;show("signedOut",false);show("profileSetup",false);show("communityApp",false);show("logout",true);try{const snap=await db.collection("communityProfiles").doc(user.uid).get();if(snap.exists){currentProfile=snap.data();show("communityApp");$("editBio").value=currentProfile.bio||"";await loadMembers();}else{currentProfile=null;show("profileSetup");}}catch(error){console.error(error);show("communityApp");status("searchStatus","Je profiel kon niet worden geladen. Controleer de Firestore-regels.",true);}}
+auth.onAuthStateChanged(async user=>{if(!user||!user.emailVerified){currentUser=null;currentProfile=null;show("signedOut");show("profileSetup",false);show("communityApp",false);show("logout",false);return;}await initializeMember(user);});
+$("profileForm").addEventListener("submit",async event=>{event.preventDefault();if(!currentUser)return;const username=safeText($("username").value),usernameLower=username.toLowerCase(),bio=safeText($("bio").value);if(!/^[A-Za-z0-9._-]{3,20}$/.test(username)){status("profileStatus","Gebruik 3–20 letters, cijfers, punten, streepjes of underscores.",true);return;}const button=$("createProfile");button.disabled=true;status("profileStatus","Profiel wordt aangemaakt…");try{const batch=db.batch(),usernameRef=db.collection("communityUsernames").doc(usernameLower),profileRef=db.collection("communityProfiles").doc(currentUser.uid);batch.create(usernameRef,{uid:currentUser.uid,username,createdAt:firebase.firestore.FieldValue.serverTimestamp()});batch.create(profileRef,{username,usernameLower,bio,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await batch.commit();currentProfile={username,usernameLower,bio};show("profileSetup",false);show("communityApp");$("editBio").value=bio;await loadMembers();showMemberProfile(currentProfile);status("editStatus","Je profiel is aangemaakt.");}catch(error){console.error(error);const msg=error.code==="permission-denied"?"De profielregels zijn nog niet actief. Probeer het opnieuw nadat de Firestore-regels zijn gepubliceerd.":(error.code==="already-exists"?"Deze gebruikersnaam is al in gebruik. Kies een andere.":"Profiel aanmaken is mislukt. Controleer je verbinding en probeer opnieuw.");status("profileStatus",msg,true);}finally{button.disabled=false;}});
+$("searchForm").addEventListener("submit",event=>{event.preventDefault();show("profileView",false);loadMembers($("searchInput").value);});
+$("myProfile").addEventListener("click",()=>{if(currentProfile)showMemberProfile(currentProfile);});
+$("backToMembers").addEventListener("click",()=>show("profileView",false));
+$("saveBio").addEventListener("click",async()=>{if(!currentUser||!currentProfile)return;const bio=safeText($("editBio").value);const button=$("saveBio");button.disabled=true;status("editStatus","Opslaan…");try{await db.collection("communityProfiles").doc(currentUser.uid).update({bio,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});currentProfile.bio=bio;status("editStatus","Introductie opgeslagen.");}catch(error){console.error(error);status("editStatus","Opslaan mislukt. Controleer de Firestore-regels.",true);}finally{button.disabled=false;}});
+$("logout").addEventListener("click",()=>auth.signOut().then(()=>location.href="./index.html"));
+</script>
+</body></html>
