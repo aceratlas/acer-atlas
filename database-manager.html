@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.8"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.8</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.9"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.9</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -124,7 +124,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.8</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.9</span></div>
  </div>
 </header>
 <main class="page">
@@ -308,7 +308,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.8</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.9</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -1637,10 +1637,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
  const has=(el,id)=>el.id===id||!!el.querySelector('#'+id);
  original.forEach(el=>{
   let group='database';
-  if(['cultivarAiKey','githubToken','photoApiToken','createBackup','createR2Backup','batchRun'].some(id=>has(el,id)))group='settings';
+  if(['cultivarAiKey','githubToken','photoApiToken','createBackup','createR2Backup'].some(id=>has(el,id)))group='settings';
   panels[group].append(el);
  });
- root.append(nav,panels.database,panels.settings);
+ const batchHeading=[...root.querySelectorAll('b')].find(el=>el.textContent.trim()==='Algemene watermerk- en fotobatch');
+ if(batchHeading){
+  let batchBlock=batchHeading.parentElement;
+  while(batchBlock&&batchBlock!==root&&!((batchBlock.getAttribute('style')||'').includes('border-top')))batchBlock=batchBlock.parentElement;
+  if(batchBlock&&batchBlock!==root){batchBlock.classList.add('tool-card');batchBlock.style.cssText='padding:16px;margin:0 0 14px;border:1px solid #dce4dc;border-radius:16px';panels.photos.append(batchBlock);}
+ }
+ root.append(nav,panels.database,panels.photos,panels.settings);
  })();
 </script>
 <style id="database-action-layout-style">
