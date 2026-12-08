@@ -1,0 +1,54 @@
+ACER ATLAS – CLOUDFLARE WORKER VERVANGEN
+==========================================
+
+WELKE WORKER?
+Vervang de bestaande Cloudflare Worker met de naam:
+
+  acer-cultivar
+
+De Worker hoort bij deze URL:
+
+  https://acer-cultivar.aceratlas-maple-6e9.workers.dev
+
+WELK BESTAND GEBRUIKEN?
+Gebruik het volledige bestand uit deze repository:
+
+  cloudflare/acer-cultivar-worker-v0.8.3.js
+
+GitHub:
+https://github.com/aceratlas/acer-atlas/blob/main/cloudflare/acer-cultivar-worker-v0.8.3.js
+
+STAPPEN IN CLOUDFLARE
+1. Log in bij Cloudflare.
+2. Open Workers & Pages.
+3. Open de bestaande Worker 'acer-cultivar'.
+4. Open de code-editor (Edit code).
+5. Vervang de volledige bestaande Worker-code door de volledige inhoud van
+   acer-cultivar-worker-v0.8.3.js. Voeg de code niet onder de oude code toe.
+6. Sla op en kies Deploy.
+
+BELANGRIJK – BESTAANDE INSTELLINGEN BEHOUDEN
+- Vervang alleen de Worker-code.
+- Verwijder of wijzig geen bestaande bindings, secrets, variabelen of routes.
+- De R2-bucketbinding ATLAS_R2 moet behouden blijven.
+- Behoud alle bestaande Firebase-authenticatie-instellingen en eventuele
+  overige configuratie.
+- Maak geen nieuwe Worker aan: werk de bestaande 'acer-cultivar' bij, zodat
+  de bestaande URL gelijk blijft.
+
+WAAROM DEZE UPDATE?
+Worker v0.8.3 bevat de serverroutes voor Community-foto's:
+- statuscontrole via /community/status
+- foto's opslaan in R2
+- foto's ophalen uit R2
+- eigen foto's verwijderen uit R2
+
+NA HET DEPLOYEN
+Open Acer Atlas opnieuw en controleer de Community-fotofunctie.
+De app controleert de Worker-status. Foto-upload blijft geblokkeerd zolang
+de Worker niet de verwachte Community-fotofuncties meldt.
+
+LET OP
+De broncode staat in GitHub, maar deze instructie bevestigt niet dat de
+Worker al in Cloudflare is uitgerold. Dat gebeurt pas nadat je hierboven
+op Deploy hebt geklikt.
