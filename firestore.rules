@@ -95,7 +95,37 @@ service cloud.firestore {
         && request.resource.data.username.size() >= 3
         && request.resource.data.username.size() <= 20
         && request.resource.data.storageId is string
-        && request.resource.data.storageId.matches('^[A-Za-z0-9_-]{1,100}
+        && request.resource.data.storageId.matches('^[A-Za-z0-9_-]+$')
+        && request.resource.data.cultivarName is string
+        && request.resource.data.cultivarName.size() <= 120
+        && request.resource.data.season in ['spring','summer','autumn','winter','unknown']
+        && request.resource.data.caption is string
+        && request.resource.data.caption.size() <= 300
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.storageId == resource.data.storageId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['username','cultivarId','cultivarName','season','photoYear','caption','updatedAt'])
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+      match /likes/{likerUid} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null
+          && request.auth.uid == likerUid
+          && get(/databases/$(database)/documents/communityPhotos/$(photoId)).data.ownerUid != request.auth.uid
+          && request.resource.data.keys().hasOnly(['uid','createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt is timestamp;
+        allow delete: if request.auth != null
+          && (request.auth.uid == likerUid
+            || get(/databases/$(database)/documents/communityPhotos/$(photoId)).data.ownerUid == request.auth.uid);
+        allow update: if false;
+      }
+    }
+
+    match /users/{userId} {
       // Users can read their own profile; the designated admin can read profiles
       // to manage Plus-interest requests. The admin cannot change plans here.
       allow read: if request.auth != null
