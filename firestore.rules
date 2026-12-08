@@ -34,11 +34,19 @@ service cloud.firestore {
         && request.resource.data.username.size() >= 3
         && request.resource.data.username.size() <= 20
         && request.resource.data.usernameLower is string
-        && request.resource.data.usernameLower.matches('^[a-z0-9._-]{3,20}
+        && request.resource.data.usernameLower.matches('^[a-z0-9._-]{3,20}$')
+        && request.resource.data.usernameLower == request.resource.data.username.lower()
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 240
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt is timestamp
+        && existsAfter(/databases/$(database)/documents/communityUsernames/$(request.resource.data.usernameLower))
+        && getAfter(/databases/$(database)/documents/communityUsernames/$(request.resource.data.usernameLower)).data.uid == userId
+        && getAfter(/databases/$(database)/documents/communityUsernames/$(request.resource.data.usernameLower)).data.username == request.resource.data.username;
       allow delete: if request.auth != null && request.auth.uid == userId;
     }
 
-    // Usernames are reserved once and are immutable to prevent impersonation.
+    // Usernames are reserved uniquely; only their owner can release a reservation.
     match /communityUsernames/{usernameLower} {
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(['uid', 'username', 'createdAt'])
