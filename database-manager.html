@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.9"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.9</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.10"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.10</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -124,7 +124,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.9</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.10</span></div>
  </div>
 </header>
 <main class="page">
@@ -233,6 +233,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
         <div><label for="batchLogoWidth">Logobreedte (%)</label><input id="batchLogoWidth" type="number" min="5" max="80" value="50"></div>
         <div><label for="batchOpacity">Watermerk-dekking (%)</label><input id="batchOpacity" type="number" min="10" max="100" value="80"></div>
         <div><label for="batchMargin">Marge (%)</label><input id="batchMargin" type="number" min="0" max="10" value="2"></div>
+        <div><label for="batchCornerStyle">Hoeken watermerklogo</label><select id="batchCornerStyle"><option value="rounded" selected>Afgeronde hoeken</option><option value="square">Rechte hoeken</option></select></div>
         <div><label for="batchPosition">Positie</label><select id="batchPosition"><option value="bottom-right">Rechtsonder</option><option value="bottom-center">Middenonder</option><option value="bottom-left">Linksonder</option><option value="top-right">Rechtsboven</option><option value="top-left">Linksboven</option></select></div>
         <div><label for="batchLimit">Batchgrootte</label><select id="batchLimit"><option value="10">10 foto's</option><option value="25">25 foto's</option><option value="50" selected>50 foto's</option></select></div>
        </div>
@@ -308,7 +309,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.9</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.10</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -1122,8 +1123,10 @@ async function batchMakeWebp(sourceBlob,logoBlob,opts){
   if(opts.position.startsWith('bottom'))y=canvas.height-h-pad;
   x=Math.max(0,Math.min(canvas.width-w,x));y=Math.max(0,Math.min(canvas.height-h,y));
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-  const radius=Math.min(w,h)*.14;
-  ctx.save();ctx.beginPath();ctx.moveTo(x+radius,y);ctx.lineTo(x+w-radius,y);ctx.quadraticCurveTo(x+w,y,x+w,y+radius);ctx.lineTo(x+w,y+h-radius);ctx.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);ctx.lineTo(x+radius,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-radius);ctx.lineTo(x,y+radius);ctx.quadraticCurveTo(x,y,x+radius,y);ctx.closePath();ctx.clip();
+  ctx.save();ctx.beginPath();
+  if(opts.rounded){const radius=Math.min(w,h)*.14;ctx.moveTo(x+radius,y);ctx.lineTo(x+w-radius,y);ctx.quadraticCurveTo(x+w,y,x+w,y+radius);ctx.lineTo(x+w,y+h-radius);ctx.quadraticCurveTo(x+w,y+h,x+w-radius,y+h);ctx.lineTo(x+radius,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-radius);ctx.lineTo(x,y+radius);ctx.quadraticCurveTo(x,y,x+radius,y);}
+  else ctx.rect(x,y,w,h);
+  ctx.closePath();ctx.clip();
   ctx.globalAlpha=opts.opacity/100;ctx.drawImage(logo,x,y,w,h);ctx.restore();logo.close();
  }
  bitmap.close();return await batchEncode(canvas,opts.targetKB*1024);
@@ -1149,7 +1152,7 @@ $('batchRun').onclick=async()=>{
  if(!noWatermark&&!logoFile){status.textContent='Selecteer een logo of kies alleen comprimeren.';return;}
  const items=batchMatches();if(!items.length){status.textContent='Geen nog niet verwerkte foto’s gevonden.';return;}
  const newAuthor=$('batchNewAuthor').value.trim(),size=Number($('batchLimit').value)||50;
- const opts={targetKB:batchVal('batchTargetKB',100,40,500),logoWidth:batchVal('batchLogoWidth',42,5,80),opacity:batchVal('batchOpacity',80,10,100),margin:batchVal('batchMargin',2,0,10),position:$('batchPosition').value};
+ const opts={targetKB:batchVal('batchTargetKB',100,40,500),logoWidth:batchVal('batchLogoWidth',42,5,80),opacity:batchVal('batchOpacity',80,10,100),margin:batchVal('batchMargin',2,0,10),position:$('batchPosition').value,rounded:$('batchCornerStyle').value!=='square'};
  if(!confirm(items.length+' foto’s van "'+author+'" verwerken in groepen van '+size+'? Originele bestanden blijven behouden. Databasewijzigingen worden als lokaal concept opgeslagen; publiceren doe je daarna apart.'))return;
  button.disabled=true;button.textContent='Fotobatch bezig…';let done=0,failed=[],totalBytes=0;
  try{
