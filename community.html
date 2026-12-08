@@ -34,7 +34,7 @@ label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}input,texta
   <h2>Maak je communityprofiel</h2><p class="muted">Kies een gebruikersnaam waarmee andere leden je kunnen vinden. Je e-mailadres en echte naam worden niet getoond.</p>
   <form id="profileForm">
    <label for="username">Gebruikersnaam</label><input id="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9._-]{3,20}" autocomplete="nickname" required placeholder="Bijvoorbeeld MapleFan">
-   <p class="muted">3–20 tekens: letters, cijfers, punt, streepje of underscore. Je kunt je gebruikersnaam later aanpassen zolang de nieuwe naam nog vrij is.</p>
+   <p class="muted">3–20 tekens. <strong>Spaties zijn niet toegestaan.</strong> Gebruik alleen letters, cijfers, punten, streepjes of underscores. Je kunt je gebruikersnaam later aanpassen zolang de nieuwe naam nog vrij is.</p>
    <label for="bio">Korte introductie (optioneel)</label><textarea id="bio" maxlength="240" placeholder="Vertel iets over je interesse in Japanse esdoorns…"></textarea>
    <button class="btn primary" id="createProfile" type="submit">Profiel aanmaken</button><p id="profileStatus" class="status" role="status"></p>
   </form>
@@ -50,11 +50,11 @@ label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}input,texta
   </section>
   <section id="profileView" class="panel hidden">
    <div class="row" style="justify-content:space-between"><span class="muted">Ledenprofiel</span><div class="row"><button class="btn hidden" id="editMyProfile" type="button">Profiel aanpassen</button><button class="btn" id="backToMembers" type="button">Terug naar leden</button></div></div>
-   <div id="profileContent"></div>
+   <div id="profileContent"></div><div id="sharedCollection" class="hidden"></div><section id="shareControls" class="panel hidden" style="margin-top:16px"><h2>Mijn collectie delen</h2><p class="muted">Deel je collectie met andere ingelogde Acer Atlas-leden. Je privénotities, aankoopdetails en e-mailadres worden niet gedeeld.</p><label for="shareMode">Wat wil je delen?</label><select id="shareMode"><option value="all">Mijn volledige collectie</option><option value="top5">Mijn top 5 (favorieten eerst)</option></select><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="shareEnabled" type="checkbox" style="width:auto"> Mijn collectie zichtbaar maken voor communityleden</label><button class="btn primary" id="saveShare" type="button">Delen opslaan</button><p id="shareStatus" class="status" role="status"></p></section>
   </section>
   <section id="editProfile" class="panel hidden">
    <div class="row" style="justify-content:space-between"><h2>Mijn profiel aanpassen</h2><button class="btn" id="cancelEditProfile" type="button">Annuleren</button></div><p class="muted">Je kunt je gebruikersnaam en introductie aanpassen.</p>
-   <label for="editUsername">Gebruikersnaam</label><input id="editUsername" minlength="3" maxlength="20" pattern="[A-Za-z0-9._-]{3,20}" autocomplete="nickname" required>
+   <label for="editUsername">Gebruikersnaam</label><input id="editUsername" minlength="3" maxlength="20" pattern="[A-Za-z0-9._-]{3,20}" autocomplete="nickname" required><p class="muted">Spaties zijn niet toegestaan. Alleen letters, cijfers, punten, streepjes en underscores (3–20 tekens).</p>
    <label for="editBio">Korte introductie</label><textarea id="editBio" maxlength="240"></textarea>
    <button class="btn primary" id="saveBio" type="button">Profiel opslaan</button><p id="editStatus" class="status" role="status"></p>
   </section>
@@ -73,8 +73,59 @@ let currentUser=null,currentProfile=null;
 const show=(id,on=true)=>$(id).classList.toggle("hidden",!on);
 const status=(id,message,error=false)=>{const el=$(id);el.textContent=message;el.className="status"+(error?" error":"")};
 const safeText=(value)=>String(value||"").trim();
-function showMemberProfile(profile){$("profileContent").replaceChildren();$("editMyProfile").classList.toggle("hidden",!currentUser||profile.usernameLower!==currentProfile?.usernameLower);const head=document.createElement("div");head.className="profilehead";const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=(profile.username||"?").slice(0,1).toUpperCase();const details=document.createElement("div");const title=document.createElement("h2");title.textContent=profile.username;const sub=document.createElement("p");sub.className="muted";sub.textContent="Acer Atlas Communitylid";details.append(title,sub);head.append(avatar,details);const bio=document.createElement("p");bio.className="profilebio";bio.textContent=profile.bio||"Dit lid heeft nog geen introductie toegevoegd."; $("profileContent").append(head,bio);show("profileView");show("editProfile",false);}
+async function showMemberProfile(profile){$("profileContent").replaceChildren();$("sharedCollection").replaceChildren();show("sharedCollection",false);const isOwn=!!currentUser&&profile.usernameLower===currentProfile?.usernameLower;$("editMyProfile").classList.toggle("hidden",!isOwn);show("shareControls",isOwn);const head=document.createElement("div");head.className="profilehead";const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=(profile.username||"?").slice(0,1).toUpperCase();const details=document.createElement("div");const title=document.createElement("h2");title.textContent=profile.username;const sub=document.createElement("p");sub.className="muted";sub.textContent="Acer Atlas Communitylid";details.append(title,sub);head.append(avatar,details);const bio=document.createElement("p");bio.className="profilebio";bio.textContent=profile.bio||"Dit lid heeft nog geen introductie toegevoegd."; $("profileContent").append(head,bio);show("profileView");show("editProfile",false);if(isOwn){$("shareMode").value="all";$("shareEnabled").checked=false;status("shareStatus","");try{const shareSnap=await db.collection("communityShares").doc(currentUser.uid).get();if(shareSnap.exists){const share=shareSnap.data();$("shareEnabled").checked=share.enabled===true;$("shareMode").value=share.mode==="top5"?"top5":"all";}}catch(error){console.warn("Community share settings could not be loaded",error);status("shareStatus","Deelinstellingen konden niet worden geladen.",true);}}else{await renderSharedCollection(profile);}}
 function renderMembers(docs){const host=$("memberResults");host.replaceChildren();if(!docs.length){status("searchStatus","Geen leden gevonden.");return;}status("searchStatus",docs.length+" leden gevonden.");for(const doc of docs){const data=doc.data();const button=document.createElement("button");button.type="button";button.className="member";const name=document.createElement("strong");name.textContent=data.username||"Acer Atlas-lid";const bio=document.createElement("small");bio.textContent=data.bio||"Communitylid";button.append(name,bio);button.addEventListener("click",()=>showMemberProfile(data));host.append(button);}}
+
+function communityEsc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function renderSharedCollection(profile){
+ const host=$("sharedCollection");host.replaceChildren();
+ try{
+  const snap=await db.collection("communityShares").doc(profile.uid).get();
+  if(!snap.exists||snap.data().enabled!==true)return;
+  const share=snap.data(),items=Array.isArray(share.items)?share.items:[];
+  const section=document.createElement("section");section.className="panel";
+  const title=document.createElement("h2");title.textContent=share.mode==="top5"?"Mijn top 5":"Gedeelde collectie";
+  const intro=document.createElement("p");intro.className="muted";intro.textContent=items.length+" cultivars gedeeld door "+(profile.username||"dit lid")+".";
+  const switchRow=document.createElement("div");switchRow.className="row";switchRow.style.justifyContent="flex-end";
+  const listBtn=document.createElement("button");listBtn.className="btn";listBtn.type="button";listBtn.textContent="☰ Lijst";
+  const gridBtn=document.createElement("button");gridBtn.className="btn";gridBtn.type="button";gridBtn.textContent="▦ Tegels";
+  const grid=document.createElement("div");grid.className="results";
+  function draw(layout){grid.style.gridTemplateColumns=layout==="list"?"1fr":"repeat(2,minmax(0,1fr))";grid.replaceChildren();for(const item of items){const card=document.createElement("article");card.className="member";const name=document.createElement("strong");name.textContent=item.name||"Acer";const details=document.createElement("small");details.textContent=[item.species,item.purchaseYear?"Aankoop "+item.purchaseYear:"",item.quantity>1?"Aantal "+item.quantity:"",item.favorite?"★ Favoriet":""].filter(Boolean).join(" · ")||"Japanse esdoorn";card.append(name,details);grid.append(card);}}
+  listBtn.addEventListener("click",()=>draw("list"));gridBtn.addEventListener("click",()=>draw("grid"));
+  switchRow.append(listBtn,gridBtn);section.append(title,intro,switchRow,grid);host.append(section);draw("grid");show("sharedCollection");
+ }catch(error){console.warn("Shared collection unavailable",error);}
+}
+async function saveCommunityShare(){
+ if(!currentUser||!currentProfile)return;
+ const button=$("saveShare");button.disabled=true;status("shareStatus","Je collectie wordt opgehaald en klaargezet…");
+ try{
+  const token=await currentUser.getIdToken();
+  const response=await fetch("https://acer-cultivar.aceratlas-maple-6e9.workers.dev/account/data/collection",{headers:{Authorization:"Bearer "+token}});
+  const remote=await response.json();
+  if(!response.ok||remote.success!==true||remote.exists!==true||!Array.isArray(remote.data))throw new Error(remote.error||"De online collectie kon niet worden opgehaald.");
+  const clean=remote.data.map(plant=>({
+   id:String(plant.id||plant.cultivarId||""),
+   name:String(plant.name||plant.cultivarName||plant.cultivar||"").slice(0,120),
+   species:String(plant.species||plant.latin||"").slice(0,120),
+   purchaseYear:String(plant.purchaseYear||plant.year||"").slice(0,12),
+   quantity:Math.max(1,Math.min(999,Number.parseInt(plant.quantity??1,10)||1)),
+   favorite:plant.favorite===true,
+   addedAt:String(plant.addedAt||plant.createdAt||"").slice(0,32)
+  })).filter(item=>item.name);
+  const mode=$("shareMode").value;
+  let items=clean;
+  if(mode==="top5")items=clean.slice().sort((a,b)=>(Number(b.favorite)-Number(a.favorite))||String(b.addedAt).localeCompare(String(a.addedAt))).slice(0,5);
+  const enabled=$("shareEnabled").checked;
+  await db.collection("communityShares").doc(currentUser.uid).set({
+   uid:currentUser.uid,username:currentProfile.username,enabled,mode,
+   itemCount:enabled?items.length:0,items:enabled?items.slice(0,150):[],
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  status("shareStatus",enabled?(items.length+" cultivars gedeeld met communityleden."):"Je collectie wordt niet meer gedeeld.");
+ }catch(error){console.error(error);status("shareStatus","Delen is niet gelukt: "+(error.message||"onbekende fout"),true);}
+ finally{button.disabled=false;}
+}
+
 async function loadMembers(prefix=""){status("searchStatus","Leden laden…");$("memberResults").replaceChildren();try{let query=db.collection("communityProfiles").orderBy("usernameLower");const term=prefix.toLowerCase().trim();if(term)query=query.startAt(term).endAt(term+"\uf8ff");const snap=await query.limit(30).get();renderMembers(snap.docs);}catch(error){console.error(error);status("searchStatus","Leden konden niet worden geladen. Controleer of de community-Firestore-regels zijn gepubliceerd.",true);}}
 async function initializeMember(user){currentUser=user;show("signedOut",false);show("profileSetup",false);show("communityApp",false);show("logout",true);try{const snap=await db.collection("communityProfiles").doc(user.uid).get();if(snap.exists){currentProfile=snap.data();show("communityApp");$("editUsername").value=currentProfile.username||"";$("editBio").value=currentProfile.bio||"";await loadMembers();}else{currentProfile=null;show("profileSetup");}}catch(error){console.error(error);show("communityApp");status("searchStatus","Je profiel kon niet worden geladen. Controleer de Firestore-regels.",true);}}
 auth.onAuthStateChanged(async user=>{if(!user||!user.emailVerified){currentUser=null;currentProfile=null;show("signedOut");show("profileSetup",false);show("communityApp",false);show("logout",false);return;}await initializeMember(user);});
@@ -85,6 +136,7 @@ $("backToMembers").addEventListener("click",()=>show("profileView",false));
 $("editMyProfile").addEventListener("click",()=>{show("profileView",false);show("editProfile");});
 $("cancelEditProfile").addEventListener("click",()=>{show("editProfile",false);showMemberProfile(currentProfile);});
 $("saveBio").addEventListener("click",async()=>{if(!currentUser||!currentProfile)return;const requestedUsername=safeText($("editUsername").value),usernameLower=requestedUsername.toLowerCase(),username=usernameLower===currentProfile.usernameLower?currentProfile.username:requestedUsername,bio=safeText($("editBio").value);if(!/^[A-Za-z0-9._-]{3,20}$/.test(username)){status("editStatus","Gebruik 3–20 letters, cijfers, punten, streepjes of underscores.",true);return;}const button=$("saveBio");button.disabled=true;status("editStatus","Profiel opslaan…");try{const profileRef=db.collection("communityProfiles").doc(currentUser.uid),batch=db.batch();if(usernameLower!==currentProfile.usernameLower){batch.set(db.collection("communityUsernames").doc(usernameLower),{uid:currentUser.uid,username,createdAt:firebase.firestore.FieldValue.serverTimestamp()});batch.delete(db.collection("communityUsernames").doc(currentProfile.usernameLower));}batch.update(profileRef,{username,usernameLower,bio,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await batch.commit();currentProfile={...currentProfile,username,usernameLower,bio};status("editStatus","Profiel opgeslagen.");showMemberProfile(currentProfile);}catch(error){console.error(error);status("editStatus","Opslaan mislukt. De gebruikersnaam kan al bezet zijn of de verbinding is onderbroken.",true);}finally{button.disabled=false;}});
+$("saveShare").addEventListener("click",saveCommunityShare);
 $("logout").addEventListener("click",()=>auth.signOut().then(()=>location.href="./index.html"));
 </script>
 </body></html>
