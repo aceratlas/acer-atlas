@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.4"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.4</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.5"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.5</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -124,7 +124,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.4</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.5</span></div>
  </div>
 </header>
 <main class="page">
@@ -308,7 +308,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.4</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.5</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -1678,5 +1678,45 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
  publish.parentElement.insertBefore(secondary,publish.nextSibling);
  const raw=panel.querySelector('#rawWrap');
  if(raw)secondary.after(raw);
+})();
+</script>
+<style id="settings-backup-flyout-style">
+#manager-panel-settings .settings-backup-card{margin-top:0!important;margin-bottom:14px}
+#manager-panel-settings .settings-token-trigger{margin-top:8px}
+#settingsTokenBackdrop{position:fixed;inset:0;z-index:1000;background:#14251dcc;display:none;align-items:flex-end;justify-content:center;padding:0}
+#settingsTokenBackdrop.open{display:flex}
+#settingsTokenBackdrop .settings-token-panel{width:min(680px,100%);max-height:88vh;overflow:auto;background:#fbfcfa;border-radius:20px 20px 0 0;padding:20px;box-shadow:0 -10px 35px #0002}
+#settingsTokenBackdrop .settings-token-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#settingsTokenBackdrop .settings-token-head h3{margin:0;color:#193b2e}
+#settingsTokenBackdrop .settings-token-close{font-size:24px;min-width:42px;min-height:42px}
+#settingsTokenBackdrop .toolbar{flex-wrap:wrap}
+@media(min-width:700px){#settingsTokenBackdrop{align-items:center;padding:20px}#settingsTokenBackdrop .settings-token-panel{border-radius:18px}}
+</style>
+<script id="settings-backup-flyout-script">
+(()=>{
+ const panel=document.getElementById('manager-panel-settings');
+ if(!panel||panel.dataset.backupFlyout==='1')return;
+ const details=[...panel.querySelectorAll('details')].find(d=>d.querySelector('#createBackup'));
+ if(!details)return;
+ const inner=details.querySelector(':scope > div');
+ if(!inner)return;
+ const flyout=document.createElement('div');flyout.id='settingsTokenBackdrop';flyout.setAttribute('aria-hidden','true');
+ flyout.innerHTML='<section class="settings-token-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTokenTitle"><div class="settings-token-head"><h3 id="settingsTokenTitle">Tokens beheren</h3><button type="button" class="settings-token-close" aria-label="Sluiten">×</button></div><div class="settings-token-content"></div></section>';
+ const content=flyout.querySelector('.settings-token-content');
+ const firstBackup=inner.querySelector('#createBackup')?.closest('.tool-card');
+ const overview=inner.querySelector('#backupOverview')?.closest('.tool-card');
+ const backupCards=[firstBackup,overview].filter(Boolean);
+ backupCards.forEach(card=>{card.classList.add('settings-backup-card');panel.insertBefore(card,details);});
+ [...inner.childNodes].forEach(node=>{if(!backupCards.some(card=>card===node||card.contains?.(node)))content.append(node);});
+ details.remove();
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='settings-token-trigger';trigger.textContent='Tokens beheren';
+ panel.append(trigger);
+ const close=()=>{flyout.classList.remove('open');flyout.setAttribute('aria-hidden','true');};
+ trigger.addEventListener('click',()=>{flyout.classList.add('open');flyout.setAttribute('aria-hidden','false');});
+ flyout.querySelector('.settings-token-close').addEventListener('click',close);
+ flyout.addEventListener('click',e=>{if(e.target===flyout)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+ document.body.append(flyout);
+ panel.dataset.backupFlyout='1';
 })();
 </script></body></html>
