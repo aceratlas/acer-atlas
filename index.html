@@ -2533,7 +2533,7 @@ $('exportWishlistPdf')?.addEventListener('click',exportWishlistPdf);$('exportSee
   const payload = await response.json();
   // Optional curator corrections are loaded separately; the primary database remains untouched.
   try{
-   const overrideResponse=await fetch('./cultivar-overrides.json?v=3',{cache:'no-store'});
+   const overrideResponse=await fetch('./cultivar-overrides.json?v=4',{cache:'no-store'});
    if(overrideResponse.ok){
     const overridePayload=await overrideResponse.json();
     for(const override of (Array.isArray(overridePayload.records)?overridePayload.records:[])){
