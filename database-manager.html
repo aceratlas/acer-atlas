@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.4.96"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.4.99</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.5.00"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.5.00</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -115,7 +115,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.4.99</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.5.00</span></div>
  </div>
 </header>
 <main class="page">
@@ -225,7 +225,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
         <div><label for="batchLogoWidth">Logobreedte (%)</label><input id="batchLogoWidth" type="number" min="5" max="80" value="50"></div>
         <div><label for="batchOpacity">Watermerk-dekking (%)</label><input id="batchOpacity" type="number" min="10" max="100" value="80"></div>
         <div><label for="batchMargin">Marge (%)</label><input id="batchMargin" type="number" min="0" max="10" value="2"></div>
-        <div><label for="batchPosition">Positie</label><select id="batchPosition"><option value="bottom-right">Rechtsonder</option><option value="bottom-left">Linksonder</option><option value="top-right">Rechtsboven</option><option value="top-left">Linksboven</option></select></div>
+        <div><label for="batchPosition">Positie</label><select id="batchPosition"><option value="bottom-right">Rechtsonder</option><option value="bottom-center">Middenonder</option><option value="bottom-left">Linksonder</option><option value="top-right">Rechtsboven</option><option value="top-left">Linksboven</option></select></div>
         <div><label for="batchLimit">Batchgrootte</label><select id="batchLimit"><option value="10">10 foto's</option><option value="25">25 foto's</option><option value="50" selected>50 foto's</option></select></div>
        </div>
        <div class="toolbar" style="margin-top:10px"><label style="margin:0;font-weight:500"><input id="batchNoWatermark" type="checkbox" style="width:auto;margin-right:6px">Alleen comprimeren, geen watermerk</label><button type="button" id="batchPreview">Voorbeeld / telling</button><button type="button" class="primary" id="batchRun">Start fotobatch</button></div>
@@ -265,7 +265,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
     <div><label for="wmLogoSize">Logobreedte: <span id="wmLogoSizeValue">25%</span></label><input id="wmLogoSize" type="range" min="8" max="40" value="25"></div>
     <div><label for="wmOpacity">Witte achtergrond: <span id="wmOpacityValue">50%</span></label><input id="wmOpacity" type="range" min="10" max="100" value="50"></div>
     <div><label for="wmMargin">Randmarge: <span id="wmMarginValue">2%</span></label><input id="wmMargin" type="range" min="1" max="8" value="2"></div>
-    <div><label for="wmPosition">Positie</label><select id="wmPosition"><option value="bottom-right">Rechtsonder</option><option value="bottom-left">Linksonder</option><option value="top-right">Rechtsboven</option><option value="top-left">Linksboven</option></select></div>
+    <div><label for="wmPosition">Positie</label><select id="wmPosition"><option value="bottom-right">Rechtsonder</option><option value="bottom-center">Middenonder</option><option value="bottom-left">Linksonder</option><option value="top-right">Rechtsboven</option><option value="top-left">Linksboven</option></select></div>
    </div>
    <div class="toolbar"><button type="button" id="wmSaveProfile">Profiel opslaan</button><select id="wmProfiles" aria-label="Opgeslagen watermerkprofielen"><option value="">Opgeslagen profielen…</option></select><button type="button" id="wmLoadProfile">Profiel laden</button></div>
    <div class="toolbar"><button type="button" id="wmFetchImages">Haal foto’s op van productpagina</button><button type="button" class="primary" id="wmProcessPhoto">Verwerk geselecteerde foto</button></div>
@@ -284,7 +284,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.4.99</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.5.00</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -1094,6 +1094,7 @@ async function batchMakeWebp(sourceBlob,logoBlob,opts){
   const w=Math.max(1,Math.round(logo.width*scale)),h=Math.max(1,Math.round(logo.height*scale));
   let x=pad,y=pad;
   if(opts.position.endsWith('right'))x=canvas.width-w-pad;
+  else if(opts.position.endsWith('center'))x=(canvas.width-w)/2;
   if(opts.position.startsWith('bottom'))y=canvas.height-h-pad;
   x=Math.max(0,Math.min(canvas.width-w,x));y=Math.max(0,Math.min(canvas.height-h,y));
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
@@ -1456,7 +1457,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
 
  async function watermark(bitmap,logoData,p){const logoBlob=await (await fetch(logoData)).blob();const logoBitmap=await createImageBitmap(logoBlob);const maxEdge=2400,scale=Math.min(1,maxEdge/Math.max(bitmap.width,bitmap.height));const w=Math.round(bitmap.width*scale),h=Math.round(bitmap.height*scale);const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0,w,h);
  const lc=document.createElement('canvas');lc.width=logoBitmap.width;lc.height=logoBitmap.height;const lx=lc.getContext('2d',{willReadFrequently:true});lx.drawImage(logoBitmap,0,0);const im=lx.getImageData(0,0,lc.width,lc.height);for(let i=0;i<im.data.length;i+=4){if(im.data[i]>=246&&im.data[i+1]>=246&&im.data[i+2]>=246)im.data[i+3]=0;}lx.putImageData(im,0,0);
- const lw=Math.max(1,Math.round(w*p.logoSize)),lh=Math.round(logoBitmap.height*(lw/logoBitmap.width));const pad=Math.max(6,Math.round(w*p.margin));const plateW=lw+pad*2,plateH=lh+pad*2;let x=p.position.endsWith('left')?pad:w-plateW-pad,y=p.position.startsWith('top')?pad:h-plateH-pad;
+ const lw=Math.max(1,Math.round(w*p.logoSize)),lh=Math.round(logoBitmap.height*(lw/logoBitmap.width));const pad=Math.max(6,Math.round(w*p.margin));const plateW=lw+pad*2,plateH=lh+pad*2;let x=p.position.endsWith('left')?pad:p.position.endsWith('center')?(w-plateW)/2:w-plateW-pad,y=p.position.startsWith('top')?pad:h-plateH-pad;
  ctx.save();ctx.fillStyle='rgba(255,255,255,'+p.opacity+')';ctx.fillRect(x,y,plateW,plateH);ctx.drawImage(lc,x+pad,y+pad,lw,lh);ctx.restore();bitmap.close?.();logoBitmap.close?.();return await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('WebP-export mislukt.')),'image/webp',0.9));}
  async function upload(blob,key,token,type){const res=await fetch(PHOTO_API_BASE+'/upload/'+key,{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':type},body:blob});const data=await res.json().catch(()=>({}));if(!res.ok||!data.success)throw Error('Cloudflare-upload mislukt: '+(data.error||res.status));return PHOTO_API_BASE+'/photo/'+key;}
  $w('wmProcessPhoto').onclick=async()=>{if(!db||!selected){status('Selecteer eerst een cultivar.');return;}const r=db.records.find(x=>x.id===selected);if(!r)return;const source=String(selectedImageUrl||'').trim(),page=$w('wmPageUrl').value.trim(),p=current(),token=$('photoApiToken').value.trim();if(!source||!page){status('Vul de productpagina in en haal eerst de foto’s op.');return;}if(!token){status('De bestaande Cloudflare-fototoken ontbreekt.');return;}if(!p.author||!p.logo){status('Vul de fotocredit in en laad het originele watermerklogo.');return;}if(!/^https:\/\//i.test(source)||!/^https:\/\//i.test(page)){status('Gebruik https-adressen voor bronfoto en bronpagina.');return;}
