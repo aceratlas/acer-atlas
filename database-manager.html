@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.5.00"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.5.00</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.5.01"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.5.01</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -111,11 +111,20 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 .usage-status{font-size:12px;color:#68756b}
 
 .processing-overlay{position:fixed;inset:0;z-index:1000;background:rgba(17,35,25,.62);display:flex;align-items:center;justify-content:center;padding:20px}.processing-overlay.hidden{display:none!important}.processing-box{width:min(440px,100%);background:#fff;border:1px solid #dce4dc;border-radius:18px;padding:24px;box-shadow:0 18px 60px #0004;text-align:center}.processing-spinner{width:42px;height:42px;border:4px solid #e3ebe3;border-top-color:#38865b;border-radius:50%;animation:aa-spin .8s linear infinite;margin:0 auto 15px}.processing-title{font-size:17px;font-weight:800;color:#193b2e}.processing-message{font-size:13px;color:#647168;margin-top:7px;line-height:1.5}.processing-track{height:8px;background:#e8eee7;border-radius:99px;overflow:hidden;margin-top:18px}.processing-track:after{content:"";display:block;height:100%;width:38%;background:#38865b;border-radius:99px;animation:aa-progress 1.5s ease-in-out infinite}@keyframes aa-spin{to{transform:rotate(360deg)}}@keyframes aa-progress{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}@media(prefers-reduced-motion:reduce){.processing-spinner,.processing-track:after{animation:none}}
+
+.bulk-watermark-list{max-height:360px;overflow:auto;border:1px solid #dce4dc;border-radius:10px;background:#fbfcfa;padding:8px;margin-top:10px}
+.bulk-watermark-row{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #edf1ed;font-size:13px}
+.bulk-watermark-row:last-child{border-bottom:0}
+.bulk-watermark-row input{width:auto;margin:0;flex:0 0 auto}
+.bulk-watermark-row span{flex:1;min-width:0}
+.bulk-watermark-row small{color:#718075;white-space:nowrap}
+.bulk-watermark-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bulk-watermark-status{white-space:pre-wrap;line-height:1.5;background:#f3f6f2;border:1px solid #dce4dc;border-radius:10px;padding:12px;margin-top:12px;font-size:13px}
 </style></head><body>
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.5.00</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.5.01</span></div>
  </div>
 </header>
 <main class="page">
@@ -273,6 +282,22 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
    <div id="wmPreview" style="margin-top:12px"></div>
    <div class="hint" id="wmStatus" role="status" aria-live="polite">Selecteer eerst een cultivar. Het originele logo wordt per profiel lokaal bewaard in deze browser.</div>
   </div>
+
+  <section class="tool-card" id="bulkWatermarkPanel" style="padding:16px;margin:0 0 14px">
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Cultivarselectie · bulk watermerk</b><span class="hint">Alle foto's per geselecteerde cultivar</span></div>
+   <p class="hint">Selecteer één of meer cultivars. De Datamanager verwerkt daarna automatisch alle foto's zonder watermerk van de geselecteerde cultivars. Reeds verwerkte foto's worden overgeslagen. Originelen blijven behouden.</p>
+   <label for="bulkWatermarkSearch">Cultivar zoeken</label>
+   <input id="bulkWatermarkSearch" type="search" placeholder="Typ een cultivarnaam…" autocomplete="off">
+   <div class="bulk-watermark-actions">
+    <button type="button" id="bulkWatermarkSelectAll">Selecteer alle cultivars met foto's</button>
+    <button type="button" id="bulkWatermarkClear">Selectie wissen</button>
+    <span class="hint" id="bulkWatermarkSelectionCount">0 geselecteerd</span>
+   </div>
+   <div id="bulkWatermarkCultivarList" class="bulk-watermark-list" aria-label="Cultivars selecteren"><div class="flyout-empty">Database wordt geladen…</div></div>
+   <div class="bulk-watermark-actions"><button type="button" class="primary" id="bulkWatermarkRun">Verwerk alle foto's van selectie</button></div>
+   <div class="hint" style="margin-top:8px">Gebruikt de instellingen en het originele logo uit het watermerkprofiel in de Fotowerkplaats. Na verwerking worden de wijzigingen als lokaal concept opgeslagen; publiceer daarna zelf de database.</div>
+   <div id="bulkWatermarkStatus" class="bulk-watermark-status" role="status" aria-live="polite">Laad de database en selecteer cultivars om te beginnen.</div>
+  </section>
   <div id="editor"><p class="hint">Selecteer eerst een cultivar.</p></div>
  </section>
 </main>
@@ -284,7 +309,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.5.00</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.5.01</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -1464,4 +1489,119 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
  try{showProcessing('Foto verwerken','Bronfoto ophalen, watermerk toepassen en beide versies naar Cloudflare uploaden…');status('Bronfoto ophalen…');const imageResponse=await fetch(source,{mode:'cors',credentials:'omit',cache:'no-store'});if(!imageResponse.ok)throw Error('Bronfoto downloaden mislukt (HTTP '+imageResponse.status+').');const originalBlob=await imageResponse.blob();if(!originalBlob.type.startsWith('image/'))throw Error('De geselecteerde URL leverde geen afbeelding op.');const bitmap=await createImageBitmap(originalBlob);if(originalBlob.size>8*1024*1024)throw Error('Bronfoto is groter dan de toegestane 8 MB.');const derivative=await watermark(bitmap,p.logo,p);const slug=String(r.id||r.name||'cultivar').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'cultivar';const stamp=Date.now();status('Upload originele foto…');const originalUrl=await upload(originalBlob,'cultivars/'+slug+'/original-'+stamp+'.'+(originalBlob.type.includes('png')?'png':originalBlob.type.includes('webp')?'webp':'jpg'),token,originalBlob.type||'image/jpeg');status('Upload watermerkkopie…');const watermarkedUrl=await upload(derivative,'cultivars/'+slug+'/watermarked-'+stamp+'.webp',token,'image/webp');const photo={url:watermarkedUrl,original_url:originalUrl,author:p.author,source_url:source,page_url:page,watermark_status:'applied',watermark_profile:p.name||'custom',date_taken:new Date().toISOString().slice(0,10)};const season=$w('wmSeason').value;if(season)photo.season=season;r.photos=Array.isArray(r.photos)?r.photos:[];r.photos.push(photo);syncMeta();await saveLocalDraft(db);renderEditor();$w('wmPreview').innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"><div><b>Watermerkkopie</b><img alt="Watermerkkopie" src="'+esc(watermarkedUrl)+'" style="display:block;width:100%;margin-top:6px;border-radius:8px"></div><div><b>Origineel bewaard</b><img alt="Originele bronfoto" src="'+esc(originalUrl)+'" style="display:block;width:100%;margin-top:6px;border-radius:8px"></div></div>';status('Foto gekoppeld aan '+r.name+'. Beide bestanden staan in R2. Publiceer nu de database via de bestaande publiceerfunctie.');}catch(e){status('Niet afgerond: '+e.message+' Controleer of de website CORS-download toestaat. Er is niets aan de database gekoppeld.');}finally{hideProcessing();}};
  refreshProfiles();
 })();
-</script></body></html>
+</script>
+<script>
+/* Bulk watermerk: alle niet-verwerkte foto's van geselecteerde cultivars in één opdracht. */
+(()=>{
+ const $b=id=>document.getElementById(id);
+ const selectedIds=new Set();
+ const status=message=>{$b('bulkWatermarkStatus').textContent=message;};
+ const photoState=record=>{
+  const photos=Array.isArray(record.photos)?record.photos:[];
+  const pending=photos.filter(photo=>photo&&typeof photo.url==='string'&&photo.url.trim()&&photo.watermark_status!=='applied'&&!/\/watermarked[-_]/i.test(photo.url));
+  const done=photos.length-pending.length;
+  return {photos,pending,done};
+ };
+ const visibleRecords=()=>Array.isArray(db?.records)?db.records.filter(record=>photoState(record).pending.length>0):[];
+ const renderList=()=>{
+  const records=visibleRecords(),query=$b('bulkWatermarkSearch').value.trim().toLocaleLowerCase('nl');
+  const filtered=records.filter(record=>String(record.name||'').toLocaleLowerCase('nl').includes(query));
+  $b('bulkWatermarkCultivarList').innerHTML=filtered.length?filtered.map(record=>{
+   const state=photoState(record),checked=selectedIds.has(String(record.id));
+   return '<label class="bulk-watermark-row"><input type="checkbox" data-bulk-cultivar="'+esc(String(record.id))+'" '+(checked?'checked':'')+'><span>'+esc(record.name||record.id)+'</span><small>'+state.pending.length+' te verwerken · '+state.done+' overgeslagen</small></label>';
+  }).join(''):'<div class="flyout-empty">Geen cultivars met nog te verwerken foto’s gevonden.</div>';
+  $b('bulkWatermarkSelectionCount').textContent=selectedIds.size+' geselecteerd';
+ };
+ $b('bulkWatermarkSearch').addEventListener('input',renderList);
+ $b('bulkWatermarkCultivarList').addEventListener('change',event=>{
+  const input=event.target.closest('input[data-bulk-cultivar]');if(!input)return;
+  const id=input.dataset.bulkCultivar;if(input.checked)selectedIds.add(id);else selectedIds.delete(id);
+  $b('bulkWatermarkSelectionCount').textContent=selectedIds.size+' geselecteerd';
+ });
+ $b('bulkWatermarkSelectAll').onclick=()=>{
+  visibleRecords().forEach(record=>selectedIds.add(String(record.id)));
+  renderList();
+ };
+ $b('bulkWatermarkClear').onclick=()=>{selectedIds.clear();renderList();};
+ const makeWatermarked=async(sourceUrl,logoData,p)=>{
+  const response=await fetch(sourceUrl,{mode:'cors',credentials:'omit',cache:'no-store'});
+  if(!response.ok)throw Error('Bronfoto niet bereikbaar (HTTP '+response.status+').');
+  const blob=await response.blob();
+  if(!blob.type.startsWith('image/'))throw Error('Bron-URL leverde geen afbeelding op.');
+  const bitmap=await createImageBitmap(blob),logoBlob=await (await fetch(logoData)).blob(),logoBitmap=await createImageBitmap(logoBlob);
+  const maxEdge=2400,scale=Math.min(1,maxEdge/Math.max(bitmap.width,bitmap.height)),w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale));
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0,w,h);
+  const logoCanvas=document.createElement('canvas');logoCanvas.width=logoBitmap.width;logoCanvas.height=logoBitmap.height;const logoCtx=logoCanvas.getContext('2d',{willReadFrequently:true});logoCtx.drawImage(logoBitmap,0,0);
+  const pixels=logoCtx.getImageData(0,0,logoCanvas.width,logoCanvas.height);
+  for(let i=0;i<pixels.data.length;i+=4){if(pixels.data[i]>=246&&pixels.data[i+1]>=246&&pixels.data[i+2]>=246)pixels.data[i+3]=0;}
+  logoCtx.putImageData(pixels,0,0);
+  const lw=Math.max(1,Math.round(w*p.logoSize)),lh=Math.round(logoBitmap.height*(lw/logoBitmap.width)),pad=Math.max(6,Math.round(w*p.margin)),plateW=lw+pad*2,plateH=lh+pad*2;
+  const x=p.position.endsWith('left')?pad:p.position.endsWith('center')?(w-plateW)/2:w-plateW-pad,y=p.position.startsWith('top')?pad:h-plateH-pad;
+  ctx.save();ctx.fillStyle='rgba(255,255,255,'+p.opacity+')';ctx.fillRect(x,y,plateW,plateH);ctx.drawImage(logoCanvas,x+pad,y+pad,lw,lh);ctx.restore();
+  bitmap.close?.();logoBitmap.close?.();
+  const output=await new Promise((resolve,reject)=>canvas.toBlob(result=>result?resolve(result):reject(Error('WebP-export mislukt.')),'image/webp',0.9));
+  return {blob:output,originalBlob:blob};
+ };
+ const upload=async(blob,key,token,type)=>{
+  const response=await fetch(PHOTO_API_BASE+'/upload/'+key,{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':type},body:blob});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.success)throw Error(result.error||('Cloudflare-upload mislukt (HTTP '+response.status+').'));
+  return PHOTO_API_BASE+'/photo/'+key;
+ };
+ const slugify=value=>String(value||'cultivar').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'cultivar';
+ $b('bulkWatermarkRun').onclick=async()=>{
+  if(!db||!Array.isArray(db.records)){status('Laad eerst de actuele database.');return;}
+  if(!selectedIds.size){status('Selecteer eerst minimaal één cultivar.');return;}
+  const token=$('photoApiToken').value.trim()||localStorage.getItem('aa-photo-api-token')||sessionStorage.getItem('aa-photo-api-token')||'';
+  if(!token){status('De bestaande Cloudflare-fototoken ontbreekt. Vul deze in bij Tokens en databaseback-ups.');$('photoApiToken').focus();return;}
+  const logo=window.__aaWatermarkLogo||'';
+  if(!logo){status('Laad eerst het originele logo in de Fotowerkplaats of laad daar het opgeslagen watermerkprofiel.');$('wmLogoFile').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const author=$('wmAuthor').value.trim(),profile=$('wmProfileName').value.trim()||'custom';
+  if(!author){status('Vul eerst de fotocredit/auteur in de Fotowerkplaats in.');return;}
+  const p={logoSize:Number($('wmLogoSize').value)/100,opacity:Number($('wmOpacity').value)/100,margin:Number($('wmMargin').value)/100,position:$('wmPosition').value};
+  const targets=db.records.filter(record=>selectedIds.has(String(record.id)));
+  const total=targets.reduce((sum,record)=>sum+photoState(record).pending.length,0);
+  if(!total){status('De geselecteerde cultivars hebben geen foto’s meer die een watermerk nodig hebben.');renderList();return;}
+  if(!confirm('Er worden '+total+' foto’s van '+targets.length+' geselecteerde cultivars verwerkt. Reeds verwerkte foto’s worden overgeslagen. De originelen blijven behouden. Na afloop wordt alleen een lokaal concept opgeslagen; online publiceren gebeurt apart. Doorgaan?'))return;
+  const button=$b('bulkWatermarkRun');button.disabled=true;let success=0,failed=0,skipped=0;const failures=[];
+  try{
+   showProcessing('Bulk watermerk verwerken','Voorbereiden van '+total+' foto’s…');
+   for(const record of targets){
+    const state=photoState(record);
+    for(let i=0;i<state.photos.length;i++){
+     const photo=state.photos[i];
+     if(!photo||!photo.url){skipped++;continue;}
+     if(photo.watermark_status==='applied'||/\/watermarked[-_]/i.test(String(photo.url))){skipped++;continue;}
+     const source=String(photo.original_url||photo.url).trim();
+     if(!source){skipped++;continue;}
+     status('Bezig met '+record.name+' · foto '+(i+1)+' van '+state.photos.length+'\n'+success+' geslaagd · '+failed+' fouten · '+skipped+' overgeslagen');
+     $('processingMessage').textContent=record.name+' · foto '+(i+1)+' van '+state.photos.length+' ('+(success+failed+1)+'/'+total+')';
+     try{
+      const result=await makeWatermarked(source,logo,p);
+      if(source.startsWith('data:')){
+       if(result.originalBlob.size>8*1024*1024)throw Error('Ingesloten origineel is groter dan 8 MB.');
+       const ext=result.originalBlob.type.includes('png')?'png':result.originalBlob.type.includes('webp')?'webp':'jpg';
+       photo.original_url=await upload(result.originalBlob,'cultivars/'+slugify(record.id||record.name)+'/original-'+Date.now()+'-'+i+'.'+ext,token,result.originalBlob.type||'image/jpeg');
+      }else photo.original_url=photo.original_url||source;
+      const watermarkedUrl=await upload(result.blob,'cultivars/'+slugify(record.id||record.name)+'/watermarked-'+Date.now()+'-'+i+'.webp',token,'image/webp');
+      photo.url=watermarkedUrl;photo.author=photo.author||author;photo.source_url=photo.source_url||source;photo.watermark_status='applied';photo.watermark_profile=profile;photo.watermark_date=new Date().toISOString().slice(0,10);
+      success++;
+     }catch(error){failed++;failures.push((record.name||record.id)+' · foto '+(i+1)+': '+error.message);}
+    }
+   }
+   syncMeta();await saveLocalDraft(db);renderList();if(selected&&db.records.some(record=>record.id===selected))renderEditor();
+   const summary='Verwerking afgerond.\n'+success+' foto’s voorzien van watermerk.\n'+failed+' fouten.\n'+skipped+' foto’s overgeslagen (al verwerkt of geen bruikbare URL).\nWijzigingen zijn als lokaal concept opgeslagen; publiceer de database pas na controle.';
+   status(summary+(failures.length?'\n\nFouten:\n'+failures.slice(0,40).join('\n')+(failures.length>40?'\n… en '+(failures.length-40)+' overige fouten.':''):''));
+   $('wmStatus').textContent=success+' foto’s via bulkverwerking bijgewerkt. '+failed+' fouten. Controleer het concept en publiceer daarna de database.';
+  }catch(error){status('Bulkverwerking afgebroken: '+error.message+'\nGeslaagd: '+success+' · fouten: '+failed+'. Het lokale concept wordt bewaard zodra de verwerking normaal is afgerond.');}
+  finally{hideProcessing();button.disabled=false;button.textContent='Verwerk alle foto’s van selectie';}
+ };
+ const originalLoad=window.addEventListener;
+ const observer=new MutationObserver(()=>{if(Array.isArray(db?.records)&&db.records.length){renderList();observer.disconnect();}});
+ observer.observe($b('bulkWatermarkCultivarList'),{childList:true,subtree:true});
+ const refresh=()=>{if(Array.isArray(db?.records))renderList();};
+ document.addEventListener('visibilitychange',refresh);
+ setTimeout(refresh,1200);setTimeout(refresh,3500);
+})();
+</script>
+</body></html>
