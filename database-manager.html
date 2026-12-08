@@ -1604,4 +1604,44 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
  refresh();
 })();
 </script>
-</body></html>
+<style id="manager-tabs-style">
+#searchPage.manager-shell{max-width:1080px;margin:18px auto 0;padding:0;background:transparent;border:0;box-shadow:none}
+.manager-tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 12px;margin:0 0 12px;scrollbar-width:thin}
+.manager-tab{flex:0 0 auto;border:1px solid #cbd8cc;background:#fff;color:#294c36;border-radius:10px;padding:11px 16px;font-weight:750}
+.manager-tab[aria-selected="true"]{background:#294c36;color:#fff;border-color:#294c36}
+.manager-panel{background:#fff;border:1px solid #dce4dc;border-radius:16px;padding:18px;box-shadow:0 2px 9px #2039200a;min-width:0}
+.manager-panel[hidden]{display:none!important}
+.manager-panel .tool-card{margin-top:12px}
+.manager-panel-title{font-size:18px;color:#193b2e;margin:0 0 5px}
+.manager-panel-note{font-size:12px;color:#69766c;margin:0 0 14px}
+@media(max-width:650px){.manager-panel{padding:13px}.manager-tab{padding:10px 13px;font-size:13px}}
+</style><script id="manager-tabs-script">
+(()=>{
+ const root=document.getElementById('searchPage');
+ if(!root||root.dataset.tabsReady==='1')return;
+ root.dataset.tabsReady='1';root.classList.add('manager-shell');
+ const nav=document.createElement('nav');nav.className='manager-tabs';nav.setAttribute('aria-label','Datamanager onderdelen');
+ const groups=[
+  {id:'database',label:'Database & cultivars',title:'Database & cultivars',note:'Zoeken, database laden en nieuwe cultivars toevoegen.'},
+  {id:'publish',label:'Opslaan & publiceren',title:'Opslaan & publiceren',note:'Controleer je wijzigingen en publiceer pas wanneer je klaar bent.'},
+  {id:'settings',label:'Instellingen & back-ups',title:'Instellingen & back-ups',note:'Tokens, back-ups en overige beheerinstellingen.'}
+ ];
+ const panels={};
+ groups.forEach((g,i)=>{
+  const panel=document.createElement('section');panel.className='manager-panel';panel.dataset.managerPanel=g.id;panel.setAttribute('aria-label',g.title);panel.hidden=i!==0;panel.id='manager-panel-'+g.id;
+  const intro=document.createElement('div');intro.innerHTML='<h2 class="manager-panel-title">'+g.title+'</h2><p class="manager-panel-note">'+g.note+'</p>';panel.append(intro);panels[g.id]=panel;
+  const button=document.createElement('button');button.type='button';button.className='manager-tab';button.textContent=g.label;button.setAttribute('aria-selected',i===0?'true':'false');button.setAttribute('aria-controls',panel.id);button.dataset.tab=g.id;
+  button.addEventListener('click',()=>{groups.forEach(x=>{panels[x.id].hidden=x.id!==g.id;nav.querySelector('[data-tab="'+x.id+'"]').setAttribute('aria-selected',x.id===g.id?'true':'false');});});
+  nav.append(button);
+ });
+ const original=[...root.children];
+ const has=(el,id)=>el.id===id||!!el.querySelector('#'+id);
+ original.forEach(el=>{
+  let group='database';
+  if(['uploadGithub','saveDraft','export','review','rawToggle','rawWrap'].some(id=>has(el,id)))group='publish';
+  if(['cultivarAiKey','githubToken','photoApiToken','createBackup','createR2Backup','batchRun'].some(id=>has(el,id)))group='settings';
+  panels[group].append(el);
+ });
+ root.append(nav,panels.database,panels.publish,panels.settings);
+})();
+</script></body></html>
