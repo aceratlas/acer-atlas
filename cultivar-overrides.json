@@ -281,30 +281,8 @@
           "supports": "Cultivaridentiteit en bijbehorende productfoto's"
         }
       ],
-      "photos": [
-        {
-          "author": "The Maple Nursery",
-          "credit": "Photo: The Maple Nursery",
-          "page_url": "https://themaplenursery.com/products/acer-palmatum-geisha-gone-wild",
-          "url": "https://themaplenursery.com/cdn/shop/files/GeishaGoneWild1.jpg?v=1726666201&width=1946",
-          "photo_index": 1
-        },
-        {
-          "author": "The Maple Nursery",
-          "credit": "Photo: The Maple Nursery",
-          "page_url": "https://themaplenursery.com/products/acer-palmatum-geisha-gone-wild",
-          "url": "https://themaplenursery.com/cdn/shop/files/GeishaGoneWild2.jpg?v=1726666199&width=1946",
-          "photo_index": 2
-        },
-        {
-          "author": "The Maple Nursery",
-          "credit": "Photo: The Maple Nursery",
-          "page_url": "https://themaplenursery.com/products/acer-palmatum-geisha-gone-wild",
-          "url": "https://themaplenursery.com/cdn/shop/files/GeishaGoneWild3.jpg?v=1726666200&width=1946",
-          "photo_index": 3
-        }
-      ],
-      "photo_status": "photo-reference-available",
+      "photos": [],
+      "photo_status": "photos-removed",
       "last_checked": "2026-12-05"
     },
     {
