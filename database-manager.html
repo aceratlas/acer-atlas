@@ -1589,6 +1589,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
      }catch(error){failed++;failures.push((record.name||record.id)+' · foto '+(i+1)+': '+error.message);}
     }
    }
+   targets.forEach(record=>{if(photoState(record).pending.length===0)selectedIds.delete(String(record.id));});
    syncMeta();await saveLocalDraft(db);renderList();if(selected&&db.records.some(record=>record.id===selected))renderEditor();
    const summary='Verwerking afgerond.\n'+success+' foto’s voorzien van watermerk.\n'+failed+' fouten.\n'+skipped+' foto’s overgeslagen (al verwerkt of geen bruikbare URL).\nWijzigingen zijn als lokaal concept opgeslagen; publiceer de database pas na controle.';
    status(summary+(failures.length?'\n\nFouten:\n'+failures.slice(0,40).join('\n')+(failures.length>40?'\n… en '+(failures.length-40)+' overige fouten.':''):''));
@@ -1596,12 +1597,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
   }catch(error){status('Bulkverwerking afgebroken: '+error.message+'\nGeslaagd: '+success+' · fouten: '+failed+'. Het lokale concept wordt bewaard zodra de verwerking normaal is afgerond.');}
   finally{hideProcessing();button.disabled=false;button.textContent='Verwerk alle foto’s van selectie';}
  };
- const originalLoad=window.addEventListener;
- const observer=new MutationObserver(()=>{if(Array.isArray(db?.records)&&db.records.length){renderList();observer.disconnect();}});
- observer.observe($b('bulkWatermarkCultivarList'),{childList:true,subtree:true});
+ const originalDatabaseLoad=load;
+ load=(...args)=>{const result=originalDatabaseLoad(...args);setTimeout(renderList,0);return result;};
  const refresh=()=>{if(Array.isArray(db?.records))renderList();};
  document.addEventListener('visibilitychange',refresh);
- setTimeout(refresh,1200);setTimeout(refresh,3500);
+ refresh();
 })();
 </script>
 </body></html>
