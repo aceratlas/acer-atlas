@@ -61,6 +61,27 @@ service cloud.firestore {
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
 
+    // Community shares contain a deliberately limited public snapshot of a member's collection.
+    match /communityShares/{userId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['uid', 'username', 'enabled', 'mode', 'itemCount', 'items', 'updatedAt'])
+        && request.resource.data.uid == userId
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 3
+        && request.resource.data.username.size() <= 20
+        && request.resource.data.enabled is bool
+        && request.resource.data.mode in ['all', 'top5']
+        && request.resource.data.itemCount is int
+        && request.resource.data.itemCount >= 0
+        && request.resource.data.itemCount <= 150
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 150
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
     match /users/{userId} {
       // Users can read their own profile; the designated admin can read profiles
       // to manage Plus-interest requests. The admin cannot change plans here.
