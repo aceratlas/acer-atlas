@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.3"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.3</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.4"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.4</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -124,7 +124,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.3</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.4</span></div>
  </div>
 </header>
 <main class="page">
@@ -308,7 +308,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.3</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.4</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -1641,4 +1641,42 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
  });
  root.append(nav,panels.database,panels.settings);
  })();
+</script>
+<style id="database-action-layout-style">
+#manager-panel-database .database-primary-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+#manager-panel-database .database-primary-actions #add{flex:1 1 220px;min-height:58px;font-size:18px;font-weight:800}
+#manager-panel-database .database-primary-actions .tool-card{flex:1 1 100%;margin:0!important}
+#manager-panel-database .database-primary-actions #uploadGithub{width:100%;min-height:58px;font-size:18px;font-weight:800}
+#manager-panel-database .database-secondary-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 10px;padding-top:16px;border-top:1px solid #e1e8e1}
+#manager-panel-database .database-secondary-actions>*{box-sizing:border-box;width:100%;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center}
+#manager-panel-database .database-secondary-actions .filebtn{padding:10px 12px;border:1px solid #cbd8cc;border-radius:10px;background:#fff;color:#294c36;font-weight:700;cursor:pointer}
+#manager-panel-database .database-secondary-actions button{white-space:normal}
+#manager-panel-database .database-secondary-actions .hint{grid-column:1/-1;display:block;text-align:left;min-height:0}
+@media(max-width:480px){#manager-panel-database .database-primary-actions{display:grid;grid-template-columns:1fr}#manager-panel-database .database-secondary-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script id="database-action-layout-script">
+(()=>{
+ const panel=document.getElementById('manager-panel-database');
+ if(!panel||panel.dataset.actionLayout==='1')return;
+ panel.dataset.actionLayout='1';
+ const add=panel.querySelector('#add');
+ const publish=panel.querySelector('#uploadGithub')?.closest('.tool-card');
+ const open=panel.querySelector('#file')?.closest('.filebtn');
+ const save=panel.querySelector('#saveDraft');
+ const exportBtn=panel.querySelector('#export');
+ const review=panel.querySelector('#review');
+ const advanced=panel.querySelector('#rawToggle');
+ if(!add||!publish||!open||!save||!exportBtn||!review||!advanced)return;
+ const primary=document.createElement('div');primary.className='database-primary-actions';
+ add.parentElement.insertBefore(primary,add.parentElement.firstChild);
+ primary.append(add,publish);
+ const secondary=document.createElement('div');secondary.className='database-secondary-actions';
+ const saveToolbar=save.closest('.toolbar');
+ const helper=saveToolbar?.querySelector('.hint');
+ secondary.append(open,save,exportBtn,review,advanced);
+ if(helper)secondary.append(helper);
+ publish.parentElement.insertBefore(secondary,publish.nextSibling);
+ const raw=panel.querySelector('#rawWrap');
+ if(raw)secondary.after(raw);
+})();
 </script></body></html>
