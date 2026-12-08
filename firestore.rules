@@ -6,6 +6,55 @@ service cloud.firestore {
         && request.auth.token.email == 'aceratlas.maple@outlook.com';
     }
 
+    // Community profiles contain only deliberately public member information.
+    // Email addresses and private account data remain in /users/{uid}.
+    match /communityProfiles/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['username', 'usernameLower', 'bio', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['username', 'usernameLower', 'bio', 'createdAt', 'updatedAt'])
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 3
+        && request.resource.data.username.size() <= 20
+        && request.resource.data.usernameLower is string
+        && request.resource.data.usernameLower.matches('^[a-z0-9._-]{3,20}$')
+        && request.resource.data.usernameLower == request.resource.data.username.lower()
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 240
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp
+        && existsAfter(/databases/$(database)/documents/communityUsernames/$(request.resource.data.usernameLower))
+        && getAfter(/databases/$(database)/documents/communityUsernames/$(request.resource.data.usernameLower)).data.uid == userId
+        && getAfter(/databases/$(database)/documents/communityUsernames/$(request.resource.data.usernameLower)).data.username == request.resource.data.username;
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['username', 'usernameLower', 'bio', 'createdAt', 'updatedAt'])
+        && request.resource.data.username == resource.data.username
+        && request.resource.data.usernameLower == resource.data.usernameLower
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 240
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt is timestamp
+        && exists(/databases/$(database)/documents/communityUsernames/$(resource.data.usernameLower))
+        && get(/databases/$(database)/documents/communityUsernames/$(resource.data.usernameLower)).data.uid == userId;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Usernames are reserved once and are immutable to prevent impersonation.
+    match /communityUsernames/{usernameLower} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'username', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 3
+        && request.resource.data.username.size() <= 20
+        && request.resource.data.username.lower() == usernameLower
+        && usernameLower.matches('^[a-z0-9._-]{3,20}$')
+        && request.resource.data.createdAt is timestamp;
+      allow read, update, delete: if false;
+    }
+
     match /users/{userId} {
       // Users can read their own profile; the designated admin can read profiles
       // to manage Plus-interest requests. The admin cannot change plans here.
