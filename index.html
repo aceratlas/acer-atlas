@@ -2711,13 +2711,13 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
  let ownListRows=[];
  const correctionMap={'ameraldlace':'Emerald Lace','auteum':'Aureum','oridononischiki':'Oridono Nishiki'};
  function parseOwnList(raw){
-  return String(raw||'').split(/\\r?\\n/).map((line,index)=>{
+  return String(raw||'').split(/\r?\n/).map((line,index)=>{
    const original=line.trim(); if(!original)return null;
-   const cleaned=original.replace(/^\\s*\\d+[.)\\-:]?\\s*/,'').trim(); if(!cleaned)return null;
+   const cleaned=original.replace(/^\s*\d+[.)\-:]?\s*/,'').trim(); if(!cleaned)return null;
    const sizes=[]; let total=0;
-   const sizeRx=/(\\d+)\\s*x\\s*(groot|klein)/ig; let m;
+   const sizeRx=/(\d+)\s*x\s*(groot|klein)/ig; let m;
    while((m=sizeRx.exec(cleaned))){const n=Math.max(1,parseInt(m[1],10)||1);total+=n;sizes.push({size:m[2].toLowerCase(),quantity:n})}
-   let name=cleaned.replace(/\\b\\d+\\s*x\\s*(?:groot|klein)\\b/ig,' ').replace(/\\b(\\d+)\\s*x\\b/ig,(_,n)=>{total+=Math.max(1,parseInt(n,10)||1);return ' '}).replace(/\\s+/g,' ').trim();
+   let name=cleaned.replace(/\b\d+\s*x\s*(?:groot|klein)\b/ig,' ').replace(/\b(\d+)\s*x\b/ig,(_,n)=>{total+=Math.max(1,parseInt(n,10)||1);return ' '}).replace(/\s+/g,' ').trim();
    if(!total)total=1;
    return {line:index+1,original,name,quantity:total,sizes};
   }).filter(Boolean);
