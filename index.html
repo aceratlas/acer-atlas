@@ -2561,7 +2561,7 @@ $('exportWishlistPdf')?.addEventListener('click',exportWishlistPdf);$('exportSee
 // Acer Atlas v8.0: clean database load with visible diagnostics.
 (async function loadCultivarDatabase(){
  try {
-  const response = await fetch('./cultivar-database.json?v=10.8.102',{cache:'no-store'});
+  const response = await fetch('./cultivar-database.json?v=10.8.96',{cache:'no-store'});
   if(!response.ok) throw new Error('database fetch failed');
   const payload = await response.json();
   // Optional curator corrections are loaded separately; the primary database remains untouched.
