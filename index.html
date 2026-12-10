@@ -2737,7 +2737,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
  }
  function ownNameKeys(name){
   const raw=String(name||'').trim();
-  const variants=[raw,raw.replace(/\([^)]*\)/g,' '),raw.replace(/^acer\s+(?:palmatum|japonicum|shirasawanum)\s*/i,'')];
+  const variants=[raw,raw.replace(/\([^)]*\)/g,' '),raw.replace(/^(?:acer\s+)?(?:palmatum|japonicum|shirasawanum)\s*/i,'')];
   return [...new Set(variants.map(normCultivar).filter(Boolean))];
  }
  function matchOwnName(name){
