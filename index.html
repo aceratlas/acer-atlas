@@ -2734,7 +2734,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
   const escHtml=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   host.innerHTML='<div class="sub" style="margin:8px 0 12px">Totaal '+ownListRows.length+' regels · '+ownListRows.reduce((n,x)=>n+x.quantity,0)+' gewenste exemplaren</div>'+
    '<h3>Al in je collectie ('+existing.length+')</h3>'+ (existing.map(x=>'<p>✓ '+escHtml(x.name)+' — gevraagd '+x.quantity+', aanwezig '+x.have+'</p>').join('')||'<p class="sub">Geen overeenkomsten</p>')+
-   '<h3>Beschikbaar in de encyclopedie ('+available.length+')</h3>'+ (available.map((x,i)=>'<label style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)"><input type="checkbox" data-own-add="'+x.index+'" checked><span><b>'+escHtml(x.name)+'</b> · '+x.quantity+' exemplaar/exemplaren'+(x.sizes.length?' · '+x.sizes.map(z=>z.quantity+'x '+escHtml(z.size)).join(', '):'')+(x.correction?' <small>Suggestie: '+escHtml(x.correction)+'</small>':'')+'</span></label>').join('')||'<p class="sub">Geen nieuwe cultivars om toe te voegen</p>')+
+   '<h3>Beschikbaar in de encyclopedie ('+available.length+')</h3>'+ (available.map((x,i)=>'<label style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)"><input type="checkbox" data-own-add="'+x.index+'" checked><span><b>'+escHtml(x.name)+'</b> · '+Math.max(0,x.quantity-x.have)+' extra toe te voegen'+(x.have?' (al '+x.have+' aanwezig)':'')+(x.sizes.length?' · '+x.sizes.map(z=>z.quantity+'x '+escHtml(z.size)).join(', '):'')+(x.correction?' <small>Suggestie: '+escHtml(x.correction)+'</small>':'')+'</span></label>').join('')||'<p class="sub">Geen nieuwe cultivars om toe te voegen</p>')+
    '<h3>Niet gevonden in database ('+missing.length+')</h3>'+(missing.map(x=>'<p>• '+escHtml(x.name)+' — '+x.quantity+' exemplaar/exemplaren</p>').join('')||'<p class="sub">Geen ontbrekende namen</p>');
   actions?.classList.toggle('hidden',available.length===0);
  }
@@ -2751,7 +2751,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
   const selected=[...document.querySelectorAll('[data-own-add]:checked')].map(el=>ownListRows[Number(el.dataset.ownAdd)]).filter(x=>x?.db);
   if(!selected.length)return;
   const currentCount=collection.reduce((sum,p)=>sum+Math.max(1,parseInt(p.quantity??1,10)||1),0);
-  const requested=selected.reduce((sum,x)=>sum+x.quantity,0);
+  const requested=selected.reduce((sum,x)=>sum+Math.max(0,x.quantity-x.have),0);
   if(currentCount+requested>acerCollectionLimit()){toast(t('wishlistLimit'));switchView('account');return}
   selected.forEach(x=>{
    const d=x.db, qty=Math.max(1,x.quantity-x.have);
