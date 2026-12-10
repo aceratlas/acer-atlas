@@ -1613,7 +1613,7 @@ function exportWishlistPdf(){
 /* v10.7.1: search uses a plain-text editable surface instead of an input field. */
 </style></head><body><main><div class="actions"><button class="print" onclick="window.print()">${eh(printLabel)}</button><button class="close" onclick="window.close()">${eh(closeLabel)}</button></div><h1>${eh(title)}</h1><p class="meta">${listT('wishlistCount')}: <strong>${rows.length}</strong> · ${new Date().toLocaleDateString(({nl:'nl-NL',en:'en-GB',de:'de-DE',fr:'fr-FR'})[lang]||'en-GB')}</p><table><thead><tr><th style="width:38px">#</th><th>${listT('name')}</th><th>${listT('species')}</th></tr></thead><tbody>${body}</tbody></table></main>
 
-<div id="ownListModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ownListTitle"><div class="modal-card" style="max-width:760px;width:calc(100% - 24px);max-height:90vh;overflow:auto"><div class="sectionhead"><h2 id="ownListTitle">Eigen lijst invoeren</h2><button type="button" class="outline" id="closeOwnList" aria-label="Sluiten">✕</button></div><p class="sub">Plak je lijst hieronder. Aantallen (2x) en formaten (groot/klein) worden herkend.</p><textarea id="ownListInput" rows="10" style="width:100%;box-sizing:border-box" placeholder="1 Katsura&#10;2 Ukigumo 2x&#10;3 Shishigashira 2x groot 1x klein"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" class="primary" id="compareOwnList">Controleer lijst</button></div><div id="ownListResults" aria-live="polite"></div><div id="ownListActions" class="hidden" style="margin-top:12px"><button type="button" class="primary" id="addOwnListSelected">Geselecteerde cultivars toevoegen</button></div></div></div></body></html>`;
+<div id="ownListModal" class="modal-backdrop hidden" style="position:fixed;inset:0;z-index:10000;background:#142018a8;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box" role="dialog" aria-modal="true" aria-labelledby="ownListTitle"><div class="modal-card" style="background:var(--panel,#fff);color:var(--text,#203326);border-radius:18px;padding:18px;box-shadow:0 12px 50px #0005;max-width:760px;width:100%;max-height:90vh;overflow:auto"><div class="sectionhead"><h2 id="ownListTitle">Eigen lijst invoeren</h2><button type="button" class="outline" id="closeOwnList" aria-label="Sluiten">✕</button></div><p class="sub">Plak je lijst hieronder. Aantallen (2x) en formaten (groot/klein) worden herkend.</p><textarea id="ownListInput" rows="10" style="width:100%;box-sizing:border-box" placeholder="1 Katsura&#10;2 Ukigumo 2x&#10;3 Shishigashira 2x groot 1x klein"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" class="primary" id="compareOwnList">Controleer lijst</button></div><div id="ownListResults" aria-live="polite"></div><div id="ownListActions" class="hidden" style="margin-top:12px"><button type="button" class="primary" id="addOwnListSelected">Geselecteerde cultivars toevoegen</button></div></div></div></body></html>`;
  const win=window.open('','_blank');if(!win){toast(listT('allowPopups'));return}win.document.open();win.document.write(html);win.document.close();
 }
 function exportSeedlingsPdf(){
@@ -2730,7 +2730,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
  }
  function renderOwnListResults(){
   const host=$id('ownListResults'), actions=$id('ownListActions'); if(!host)return;
-  const existing=ownListRows.filter(x=>x.inCollection), available=ownListRows.filter(x=>x.db&&!x.inCollection), missing=ownListRows.filter(x=>!x.db);
+  const existing=ownListRows.filter(x=>x.inCollection), available=ownListRows.filter(x=>x.db&&x.quantity>x.have), missing=ownListRows.filter(x=>!x.db);
   const escHtml=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   host.innerHTML='<div class="sub" style="margin:8px 0 12px">Totaal '+ownListRows.length+' regels · '+ownListRows.reduce((n,x)=>n+x.quantity,0)+' gewenste exemplaren</div>'+
    '<h3>Al in je collectie ('+existing.length+')</h3>'+ (existing.map(x=>'<p>✓ '+escHtml(x.name)+' — gevraagd '+x.quantity+', aanwezig '+x.have+'</p>').join('')||'<p class="sub">Geen overeenkomsten</p>')+
@@ -2754,7 +2754,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
   const requested=selected.reduce((sum,x)=>sum+x.quantity,0);
   if(currentCount+requested>acerCollectionLimit()){toast(t('wishlistLimit'));switchView('account');return}
   selected.forEach(x=>{
-   const d=x.db, qty=Math.max(1,x.quantity);
+   const d=x.db, qty=Math.max(1,x.quantity-x.have);
    const specimens=Array.from({length:Math.min(qty,50)},(_,i)=>({id:makeId(),name:x.sizes[i]?.size||'',year:'',nursery:'',placement:'',location:'',notes:x.sizes[i]?.size?'Formaat: '+x.sizes[i].size:'',photos:[]}));
    collection.unshift({id:makeId(),cultivarId:d.id,name:d.name,quantity:qty,species:(d.latin||'').split("'")[0],year:'',growingYear:'',nursery:'',introducer:'',location:'',placement:'',notes:'Toegevoegd vanuit Eigen lijst invoeren',specimens});
   });
