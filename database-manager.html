@@ -1356,26 +1356,41 @@ $('uploadGithub').onclick=async()=>{
  if(!token){alert('Voer eerst je GitHub-token in.');$('githubToken').focus();return;}
  if(!isRestore&&!confirm('De volledige database wordt naar GitHub geüpload. GitHub controleert het bestand, maakt eerst een back-up van de huidige database en publiceert daarna de nieuwe versie. Doorgaan?'))return;
  const btn=$('uploadGithub');btn.disabled=true;btn.textContent='Bezig met uploaden…';
+ let currentStage='Voorbereiden';
  try{
   if($('rememberGithubToken').checked)localStorage.setItem('aa-github-token',token);else{localStorage.removeItem('aa-github-token');sessionStorage.setItem('aa-github-token',token);}
   if(!$('flyoutBackdrop').classList.contains('hidden'))captureFlyoutValues();
-  syncMeta();const uploadDb=clone(db);const currentVersion=readDatabaseVersion(uploadDb).value;if(!isRestore)uploadDb.version=nextDatabaseVersion(uploadDb);const photoToken=$('photoApiToken').value.trim()||localStorage.getItem('aa-photo-api-token')||sessionStorage.getItem('aa-photo-api-token')||'';if(photoToken){sessionStorage.setItem('aa-photo-api-token',photoToken);if($('rememberPhotoApiToken').checked)localStorage.setItem('aa-photo-api-token',photoToken);else localStorage.removeItem('aa-photo-api-token');}const photoResult=$('uploadPhotosToCloudflare').checked?await uploadDataPhotosToR2(uploadDb,photoToken):{uploaded:0,kept:0,skipped:true};
+  syncMeta();const uploadDb=clone(db);const currentVersion=readDatabaseVersion(uploadDb).value;if(!isRestore)uploadDb.version=nextDatabaseVersion(uploadDb);
+  const photoToken=$('photoApiToken').value.trim()||localStorage.getItem('aa-photo-api-token')||sessionStorage.getItem('aa-photo-api-token')||'';
+  if(photoToken){sessionStorage.setItem('aa-photo-api-token',photoToken);if($('rememberPhotoApiToken').checked)localStorage.setItem('aa-photo-api-token',photoToken);else localStorage.removeItem('aa-photo-api-token');}
+  currentStage='Foto’s controleren en eventueel uploaden';
+  $('uploadInfo').textContent=currentStage+'…';
+  const photoResult=$('uploadPhotosToCloudflare').checked?await uploadDataPhotosToR2(uploadDb,photoToken):{uploaded:0,kept:0,skipped:true};
+  currentStage='Databaseback-ups controleren en veiligstellen';
+  $('uploadInfo').textContent=currentStage+' (maximaal 5 versies)…';
   const backupResult=await rotateDatabaseBackups(token);
   $('backupInfo').textContent='Back-up gemaakt van online database v'+backupResult.version+'. '+backupResult.count+' van maximaal 5 versies veiliggesteld.';
+  currentStage='Database voorbereiden voor GitHub';
   const raw=JSON.stringify(uploadDb);
   const bytes=new TextEncoder().encode(raw);
   const encoded=bytesToBase64(bytes);
+  const sizeMB=(bytes.length/1024/1024).toFixed(2);
   const path='incoming/cultivar-database.json';
   const headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
+  currentStage='GitHub: bestaande upload controleren';
+  $('uploadInfo').textContent=currentStage+' · '+sizeMB+' MB…';
   const get=await fetch('https://api.github.com/repos/aceratlas/acer-atlas/contents/'+path,{headers});
   let sha=null;if(get.ok){const current=await get.json();sha=current.sha;}else if(get.status!==404){const err=await get.json().catch(()=>({}));throw new Error(err.message||'GitHub kon de bestaande upload niet controleren.');}
+  currentStage='GitHub: databasebestand versturen';
+  $('uploadInfo').textContent=currentStage+' · '+sizeMB+' MB…';
   const put=await fetch('https://api.github.com/repos/aceratlas/acer-atlas/contents/'+path,{method:'PUT',headers,body:JSON.stringify({message:'Upload Acer Atlas database v'+uploadDb.version,content:encoded,branch:'main',...(sha?{sha}:{})})});
   const result=await put.json().catch(()=>({}));
   if(!put.ok)throw new Error(result.message||'GitHub heeft de upload geweigerd ('+put.status+').');
+  currentStage='Concept lokaal bijwerken';
   db=uploadDb;syncMeta();try{await saveLocalDraft(db);}catch(draftError){$('draftInfo').textContent='Publicatie is ontvangen, maar het lokale concept kon niet worden bijgewerkt: '+draftError.message;}
-  $('uploadInfo').textContent=isRestore?'Herstel ontvangen door GitHub: back-upinhoud gepubliceerd als database v'+uploadDb.version+'. '+(photoResult.skipped?'Foto-upload overgeslagen; fotoverwijzingen ongewijzigd':photoResult.uploaded+' foto(’s) naar R2 geüpload'+(photoResult.kept?'; '+photoResult.kept+' niet-ondersteunde foto(’s) blijven in de JSON':''))+'. Commit: '+(result.commit?.sha||'aangemaakt')+'.':'Upload ontvangen door GitHub. Database v'+currentVersion+' → v'+uploadDb.version+' wordt nu automatisch gevalideerd en gepubliceerd. '+(photoResult.skipped?'Foto-upload overgeslagen; fotoverwijzingen ongewijzigd':photoResult.uploaded+' foto(’s) naar R2 geüpload'+(photoResult.kept?'; '+photoResult.kept+' niet-ondersteunde foto(’s) blijven in de JSON':''))+'. Commit: '+(result.commit?.sha||'aangemaakt')+'.';
+  $('uploadInfo').textContent=isRestore?'Herstel ontvangen door GitHub: back-upinhoud gepubliceerd als database v'+uploadDb.version+'. '+(photoResult.skipped?'Foto-upload overgeslagen; fotoverwijzingen ongewijzigd':photoResult.uploaded+' foto(’s) naar R2 geüpload'+(photoResult.kept?'; '+photoResult.kept+' niet-ondersteunde foto(’s) blijven in de JSON':''))+'. Commit: '+(result.commit?.sha||'aangemaakt')+'.':'Upload ontvangen door GitHub. Database v'+currentVersion+' → v'+uploadDb.version+' wordt nu automatisch gevalideerd en gepubliceerd. Bestand: '+sizeMB+' MB. '+(photoResult.skipped?'Foto-upload overgeslagen; fotoverwijzingen ongewijzigd':photoResult.uploaded+' foto(’s) naar R2 geüpload'+(photoResult.kept?'; '+photoResult.kept+' niet-ondersteunde foto(’s) blijven in de JSON':''))+'. Commit: '+(result.commit?.sha||'aangemaakt')+'.';
   $('status').textContent='Upload naar incoming geslaagd. GitHub Actions voert nu de validatie en publicatie uit.';
- }catch(e){$('uploadInfo').textContent='Upload mislukt: '+e.message;alert('Upload mislukt: '+e.message);}
+ }catch(e){const detail=(e&&e.message)?e.message:String(e);$('uploadInfo').textContent='Upload mislukt tijdens: '+currentStage+'. '+detail;alert('Upload mislukt tijdens: '+currentStage+'\n\n'+detail);}
  finally{btn.disabled=false;btn.textContent='Database publiceren';}
 };
 
