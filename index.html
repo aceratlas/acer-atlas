@@ -2580,9 +2580,15 @@ $('exportWishlistPdf')?.addEventListener('click',exportWishlistPdf);$('exportSee
     }
    }
   }catch(overrideError){console.warn('Acer Atlas cultivar overrides unavailable:',overrideError);}
-   const dbVersionLabel = $('cultivarDbVersion');
-   if(dbVersionLabel){dbVersionLabel.textContent = `DB v${payload.version || 'onbekend'}`; dbVersionLabel.hidden = false;}
   if(!Array.isArray(payload.records) || payload.records.length !== payload.record_count) throw new Error('unexpected cultivar count');
+  const dbVersionLabel = $('cultivarDbVersion');
+  if(dbVersionLabel){
+   const cultivarCount = payload.records.length;
+   const countLabel = new Intl.NumberFormat(document.documentElement.lang || 'nl').format(cultivarCount);
+   const cultivarWord = ({nl:'cultivars',en:'cultivars',de:'Sorten',fr:'cultivars'})[(document.documentElement.lang || 'nl').slice(0,2)] || 'cultivars';
+   dbVersionLabel.textContent = `DB v${payload.version || 'onbekend'} · ${countLabel} ${cultivarWord}`;
+   dbVersionLabel.hidden = false;
+  }
   const old = DATA;
   const oldByName = new Map(old.map(item => [normCultivar(item.name), item]));
   DATA = payload.records.map(rec => {
