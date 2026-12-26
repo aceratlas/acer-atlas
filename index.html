@@ -2879,20 +2879,20 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
      const left=side===0?0:viewport.width*0.5;
      const right=side===0?viewport.width*0.5:viewport.width;
      const sideItems=items.filter(z=>z.x>=left&&z.x<right).sort((a,b)=>b.y-a.y||a.x-b.x);
-     const numbered=sideItems.filter(z=>z.x<left+70&&/^\\d{1,3}$/.test(z.str));
+     const numbered=sideItems.filter(z=>z.x<left+70&&/^\d{1,3}$/.test(z.str));
      for(const numberItem of numbered){
       const sameRow=sideItems.filter(z=>Math.abs(z.y-numberItem.y)<=3.5);
       const nameItems=sameRow.filter(z=>z.x>=numberItem.x+95&&z.x<right-25).sort((a,b)=>a.x-b.x);
-      let name=nameItems.map(z=>z.str).join(' ').replace(/\\s+/g,' ').trim();
+      let name=nameItems.map(z=>z.str).join(' ').replace(/\s+/g,' ').trim();
       // Join a wrapped continuation only when it is close below and in the cultivar-name column.
-      const continuation=sideItems.filter(z=>z.y<numberItem.y&&z.y>numberItem.y-18&&z.x>=numberItem.x+95&&z.x<right-25&&!/^\\d{1,3}$/.test(z.str));
+      const continuation=sideItems.filter(z=>z.y<numberItem.y&&z.y>numberItem.y-18&&z.x>=numberItem.x+95&&z.x<right-25&&!/^\d{1,3}$/.test(z.str));
       if(continuation.length&&name){
        const nearestY=Math.max(...continuation.map(z=>z.y));
        if(numberItem.y-nearestY<16)name+=' '+continuation.filter(z=>Math.abs(z.y-nearestY)<2.5).sort((a,b)=>a.x-b.x).map(z=>z.str).join(' ');
       }
-      name=name.replace(/\\s+/g,' ').replace(/[’‘]/g,"'").replace(/'+$/,'').trim();
+      name=name.replace(/\s+/g,' ').replace(/[’‘]/g,"'").replace(/'+$/,'').trim();
       // Reject species labels, group numbers, headings and empty rows; keep cultivar text only.
-      if(name.length>1&&!/^(Acer|A\\.\\s*shirasawanum|A\\.\\s*japonicum|Art|Sorte|Gruppe|No\\.)$/i.test(name)&&!/^\\d+$/.test(name)){
+      if(name.length>1&&!/^(Acer|A\.\s*shirasawanum|A\.\s*japonicum|Art|Sorte|Gruppe|No\\.)$/i.test(name)&&!/^\d+$/.test(name)){
        cultivarRows.push({number:Number(numberItem.str),name});
       }
      }
