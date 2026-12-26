@@ -347,6 +347,26 @@ function restoreManagerState(){let s;try{s=JSON.parse(sessionStorage.getItem(MAN
 document.addEventListener('input',e=>{if(e.target.closest('main'))rememberManagerState();});document.addEventListener('change',e=>{if(e.target.closest('main'))rememberManagerState();});document.addEventListener('click',()=>setTimeout(rememberManagerState,0));window.addEventListener('scroll',rememberManagerState,{passive:true});window.addEventListener('pagehide',rememberManagerState);
 
 const $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x));
+function normManagerCultivar(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function mergeCultivarOverrides(base,overrides){
+ const merged=clone(base);
+ if(!Array.isArray(merged.records))throw new Error('Basisdatabase bevat geen records-array.');
+ for(const override of (Array.isArray(overrides?.records)?overrides.records:[])){
+  const fullKey=normManagerCultivar(override.match_name||override.name||'');
+  const cultivarKey=fullKey.replace(/^acerjaponicum/,'').replace(/^acerpalmatum/,'');
+  const target=merged.records.find(record=>{
+   const key=normManagerCultivar(record.name||'');
+   return key===fullKey||(cultivarKey&&key.endsWith(cultivarKey));
+  });
+  if(override.is_new_record){const fresh=clone(override);delete fresh.is_new_record;merged.records.push(fresh);}
+  else if(target){Object.assign(target,clone(override));delete target.match_name;}
+ }
+ if(overrides?.version)merged.version=overrides.version;
+ merged.record_count=merged.records.length;
+ merged.records_count=merged.records.length;
+ merged.photo_count=merged.records.reduce((n,r)=>n+(Array.isArray(r.photos)?r.photos.length:0),0);
+ return merged;
+}
 const AI_SOURCE_SETTINGS_KEY='aa-ai-source-settings-v1';
 const DEFAULT_AI_SOURCES=[{name:'MrMaple',url:'https://mrmaple.com/',active:true,priority:2,domain:'mrmaple.com'},{name:'Baumschule Nielsen',url:'https://baumschule-nielsen.de/',active:true,priority:3,domain:'baumschule-nielsen.de'},{name:'The Maple Nursery (België)',url:'https://themaplenursery.com/',active:true,priority:4,domain:'themaplenursery.com'},...Array.from({length:6},(_,i)=>({name:'',url:'',active:false,priority:i+5}))];
 function readAiSourceSettings(){
@@ -646,7 +666,7 @@ function exportDatabase(){
 }
 $('file').onchange=async e=>{try{if(e.target.files[0])load(JSON.parse(await e.target.files[0].text()));}catch(err){alert('Database kon niet worden geopend: '+err.message);}};
 async function loadLiveDatabase(){
- const urls=['./cultivar-database.json?v=10.8.40','https://aceratlas.github.io/acer-atlas/cultivar-database.json?v=10.8.40'];
+ const urls=['./cultivar-database.json?v=10.8.129','https://aceratlas.github.io/acer-atlas/cultivar-database.json?v=10.8.129'];
  const failures=[];
  for(const url of urls){
   try{
@@ -654,9 +674,14 @@ async function loadLiveDatabase(){
    if(!res.ok)throw new Error('HTTP '+res.status);
    const payload=await res.json();
    if(!payload||!Array.isArray(payload.records)||payload.records.length===0)throw new Error('Geen records-array of database is leeg.');
-   if(payload.record_count!==undefined&&Number(payload.record_count)!==payload.records.length)throw new Error('Aantal records wijkt af: '+payload.records.length+' ontvangen, '+payload.record_count+' verwacht.');
-   load(payload);
-   $('draftInfo').textContent='Actuele database van GitHub geladen ('+payload.records.length+' cultivars).';
+   if(payload.record_count!==undefined&&Number(payload.record_count)!==payload.records.length)throw new Error('Aantal basisrecords wijkt af: '+payload.records.length+' ontvangen, '+payload.record_count+' verwacht.');
+   const overrideUrl=new URL('./cultivar-overrides.json?v=10.8.129',new URL(url,location.href)).toString();
+   const overrideResponse=await fetch(overrideUrl,{cache:'no-store'});
+   if(!overrideResponse.ok)throw new Error('Aanvullende cultivarcorrecties konden niet worden geladen (HTTP '+overrideResponse.status+').');
+   const overridePayload=await overrideResponse.json();
+   const effective=mergeCultivarOverrides(payload,overridePayload);
+   load(effective);
+   $('draftInfo').textContent='Actuele samengestelde database geladen: basis v'+(payload.version||'?')+' + correcties v'+(overridePayload.version||'?')+' · '+effective.records.length+' cultivars.';
    return;
   }catch(error){failures.push(url+': '+(error.message||error));}
  }
@@ -1268,9 +1293,14 @@ async function githubWrite(path,content,message,token){
 async function rotateDatabaseBackups(token){
  const live=await fetch('./cultivar-database.json?backup='+Date.now(),{cache:'no-store'});
  if(!live.ok)throw new Error('De huidige online database kon niet worden gelezen; er is niets gepubliceerd.');
- const liveText=await live.text();
- const liveDb=JSON.parse(liveText);
- const liveVersion=readDatabaseVersion(liveDb).value;
+ const baseText=await live.text();
+ const liveDb=JSON.parse(baseText);
+ const overrideResponse=await fetch('./cultivar-overrides.json?backup='+Date.now(),{cache:'no-store'});
+ if(!overrideResponse.ok)throw new Error('De aanvullende cultivarcorrecties konden niet worden gelezen; er is geen onvolledige back-up gemaakt.');
+ const overrideDb=await overrideResponse.json();
+ const effectiveDb=mergeCultivarOverrides(liveDb,overrideDb);
+ const liveText=JSON.stringify(effectiveDb);
+ const liveVersion=readDatabaseVersion(effectiveDb).value;
  const existing=[];
  for(const path of BACKUP_PATHS){const raw=await githubRaw(path);if(raw)existing.push(raw);}
  const unique=new Map();
