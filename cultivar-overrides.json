@@ -459,12 +459,12 @@
       "is_new_record": true,
       "id": "bernd-2026-beni-yubi-gohan",
       "name": "Beni yubi gohan",
-      "accepted_name": "Acer 'Beni yubi gohan'",
+      "accepted_name": "Acer palmatum 'Beni yubi gohan'",
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Compacte, fijnbladige cultivar uit de linearilobum-groep. Smalle, lintvormige bladeren openen bronsrood en verkleuren naar diep purperrood; de herfstkleur is scharlakenrood.",
+        "en": "Compact, fine-leaved linearilobum-type cultivar. Narrow strap-like leaves emerge bronze-red, mature to deep purple-red and turn scarlet in autumn."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -480,13 +480,19 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Conifer Kingdom — Beni yubi gohan",
+          "url": "https://www.coniferkingdom.com/acer-palmatum-beni-yubi-gohan",
+          "supports": "Acer palmatum; smalle strap-like bladeren, purperrood blad, scharlaken herfstkleur, compacte groei."
+        },
+        {
+          "title": "Junker's Nursery — Acer palmatum cultivars",
+          "url": "https://www.junker.co.uk/acer5.htm",
+          "supports": "Beni ubi gohon: linearilobum-type, smalle bladeren, bronsrood tot purperrood, dwergachtig."
         }
       ],
       "historical_notes": {
@@ -494,15 +500,15 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
+        "botanical_name": "Acer palmatum",
         "cultivar_name": "Beni yubi gohan",
         "synonyms": [],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -561,12 +567,12 @@
       "is_new_record": true,
       "id": "bernd-2026-cascade-gold",
       "name": "Cascade Gold",
-      "accepted_name": "Acer 'Cascade Gold'",
+      "accepted_name": "Acer palmatum 'Cascade Gold'",
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Langzaam groeiende, compacte treurvorm met diep ingesneden blad. Het blad loopt goudgeel uit met oranjerode rand, wordt lichtgroen in de zomer en kleurt oranjegeel tot oranjerood in de herfst.",
+        "en": "Slow-growing compact weeping form with deeply dissected foliage. Leaves emerge golden yellow with orange-red margins, become light green in summer and turn orange-yellow to orange-red in autumn."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -582,13 +588,14 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Promesse de Fleurs — Cascade Gold",
+          "url": "https://www.promessedefleurs.nl/heesters/heesters-per-ras/japanse-esdoorns/acer-palmatum-cascade-gold-japanse-esdoorn.html",
+          "supports": "Soort, groeiwijze, bladkleur door de seizoenen, hoogte en groeisnelheid."
         }
       ],
       "historical_notes": {
@@ -596,15 +603,15 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
+        "botanical_name": "Acer palmatum",
         "cultivar_name": "Cascade Gold",
         "synonyms": [],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -612,12 +619,12 @@
       "is_new_record": true,
       "id": "bernd-2026-herhaim",
       "name": "Herhaim",
-      "accepted_name": "Acer 'Herhaim'",
+      "accepted_name": "Acer palmatum 'Herhaim'",
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Japanse esdoorn met goede vertakking, groen blad en opvallende goudgele herfstkleur. De wintertakken zijn rood; compacte, ongeveer bolvormige groei.",
+        "en": "Japanese maple with good branching, green foliage and notable golden autumn colour. Winter branches are red; growth is compact and roughly rounded."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -633,13 +640,19 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Esveld Shop — Herhaim",
+          "url": "https://esveld.shop/a/product/acer-palmatum-herhaim/",
+          "supports": "Acer palmatum; vertakking, goudgele herfstkleur, rode wintertakken en bolvormige habitus."
+        },
+        {
+          "title": "The Palm Centre — Herhaim",
+          "url": "https://palmcentre.co.uk/products/outdoor-plants/japanese-acers-acer-palmatum/acer-palmatum-herhaim/",
+          "supports": "Acer palmatum cultivar-identificatie."
         }
       ],
       "historical_notes": {
@@ -647,15 +660,15 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
+        "botanical_name": "Acer palmatum",
         "cultivar_name": "Herhaim",
         "synonyms": [],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -714,12 +727,15 @@
       "is_new_record": true,
       "id": "bernd-2026-iso-chidori",
       "name": "Iso-chidori",
-      "accepted_name": "Acer 'Iso-chidori'",
-      "synonyms": [],
+      "accepted_name": "Acer palmatum 'Iso-chidori'",
+      "synonyms": [
+        "Chiba-yatsubusa",
+        "Kashima-yatsubusa"
+      ],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Dwergvormige, langzaam groeiende Japanse esdoorn. De RHS plaatst deze cultivar in de groep compacte, langzaam groeiende Acers die geschikt zijn voor potten en kleine tuinen.",
+        "en": "Dwarf, slow-growing Japanese maple. RHS places this cultivar among compact, slow-growing acers suited to containers and small gardens."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -735,13 +751,14 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "RHS — Iso-chidori",
+          "url": "https://www.rhs.org.uk/plants/269435/acer-palmatum-iso-chidori-dw/details",
+          "supports": "Geaccepteerde naam, synoniemen Chiba-yatsubusa en Kashima-yatsubusa, dwerggroep."
         }
       ],
       "historical_notes": {
@@ -749,15 +766,18 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
+        "botanical_name": "Acer palmatum",
         "cultivar_name": "Iso-chidori",
-        "synonyms": [],
+        "synonyms": [
+          "Chiba-yatsubusa",
+          "Kashima-yatsubusa"
+        ],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -765,12 +785,12 @@
       "is_new_record": true,
       "id": "bernd-2026-julia",
       "name": "Julia",
-      "accepted_name": "Acer 'Julia'",
+      "accepted_name": "Acer palmatum 'Julia'",
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Cultivar met reticulatie: licht crèmegroen blad met opvallende donkergroene nerven. De tekening vervaagt gedurende de zomer; de herfstkleur loopt uiteen van geel tot oranje.",
+        "en": "Reticulated cultivar with creamy light-green foliage and pronounced dark-green veining. The pattern fades through summer; autumn colour ranges from yellow to orange."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -786,13 +806,19 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "MrMaple — Julia",
+          "url": "https://mrmaple.com/collections/gallons/products/acer-palmatum-julia-japanese-maple",
+          "supports": "Bladtekening, seizoensverloop, volwassen formaat."
+        },
+        {
+          "title": "Maple Ridge Nursery — Julia",
+          "url": "https://japanesemaplesandconifers.com/products/acer-palmatum-julia",
+          "supports": "Reticulated variegation and autumn colour."
         }
       ],
       "historical_notes": {
@@ -800,28 +826,28 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
+        "botanical_name": "Acer palmatum",
         "cultivar_name": "Julia",
         "synonyms": [],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
     {
       "is_new_record": true,
       "id": "bernd-2026-little-mikawa",
-      "name": "Little mikawa",
-      "accepted_name": "Acer 'Little mikawa'",
+      "name": "Little Mikawa",
+      "accepted_name": "Acer palmatum 'Little Mikawa'",
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Compacte dwergvorm met onregelmatige groei en groen blad dat in de herfst oranje-rood kleurt. Esveld vermeldt een hoogte van ongeveer 50–75 cm.",
+        "en": "Compact dwarf form with irregular growth and green foliage turning orange-red in autumn. Esveld lists a height of about 50–75 cm."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -837,13 +863,19 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Esveld Shop — Little Mikawa",
+          "url": "https://esveld.shop/a/product/acer-palmatum-little-mikawa/",
+          "supports": "Acer palmatum; dwergvorm, bladkleur, habitus en hoogte."
+        },
+        {
+          "title": "Bays Nursery & Acer Centre — Little Mikawa",
+          "url": "https://www.baysnurseryandacercentre.co.uk/our-plant-varieties/acer-palmatum",
+          "supports": "Klein, gelaagd blad; licht geelgroen in voorjaar, donkerder groen in zomer, oranje/goud/rood in herfst."
         }
       ],
       "historical_notes": {
@@ -851,28 +883,28 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
-        "cultivar_name": "Little mikawa",
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Little Mikawa",
         "synonyms": [],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
     {
       "is_new_record": true,
       "id": "bernd-2026-mapi-no-machi-hime",
-      "name": "Mapi-no-machi hime",
-      "accepted_name": "Acer 'Mapi-no-machi hime'",
+      "name": "Mapi-no-machi-hime",
+      "accepted_name": "Acer palmatum 'Mapi-no-machi-hime'",
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Kleine, dichte en compacte struikvorm. Jong blad is lichtgroen met een rode bladrand; in de herfst kleurt het oranje en rood.",
+        "en": "Small, dense and compact shrub-like form. Young foliage is light green with red margins, turning orange and red in autumn."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -888,13 +920,19 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "RHS — Mapi-no-machi-hime",
+          "url": "https://www.rhs.org.uk/plants/45036/acer-palmatum-mapi-no-machi-hime-dw/details",
+          "supports": "Geaccepteerde naam, compacte habitus en bladkleur door de seizoenen."
+        },
+        {
+          "title": "Junker's Nursery — Mapi-no-machi hime",
+          "url": "https://www.junker.co.uk/acer12.htm",
+          "supports": "Compacte groei en rode bladrand op jong blad; Little Princess wordt als foutieve naam vermeld."
         }
       ],
       "historical_notes": {
@@ -902,15 +940,15 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
-        "cultivar_name": "Mapi-no-machi hime",
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Mapi-no-machi-hime",
         "synonyms": [],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -918,20 +956,22 @@
       "is_new_record": true,
       "id": "bernd-2026-metamorphosa",
       "name": "Metamorphosa",
-      "accepted_name": "Acer 'Metamorphosa'",
-      "synonyms": [],
+      "accepted_name": "Acer palmatum 'Metamorphosa' ('ARJOS1')",
+      "synonyms": [
+        "ARJOS1"
+      ],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Compacte, struikvormige cultivar met diep ingesneden blad dat voortdurend van kleur verandert: geel met roze rand in het voorjaar, later groen met roze/witte rand, vervolgens oranjerood en uiteindelijk roodviolet in de herfst.",
+        "en": "Compact shrubby cultivar with deeply cut foliage that changes colour through the season: yellow with pink margins in spring, later green with pink/white margins, then orange-red and finally red-violet in autumn."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
         "en": "Not yet documented."
       },
       "selector_or_introducer": {
-        "nl": "Onbekend",
-        "en": "Unknown"
+        "nl": "Van Meuwen en Keijzer (Solid Plants)",
+        "en": "Van Meuwen and Keijzer (Solid Plants)"
       },
       "origin": {
         "nl": "Onbekend",
@@ -939,42 +979,55 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "RHS — Metamorphosa / ARJOS1",
+          "url": "https://www.rhs.org.uk/plants/371580/acer-palmatum-metamorphosa-arjos1/details",
+          "supports": "Geaccepteerde naam/handelsnaam, bladverloop en compacte habitus."
+        },
+        {
+          "title": "Esveld — ARJOS1 (Metamorphosa)",
+          "url": "https://esveld.nl/a/product/acer-palmatum-arjos1-metamorphosa/",
+          "supports": "Nederlandse introductie, hoogte, bladkleuren, bladgrootte en habitus."
+        },
+        {
+          "title": "Spring Meadow Nursery — Metamorphosa",
+          "url": "https://springmeadownursery.com/plantfinder/metamorphosa-00500",
+          "supports": "Breeders Van Meuwen en Keijzer; cultivarcode ARJOS1 en kenmerken."
         }
       ],
       "historical_notes": {
         "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
         "en": "Selector, introduction year and origin not yet established."
       },
-      "review_needed": true,
-      "species": "Acer",
+      "review_needed": false,
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
+        "botanical_name": "Acer palmatum",
         "cultivar_name": "Metamorphosa",
-        "synonyms": [],
+        "synonyms": [
+          "ARJOS1"
+        ],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-breeder-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
     {
       "is_new_record": true,
       "id": "bernd-2026-mikawa-nishiki",
-      "name": "Mikawa-nishiki",
-      "accepted_name": "Acer 'Mikawa-nishiki'",
+      "name": "Mikawa Nishiki",
+      "accepted_name": "Acer palmatum 'Mikawa Nishiki'",
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Bonte Japanse esdoorn met roze, groene en witte bladtekening. Bij sterke bontheid kan het jonge blad lichtroze zijn met groene centra; later overheerst witbont op groen blad. Herfstkleur oranje tot rood.",
+        "en": "Variegated Japanese maple with pink, green and white foliage. At peak variegation young leaves can be light pink with green centres; later white variegation predominates on green leaves. Autumn colour orange to red."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -990,13 +1043,14 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Maple Ridge Nursery — Mikawa Nishiki",
+          "url": "https://japanesemaplesandconifers.com/collections/japanese-maples-and-conifers/products/acer-palmatum-mikawa-nishiki-variegated-japanese-maple",
+          "supports": "Bladtekening, lichtbehoefte, groeiwijze en herfstkleur."
         }
       ],
       "historical_notes": {
@@ -1004,15 +1058,15 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
-        "cultivar_name": "Mikawa-nishiki",
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Mikawa Nishiki",
         "synonyms": [],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -1071,12 +1125,12 @@
       "is_new_record": true,
       "id": "bernd-2026-rite-of-spring",
       "name": "Rite of Spring",
-      "accepted_name": "Acer 'Rite of Spring'",
+      "accepted_name": "Acer palmatum 'Rite of Spring'",
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Japanse esdoorn met diep gelobd, rood tot roodbruin blad. De bladvorm wijst op verwantschap met de Matsumurae-groep. Na tien jaar circa 2,5 meter hoog.",
+        "en": "Japanese maple with deeply lobed red to reddish-brown foliage. Leaf form indicates affinity with the Matsumurae group. About 2.5 m tall after ten years."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -1092,13 +1146,14 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Esveld — Rite of Spring",
+          "url": "https://esveld.nl/a/product/acer-palmatum-rite-of-spring/",
+          "supports": "Bladkleur, bladlobben, Matsumurae-affiniteit, hoogte en bloeitijd."
         }
       ],
       "historical_notes": {
@@ -1106,15 +1161,15 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
+        "botanical_name": "Acer palmatum",
         "cultivar_name": "Rite of Spring",
         "synonyms": [],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -1122,12 +1177,17 @@
       "is_new_record": true,
       "id": "bernd-2026-ryusei",
       "name": "Ryūsei",
-      "accepted_name": "Acer 'Ryūsei'",
-      "synonyms": [],
+      "accepted_name": "Acer palmatum 'Ryūsei'",
+      "synonyms": [
+        "Ryu sei",
+        "Ryusei",
+        "Ryusen",
+        "Ryūsen"
+      ],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Sterk treurende Japanse esdoorn met groene, handvormig gelobde bladeren. Het blad loopt geelgroen uit, wordt donkergroen in de zomer en kleurt oranje tot rood in de herfst. De naam Ryūsei wordt door gespecialiseerde bronnen als oorspronkelijke naam genoemd; Ryusen/Ryūsen komt ook als handelsnaam voor.",
+        "en": "Strongly weeping Japanese maple with green palmate leaves. Foliage emerges yellow-green, becomes dark green in summer and turns orange to red in autumn. Specialist sources identify Ryūsei as the original name; Ryusen/Ryūsen is also used commercially."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -1143,13 +1203,19 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "RHS — Ryū-sei",
+          "url": "https://www.rhs.org.uk/plants/374703/acer-palmatum-ry%C5%AB-sei/details",
+          "supports": "Weeping habit, bladkleur en groeikenmerken."
+        },
+        {
+          "title": "Maillot Érable — Ryu sei",
+          "url": "https://www.maillot-erable.com/front/article.php?download=1&id=868",
+          "supports": "Naamgeschiedenis, oorspronkelijke naam, Europese introductie en bladkenmerken."
         }
       ],
       "historical_notes": {
@@ -1157,15 +1223,20 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
+        "botanical_name": "Acer palmatum",
         "cultivar_name": "Ryūsei",
-        "synonyms": [],
+        "synonyms": [
+          "Ryu sei",
+          "Ryusei",
+          "Ryusen",
+          "Ryūsen"
+        ],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-synonyms",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -1223,13 +1294,13 @@
     {
       "is_new_record": true,
       "id": "bernd-2026-shishio-hime",
-      "name": "Shishio hime",
-      "accepted_name": "Acer 'Shishio hime'",
+      "name": "Shishio-hime",
+      "accepted_name": "Acer palmatum 'Shishio-hime'",
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Compacte dwergcultivar met kleine bladeren. Jong blad heeft een helderrode rand; de herfstkleur varieert van helder rood tot diep kastanjebruin.",
+        "en": "Compact dwarf cultivar with small leaves. Young foliage has a bright red margin; autumn colour ranges from bright red to deep maroon."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -1245,13 +1316,19 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "RHS — Shishio-hime",
+          "url": "https://www.rhs.org.uk/plants/269441/acer-palmatum-shishio-hime-dw/details",
+          "supports": "Geaccepteerde naam en dwergclassificatie."
+        },
+        {
+          "title": "MrMaple — Shishiohime",
+          "url": "https://mrmaple.com/products/buy-acer-palmatum-shishiohime-dwarf-japanese-maple",
+          "supports": "Compacte dwerggroei, kleine bladeren, rode bladrand en herfstkleur."
         }
       ],
       "historical_notes": {
@@ -1259,15 +1336,15 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
-        "cultivar_name": "Shishio hime",
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Shishio-hime",
         "synonyms": [],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -1325,13 +1402,15 @@
     {
       "is_new_record": true,
       "id": "bernd-2026-stanley-park",
-      "name": "Stanley Park",
-      "accepted_name": "Acer 'Stanley Park'",
-      "synonyms": [],
+      "name": "Stanley's Unknown",
+      "accepted_name": "Acer palmatum 'Stanley's Unknown'",
+      "synonyms": [
+        "Stanley Park"
+      ],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Esveld behandelt ‘Stanley Park’ als synoniem van ‘Stanley's Unknown’. De cultivar wordt daarom onder de voorkeursnaam ‘Stanley's Unknown’ opgenomen; aanvullende kenmerken zijn nog niet voldoende bevestigd.",
+        "en": "Esveld treats 'Stanley Park' as a synonym of 'Stanley's Unknown'. The cultivar is therefore listed under the preferred name 'Stanley's Unknown'; further characteristics are not yet sufficiently confirmed."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -1347,13 +1426,14 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Aangevuld met gegevens uit gespecialiseerde kwekerijen en botanische referentiebronnen; controleerstatus blijft zichtbaar waar bronnen niet volledig overeenstemmen.",
+        "en": "Enriched from specialist nurseries and botanical reference sources; review status remains visible where sources do not fully agree."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Esveld — Stanley Park",
+          "url": "https://esveld.nl/a/product/acer-palmatum-stanley-park/",
+          "supports": "Geeft expliciet aan dat Stanley Park een synoniem is van Acer palmatum 'Stanley's Unknown'."
         }
       ],
       "historical_notes": {
@@ -1361,15 +1441,17 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
-        "cultivar_name": "Stanley Park",
-        "synonyms": [],
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Stanley's Unknown",
+        "synonyms": [
+          "Stanley Park"
+        ],
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "nomenclature-reviewed",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -1476,5 +1558,5 @@
       "photo_status": "no-photo"
     }
   ],
-  "version": "8.2.338"
+  "version": "8.2.339"
 }
