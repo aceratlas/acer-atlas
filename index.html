@@ -2829,7 +2829,50 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
    '<h3>Al in je collectie ('+existing.length+')</h3>'+ (existing.map(x=>'<p>✓ '+escHtml(x.name)+' — gevraagd '+x.quantity+', aanwezig '+x.have+'</p>').join('')||'<p class="sub">Geen overeenkomsten</p>')+
    '<h3>Beschikbaar in de encyclopedie ('+available.length+')</h3>'+ (available.map((x,i)=>'<label style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)"><input type="checkbox" data-own-add="'+x.index+'" checked><span><b>'+escHtml(x.name)+'</b> · '+Math.max(0,x.quantity-x.have)+' extra toe te voegen'+(x.have?' (al '+x.have+' aanwezig)':'')+(x.sizes.length?' · '+x.sizes.map(z=>z.quantity+'x '+escHtml(z.size)).join(', '):'')+(x.correction?' <small>Suggestie: '+escHtml(x.correction)+'</small>':'')+'</span></label>').join('')||'<p class="sub">Geen nieuwe cultivars om toe te voegen</p>')+
    '<h3>Niet gevonden in database ('+missing.length+')</h3>'+(missing.map(x=>'<p>• '+escHtml(x.name)+' — '+x.quantity+' exemplaar/exemplaren</p>').join('')||'<p class="sub">Geen ontbrekende namen</p>');
-  actions?.classList.toggle('hidden',available.length===0);
+  actions?.classList.toggle('hidden',available.length===0&&existing.length===0);
+  if(actions){
+   let syncButton=$id('syncOwnListDatabase');
+   if(existing.length){
+    if(!syncButton){syncButton=document.createElement('button');syncButton.type='button';syncButton.id='syncOwnListDatabase';syncButton.className='outline';syncButton.style.marginTop='8px';actions.appendChild(syncButton);}
+    syncButton.textContent='Gegevens uit database overnemen ('+existing.length+')';
+    syncButton.classList.remove('hidden');
+   }else if(syncButton)syncButton.classList.add('hidden');
+  }
+ }
+ async function syncOwnListDatabase(){
+  const button=$id('syncOwnListDatabase');if(!button||button.disabled)return;
+  button.disabled=true;const original=button.textContent;button.textContent='Databasegegevens overnemen…';
+  try{
+   const user=acerAuth?.currentUser;
+   if(!user||!user.emailVerified)throw new Error('Log eerst in met je bevestigde Acer Atlas-account.');
+   if(String(user.uid)!==acerActiveStorageUid||acerCloudCollectionSyncUid!==String(user.uid)){
+    const synced=await syncAcerAtlasCollectionOnLogin(user);
+    if(!synced||String(user.uid)!==acerActiveStorageUid||acerCloudCollectionSyncUid!==String(user.uid))throw new Error($id('accountRecoveryStatus')?.textContent||'Je accountopslag is nog niet actief.');
+   }
+   let updated=0,photos=0;
+   ownListRows.filter(x=>x.inCollection&&x.db).forEach(x=>{
+    const d=x.db;
+    const matches=collection.filter(p=>String(p.cultivarId||'')===String(d.id)||normCultivar(p.name||p.cultivar||p.cultivarName||'')===normCultivar(d.name));
+    matches.forEach(target=>{
+     let changed=false;
+     if(!target.cultivarId){target.cultivarId=d.id;changed=true;}
+     if(!target.species&&d.latin){target.species=String(d.latin).split("'")[0].trim();changed=true;}
+     const catalogPhoto=d.image||null;
+     const hasOwnPhotos=(Array.isArray(target.photos)&&target.photos.length>0)||!!target.photo||!!target.coverPhoto;
+     if(catalogPhoto&&!hasOwnPhotos){
+      target.photos=[catalogPhoto];target.photo=catalogPhoto;target.coverPhoto=catalogPhoto;target.encyclopediaPhotos=[catalogPhoto];
+      photos++;changed=true;
+     }else if(catalogPhoto&&(!Array.isArray(target.encyclopediaPhotos)||!target.encyclopediaPhotos.length)){
+      target.encyclopediaPhotos=[catalogPhoto];changed=true;
+     }
+     if(changed)updated++;
+    });
+   });
+   if(updated){await save();renderCollection();renderCards();}
+   toast(updated+' bestaande registraties bijgewerkt; '+photos+' databasefoto\'s overgenomen.');
+   button.textContent='Gegevens overgenomen ('+photos+' foto\'s)';
+  }catch(error){console.error('Acer Atlas: databasegegevens overnemen mislukt.',error);toast('Overnemen mislukt: '+(error?.message||'onbekende fout'));button.textContent=original;}
+  finally{button.disabled=false;}
  }
  function compareOwnList(){
   ownListRows=parseOwnList($id('ownListInput')?.value).map((row,index)=>{
@@ -2967,7 +3010,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
   finally{if(button)button.disabled=false;e.target.value='';}
  });
  $id('compareOwnList')?.addEventListener('click',compareOwnList);
- $id('addOwnListSelected')?.addEventListener('click',addSelectedOwnList);
+ $id('addOwnListSelected')?.addEventListener('click',addSelectedOwnList);\n $id('syncOwnListDatabase')?.addEventListener('click',syncOwnListDatabase);
  $id('ownListModal')?.addEventListener('click',e=>{if(e.target===$id('ownListModal'))$id('ownListModal').classList.add('hidden')});
 window.addEventListener('acerAtlasMsReady',()=>{try{renderCards();renderEncyclopediaSuggestions($('search')?.value||'');const detail=$('detailView');const openId=sessionStorage.getItem('acerAtlasOpenDetailId');if(detail&&!detail.classList.contains('hidden')&&openId){showDetail(openId,sessionStorage.getItem('acerAtlasDetailReturnView')||'encyclopedia');}}catch(error){console.warn('Acer Atlas: MS badge refresh failed.',error);}});
 })();
