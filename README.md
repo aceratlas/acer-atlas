@@ -1,18 +1,20 @@
-# Acer Atlas v10.5.11 — encyclopedie en meertalige correcties
+# Acer Atlas v10.8.111 — Maple Society-soortnomenclatuurcontrole
 
-Deze update bevat:
-- Eén consistente appversie: v10.5.11 (ook in de HTML-versiemetadata).
-- De volledige gefilterde encyclopedielijst wordt in één renderactie opgebouwd. De eerdere asynchrone batches konden door tussentijdse her-renderacties worden afgebroken, waardoor de lijst onvolledig bleef.
-- Sortering gebruikt de juiste taalinstelling voor Nederlands, Engels, Duits en Frans.
-- Bij een nieuw collectie-item wordt de selecteur/introducteur uit de centrale database overgenomen. Als die onbekend is, wordt de melding in de gekozen taal opgeslagen.
-- De persoonlijke collectie en het handmatig toevoegen van een boom blijven toegankelijk zonder account.
-- Nieuwe serviceworker-cache voor v10.5.11.
+Deze update voegt een zichtbare Maple Society-controle toe aan de encyclopedie:
+- Een statuskeurmerk naast de cultivarnaam in de encyclopedie.
+- Een toelichting in het cultivarprofiel met de gematchte botanische soortnaam, status, geaccepteerde naam, bronvermeldingen en vergelijkingsdatum.
+- Ondersteuning voor Nederlands, Engels, Duits en Frans.
+- De controle gebruikt de bestaande referentielijst `maple-society-acer-nomenclature-2021.json` met 2.210 bronvermeldingen.
+- De statussen Accepted, Synonym, Unresolved en meerdere/conflicterende vermeldingen worden afzonderlijk getoond.
 
-De bestaande cultivar-database is niet aangepast. Databaseversie en alle bestaande records blijven behouden.
+**Belangrijk:** de Maple Society-lijst is een botanische soorten- en synoniemenlijst, geen volledige cultivarlijst. Het keurmerk controleert daarom uitsluitend de botanische soortnaam en betekent niet dat The Maple Society de cultivar zelf heeft goedgekeurd of dat de identiteit van een fysieke boom is vastgesteld.
+
+De bestaande cultivar-database is niet aangepast. Alle 1.102 cultivarrecords en bestaande foto's blijven ongewijzigd.
 
 ## Installatie
-Vervang in de GitHub-hoofdmap uitsluitend:
+Vervang in de GitHub-hoofdmap:
 - `index.html`
 - `sw.js`
+- `ms-nomenclature.js`
 
-`cultivar-database.json` hoeft niet opnieuw te worden geüpload.
+Het bestaande bestand `maple-society-acer-nomenclature-2021.json` moet aanwezig blijven. `cultivar-database.json` hoeft niet opnieuw te worden geüpload.
