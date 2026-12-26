@@ -438,7 +438,23 @@
         ],
         "common_name": "Onbekend"
       }
+    },
+    {
+      "match_name": "Krazy Krinkle",
+      "name": "Krazy Krinkle",
+      "accepted_name": "Acer palmatum 'Krazy Krinkle'",
+      "synonyms": [
+        "Kinky Krinkle"
+      ],
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Krazy Krinkle",
+        "synonyms": [
+          "Kinky Krinkle"
+        ],
+        "common_name": "Onbekend"
+      }
     }
   ],
-  "version": "8.2.335"
+  "version": "8.2.336"
 }
