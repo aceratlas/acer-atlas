@@ -1,5 +1,8 @@
-Acer Atlas v10.8.113 — Maple Society-controle herzien
-- Compacte badge “MS ✓” voor geaccepteerde botanische soortnamen; geen badge voor ontbrekende of niet-gecontroleerde matches in de encyclopediekaarten.
+Acer Atlas v10.8.114 — MS-badge zonder vinkje
+- Het vinkje is verwijderd: geaccepteerde botanische soortnamen tonen voortaan alleen “MS”.
+- Overige statussen, de uitgebreide flyout en de database blijven ongewijzigd.
+
+- Compacte badge “MS” zonder vinkje voor geaccepteerde botanische soortnamen; geen badge voor ontbrekende of niet-gecontroleerde matches in de encyclopediekaarten.
 - Uitgebreide Maple Society-nomenclatuur verplaatst naar een uitklapbaar flyout-paneel op de cultivar-detailpagina.
 - Een exacte vermelding met status Accepted krijgt voorrang boven homonieme vermeldingen met dezelfde spelling maar een andere auteur.
 - Alleen echte resterende bronconflicten krijgen de interne aanduiding “Bronafwijking”; de onjuiste veelvuldige meldingen “Controle nodig” verdwijnen.
