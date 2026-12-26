@@ -81,14 +81,8 @@
     const relatedMatches = matches.filter(item => !primaryMatches.includes(item));
     return {state:state,taxon:taxon,matches:primaryMatches,relatedMatches:relatedMatches,statuses:statuses,acceptedNames:acceptedNames};
   }
-  function badge(record) {
-    const info = infoFor(record);
-    if (info.state === 'loading' || info.state === 'noMatch' || info.state === 'notChecked') return '';
-    const labelKey = ({accepted:'accepted',synonym:'synonym',unresolved:'unresolved',misapplied:'misapplied',multiple:'multiple'})[info.state] || 'multiple';
-    const label = info.state === 'accepted' ? 'MS' : 'MS · ' + t(labelKey);
-    const title = info.taxon ? t('taxon') + ': ' + info.taxon + '. ' + t('note') : t('notCheckedNote');
-    return '<span class="ms-nomenclature-badge is-' + escapeHtml(info.state) + '" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(t(labelKey)) + '">' + escapeHtml(label) + '</span>';
-  }
+  // No Maple Society badge in encyclopedia cards; the full check remains in the cultivar detail flyout.
+  function badge() { return ''; }
   function detail(record) {
     const info = infoFor(record);
     if (info.state === 'loading') return '';
@@ -124,7 +118,7 @@
   window.acerAtlasMsBadge = badge;
   window.acerAtlasMsDetail = detail;
   const style = document.createElement('style');
-  style.textContent = '.ms-nomenclature-badge{display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;padding:2px 7px;border:1px solid #cbd9c8;border-radius:999px;font-size:10px;line-height:1.35;font-weight:750;white-space:nowrap;background:#edf3e9;color:#315c3e}.ms-nomenclature-badge.is-synonym{background:#fff3dc;border-color:#ead8ad;color:#79591e}.ms-nomenclature-badge.is-unresolved,.ms-nomenclature-badge.is-multiple,.ms-nomenclature-badge.is-misapplied{background:#f8e9e6;border-color:#e8c9c3;color:#8b4036}.ms-nomenclature-flyout{margin:12px 0 16px;border:1px solid var(--line,#dce3d8);border-radius:12px;background:var(--card,#fff);color:var(--ink,#1e2c24);font-size:12px;overflow:hidden}.ms-nomenclature-flyout>summary{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 12px;cursor:pointer;list-style:none}.ms-nomenclature-flyout>summary::-webkit-details-marker{display:none}.ms-flyout-source{flex:0 0 auto;padding:3px 7px;border-radius:6px;background:#e8eee3;color:#315d46;font-size:10px;font-weight:800}.ms-nomenclature-flyout>summary strong{font-size:12px}.ms-flyout-status{margin-left:auto;color:var(--muted,#66736a);font-size:11px}.ms-flyout-chevron{font-size:17px;color:var(--muted,#66736a);transition:transform .15s}.ms-nomenclature-flyout[open] .ms-flyout-chevron{transform:rotate(180deg)}.ms-flyout-content{padding:10px 13px 13px;border-top:1px solid var(--line,#dce3d8);background:var(--cream,#f7f6f0)}.ms-flyout-content p{margin:5px 0}.ms-flyout-content ul{margin:4px 0 8px;padding-left:18px}.ms-flyout-content li{margin:3px 0}.ms-nomenclature-flyout .ms-nomenclature-meta{color:var(--muted,#66736a);font-size:11px}.ms-nomenclature-flyout .ms-nomenclature-note{font-style:italic;color:var(--muted,#66736a)}.ms-nomenclature-flyout a{color:var(--leaf,#315d46);font-weight:650}.ms-related-entries{margin:8px 0;padding:7px 9px;border:1px solid var(--line,#dce3d8);border-radius:8px;background:#fff}.ms-related-entries>summary{cursor:pointer;font-weight:650;color:var(--leaf,#315d46)}';
+  style.textContent = '.ms-nomenclature-flyout{margin:12px 0 16px;border:1px solid var(--line,#dce3d8);border-radius:12px;background:var(--card,#fff);color:var(--ink,#1e2c24);font-size:12px;overflow:hidden}.ms-nomenclature-flyout>summary{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 12px;cursor:pointer;list-style:none}.ms-nomenclature-flyout>summary::-webkit-details-marker{display:none}.ms-flyout-source{flex:0 0 auto;padding:3px 7px;border-radius:6px;background:#e8eee3;color:#315d46;font-size:10px;font-weight:800}.ms-nomenclature-flyout>summary strong{font-size:12px}.ms-flyout-status{margin-left:auto;color:var(--muted,#66736a);font-size:11px}.ms-flyout-chevron{font-size:17px;color:var(--muted,#66736a);transition:transform .15s}.ms-nomenclature-flyout[open] .ms-flyout-chevron{transform:rotate(180deg)}.ms-flyout-content{padding:10px 13px 13px;border-top:1px solid var(--line,#dce3d8);background:var(--cream,#f7f6f0)}.ms-flyout-content p{margin:5px 0}.ms-flyout-content ul{margin:4px 0 8px;padding-left:18px}.ms-flyout-content li{margin:3px 0}.ms-nomenclature-flyout .ms-nomenclature-meta{color:var(--muted,#66736a);font-size:11px}.ms-nomenclature-flyout .ms-nomenclature-note{font-style:italic;color:var(--muted,#66736a)}.ms-nomenclature-flyout a{color:var(--leaf,#315d46);font-weight:650}.ms-related-entries{margin:8px 0;padding:7px 9px;border:1px solid var(--line,#dce3d8);border-radius:8px;background:#fff}.ms-related-entries>summary{cursor:pointer;font-weight:650;color:var(--leaf,#315d46)}';
 ;
   document.head.appendChild(style);
   fetch('./maple-society-acer-nomenclature-2021.json', {cache:'no-cache'})
