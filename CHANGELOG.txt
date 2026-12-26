@@ -1,6 +1,6 @@
-Acer Atlas v10.8.114 — MS-badge zonder vinkje
-- Het vinkje is verwijderd: geaccepteerde botanische soortnamen tonen voortaan alleen “MS”.
-- Overige statussen, de uitgebreide flyout en de database blijven ongewijzigd.
+Acer Atlas v10.8.114 — Maple Society-weergave
+- De zelfbedachte “MS”-badge is volledig verwijderd uit de encyclopedielijst.
+- De uitgebreide Maple Society-toelichting blijft beschikbaar in het detailvenster; de database blijft ongewijzigd.
 
 - Compacte badge “MS” zonder vinkje voor geaccepteerde botanische soortnamen; geen badge voor ontbrekende of niet-gecontroleerde matches in de encyclopediekaarten.
 - Uitgebreide Maple Society-nomenclatuur verplaatst naar een uitklapbaar flyout-paneel op de cultivar-detailpagina.
