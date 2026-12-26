@@ -616,7 +616,7 @@
         {
           "title": "Promesse de Fleurs — Cascade Gold",
           "url": "https://www.promessedefleurs.nl/heesters/heesters-per-ras/japanse-esdoorns/acer-palmatum-cascade-gold-japanse-esdoorn.html",
-          "supports": "Soort, groeiwijze, bladkleur door de seizoenen, hoogte en groeisnelheid."
+          "supports": "Groeiwijze, seizoenskleuren, hoogte en groeisnelheid."
         }
       ],
       "historical_notes": {
@@ -634,7 +634,29 @@
       "photos": [],
       "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Goudgeel blad met oranjerode rand bij uitlopen.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Lichtgroen blad.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Oranjegeel tot oranjerood.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Niet afzonderlijk beschreven.",
+          "en": "Not separately documented."
+        }
+      },
+      "growth_habit": "Langzaam groeiende, compacte treurvorm.",
+      "growth": {
+        "growth_rate": "Langzaam"
+      }
     },
     {
       "is_new_record": true,
@@ -668,12 +690,12 @@
         {
           "title": "Esveld Shop — Herhaim",
           "url": "https://esveld.shop/a/product/acer-palmatum-herhaim/",
-          "supports": "Acer palmatum; vertakking, goudgele herfstkleur, rode wintertakken en bolvormige habitus."
+          "supports": "Vertakking, bladkleur, goudgele herfstkleur, rode wintertakken en habitus."
         },
         {
           "title": "The Palm Centre — Herhaim",
           "url": "https://palmcentre.co.uk/products/outdoor-plants/japanese-acers-acer-palmatum/acer-palmatum-herhaim/",
-          "supports": "Acer palmatum cultivar-identificatie."
+          "supports": "Cultivaridentificatie."
         }
       ],
       "historical_notes": {
@@ -691,7 +713,26 @@
       "photos": [],
       "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Groen blad.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Groen blad.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Goudgele herfstkleur.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Rode wintertakken.",
+          "en": "Not separately documented."
+        }
+      },
+      "growth_habit": "Compacte, ongeveer bolvormige groei."
     },
     {
       "is_new_record": true,
@@ -780,7 +821,7 @@
         {
           "title": "RHS — Iso-chidori",
           "url": "https://www.rhs.org.uk/plants/269435/acer-palmatum-iso-chidori-dw/details",
-          "supports": "Geaccepteerde naam, synoniemen Chiba-yatsubusa en Kashima-yatsubusa, dwerggroep."
+          "supports": "Geaccepteerde naam, synoniemen en classificatie als dwergvorm."
         }
       ],
       "historical_notes": {
@@ -801,7 +842,8 @@
       "photos": [],
       "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "growth_habit": "Dwergvorm; langzaam groeiend."
     },
     {
       "is_new_record": true,
@@ -835,12 +877,12 @@
         {
           "title": "MrMaple — Julia",
           "url": "https://mrmaple.com/collections/gallons/products/acer-palmatum-julia-japanese-maple",
-          "supports": "Bladtekening, seizoensverloop, volwassen formaat."
+          "supports": "Reticulatie, seizoensverloop en formaat."
         },
         {
           "title": "Maple Ridge Nursery — Julia",
           "url": "https://japanesemaplesandconifers.com/products/acer-palmatum-julia",
-          "supports": "Reticulated variegation and autumn colour."
+          "supports": "Reticulatie en herfstkleur."
         }
       ],
       "historical_notes": {
@@ -858,7 +900,26 @@
       "photos": [],
       "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Licht crèmegroen blad met opvallende donkergroene nerven.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "De reticulatie vervaagt; blad wordt groener.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Geel tot oranje.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Niet afzonderlijk beschreven.",
+          "en": "Not separately documented."
+        }
+      },
+      "plant_group": "Reticulatum-type"
     },
     {
       "is_new_record": true,
@@ -892,12 +953,12 @@
         {
           "title": "Esveld Shop — Little Mikawa",
           "url": "https://esveld.shop/a/product/acer-palmatum-little-mikawa/",
-          "supports": "Acer palmatum; dwergvorm, bladkleur, habitus en hoogte."
+          "supports": "Dwergvorm, habitus en hoogte."
         },
         {
           "title": "Bays Nursery & Acer Centre — Little Mikawa",
           "url": "https://www.baysnurseryandacercentre.co.uk/our-plant-varieties/acer-palmatum",
-          "supports": "Klein, gelaagd blad; licht geelgroen in voorjaar, donkerder groen in zomer, oranje/goud/rood in herfst."
+          "supports": "Voorjaars-, zomer- en herfstbladkleur."
         }
       ],
       "historical_notes": {
@@ -915,7 +976,29 @@
       "photos": [],
       "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Licht geelgroen blad.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Donkergroen blad.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Oranje, goud en rood.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Niet afzonderlijk beschreven.",
+          "en": "Not separately documented."
+        }
+      },
+      "growth_habit": "Compacte dwergvorm met onregelmatige groei.",
+      "growth": {
+        "height_after_10_years": "50–75 cm"
+      }
     },
     {
       "is_new_record": true,
@@ -949,12 +1032,12 @@
         {
           "title": "RHS — Mapi-no-machi-hime",
           "url": "https://www.rhs.org.uk/plants/45036/acer-palmatum-mapi-no-machi-hime-dw/details",
-          "supports": "Geaccepteerde naam, compacte habitus en bladkleur door de seizoenen."
+          "supports": "Compacte habitus, jong blad, herfstkleur, afmetingen, standplaats, bodem en winterhardheid."
         },
         {
           "title": "Junker's Nursery — Mapi-no-machi hime",
           "url": "https://www.junker.co.uk/acer12.htm",
-          "supports": "Compacte groei en rode bladrand op jong blad; Little Princess wordt als foutieve naam vermeld."
+          "supports": "Compacte groei en rode bladrand op jong blad."
         }
       ],
       "historical_notes": {
@@ -972,7 +1055,35 @@
       "photos": [],
       "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Lichtgroen blad met rode rand.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Niet afzonderlijk beschreven.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Oranje en rood.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Not separately documented."
+        }
+      },
+      "growth_habit": "Kleine, dichte, compacte struikvorm.",
+      "growth": {
+        "height_after_10_years": "Circa 1,2 m",
+        "width_after_10_years": "Circa 1,2 m"
+      },
+      "site": {
+        "position": "Halfschaduw",
+        "soil": "Vochtig maar goed doorlatend",
+        "climate_zone": "RHS H6"
+      }
     },
     {
       "is_new_record": true,
@@ -1008,7 +1119,7 @@
         {
           "title": "RHS — Metamorphosa / ARJOS1",
           "url": "https://www.rhs.org.uk/plants/371580/acer-palmatum-metamorphosa-arjos1/details",
-          "supports": "Geaccepteerde naam/handelsnaam, bladverloop en compacte habitus."
+          "supports": "Seizoensverloop, habitus, afmetingen, standplaats, bodem en winterhardheid."
         },
         {
           "title": "Esveld — ARJOS1 (Metamorphosa)",
@@ -1018,7 +1129,7 @@
         {
           "title": "Spring Meadow Nursery — Metamorphosa",
           "url": "https://springmeadownursery.com/plantfinder/metamorphosa-00500",
-          "supports": "Breeders Van Meuwen en Keijzer; cultivarcode ARJOS1 en kenmerken."
+          "supports": "Breeders, cultivarcode en kenmerken."
         }
       ],
       "historical_notes": {
@@ -1038,7 +1149,35 @@
       "photos": [],
       "data_completeness": "description-breeder-and-species",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Geel blad met roodroze rand.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Verkleurt naar lichtgroen met lichtroze rand en daarna middengroen met witte rand; later oranjerood.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Roodviolet.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Not separately documented."
+        }
+      },
+      "growth_habit": "Compacte, bladverliezende struik.",
+      "growth": {
+        "height_after_10_years": "1–1,5 m",
+        "width_after_10_years": "0,5–1 m"
+      },
+      "site": {
+        "position": "Volle zon tot halfschaduw",
+        "soil": "Vochtig maar goed doorlatend",
+        "climate_zone": "RHS H6"
+      }
     },
     {
       "is_new_record": true,
@@ -1072,7 +1211,7 @@
         {
           "title": "Maple Ridge Nursery — Mikawa Nishiki",
           "url": "https://japanesemaplesandconifers.com/collections/japanese-maples-and-conifers/products/acer-palmatum-mikawa-nishiki-variegated-japanese-maple",
-          "supports": "Bladtekening, lichtbehoefte, groeiwijze en herfstkleur."
+          "supports": "Bont blad, lichtbehoefte, groeiwijze en herfstkleur."
         }
       ],
       "historical_notes": {
@@ -1090,7 +1229,26 @@
       "photos": [],
       "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Jong blad kan lichtroze zijn met groene centra.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Witbont op groene ondergrond; roze/groene/witte tekening.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Oranje tot rood.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Niet afzonderlijk beschreven.",
+          "en": "Not separately documented."
+        }
+      },
+      "plant_group": "Variegatum-type"
     },
     {
       "is_new_record": true,
@@ -1126,17 +1284,12 @@
         {
           "title": "Esveld Shop — Mini Mondo",
           "url": "https://esveld.shop/a/product/acer-palmatum-mini-mondo/",
-          "supports": "Dwergvorm, zeer kleine groene bladeren, circa 75 cm, compact, halfschaduw, goede herfstkleur."
-        },
-        {
-          "title": "Esveld Deutschland — Mini Mondo",
-          "url": "https://esveld.de/a/produkt/acer-palmatum-mini-mondo/",
-          "supports": "Dwergcultivar, circa 75 cm na tien jaar, donker groen blad en vuurrode herfstkleur."
+          "supports": "Dwergvorm, zeer kleine groene bladeren, circa 75 cm, compact en halfschaduw."
         },
         {
           "title": "Horticopia — Mini Mondo",
           "url": "https://www.horticopia.info/Plants/056/acepal282.html",
-          "supports": "Matsumurae Group, langzaam groeiend, rond, groen blad."
+          "supports": "Matsumurae Group, langzaam groeiend, rond en groen blad."
         }
       ],
       "historical_notes": {
@@ -1155,7 +1308,33 @@
       "photos": [],
       "data_completeness": "description-and-group",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Groen blad.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Donkergroen blad.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Oranjerood tot vuurrood.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Not separately documented."
+        }
+      },
+      "growth_habit": "Compacte, langzaam groeiende dwergvorm.",
+      "plant_group": "Matsumurae",
+      "growth": {
+        "height_after_10_years": "Circa 75 cm"
+      },
+      "site": {
+        "position": "Halfschaduw"
+      }
     },
     {
       "is_new_record": true,
@@ -1207,7 +1386,26 @@
       "photos": [],
       "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Rood tot roodbruin blad.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Rood tot roodbruin blad.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Niet afzonderlijk beschreven.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Not separately documented."
+        }
+      },
+      "plant_group": "Matsumurae-affiniteit (bladmorfologie; niet definitief bevestigd)"
     },
     {
       "is_new_record": true,
@@ -1244,14 +1442,14 @@
       },
       "sources": [
         {
-          "title": "RHS — Ryū-sei",
-          "url": "https://www.rhs.org.uk/plants/374703/acer-palmatum-ry%C5%AB-sei/details",
-          "supports": "Weeping habit, bladkleur en groeikenmerken."
+          "title": "RHS — Ryūsen (synoniem Ryū-sei)",
+          "url": "https://www.rhs.org.uk/plants/279716/acer-palmatum-ryusen/details",
+          "supports": "Synoniem Ryū-sei, treurvorm, seizoenskleuren, afmetingen, standplaats, bodem en winterhardheid."
         },
         {
           "title": "Maillot Érable — Ryu sei",
           "url": "https://www.maillot-erable.com/front/article.php?download=1&id=868",
-          "supports": "Naamgeschiedenis, oorspronkelijke naam, Europese introductie en bladkenmerken."
+          "supports": "Naamgeschiedenis en Europese introductie."
         }
       ],
       "historical_notes": {
@@ -1274,7 +1472,35 @@
       "photos": [],
       "data_completeness": "description-and-synonyms",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Geelgroen blad.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Donkergroen blad.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Oranje tot rood.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Not separately documented."
+        }
+      },
+      "growth_habit": "Sterk treurende groeiwijze.",
+      "growth": {
+        "height_after_10_years": "RHS: 1,5–2,5 m bij volwassenheid; 10–20 jaar tot volwassenheid",
+        "width_after_10_years": "RHS: 1–1,5 m"
+      },
+      "site": {
+        "position": "Halfschaduw",
+        "soil": "Vochtig maar goed doorlatend",
+        "climate_zone": "RHS H6"
+      }
     },
     {
       "is_new_record": true,
@@ -1365,7 +1591,7 @@
         {
           "title": "MrMaple — Shishiohime",
           "url": "https://mrmaple.com/products/buy-acer-palmatum-shishiohime-dwarf-japanese-maple",
-          "supports": "Compacte dwerggroei, kleine bladeren, rode bladrand en herfstkleur."
+          "supports": "Dwerggroei, kleine bladeren, rode bladrand en herfstkleur."
         }
       ],
       "historical_notes": {
@@ -1383,7 +1609,26 @@
       "photos": [],
       "data_completeness": "description-and-species",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Kleine bladeren met helderrode rand.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Niet afzonderlijk beschreven.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Helderrood tot diep kastanjebruin.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Niet afzonderlijk beschreven.",
+          "en": "Not separately documented."
+        }
+      },
+      "growth_habit": "Compacte dwergvorm met kleine bladeren."
     },
     {
       "is_new_record": true,
@@ -1417,17 +1662,17 @@
         {
           "title": "Trees and Shrubs Online — Acer sieboldianum 'Sode-no-uchi'",
           "url": "https://www.treesandshrubsonline.org/articles/acer/acer-sieboldianum/acer-sieboldianum-sode-no-uchi/",
-          "supports": "Taxonomische plaatsing onder Acer sieboldianum; gele herfstkleur van Sode-no-uchi."
+          "supports": "Taxonomische plaatsing onder Acer sieboldianum en gele herfstkleur."
         },
         {
-          "title": "GRIN-Global — PI 283044 Sode-no-Uchi",
-          "url": "https://npgsweb.ars-grin.gov/gringlobal/search?tg=18406",
-          "supports": "Historische accessie met Sode-no-Uchi geregistreerd onder Acer palmatum; naam en taxonomische afwijking zichtbaar."
+          "title": "Dawes Arboretum — Sode no uchi",
+          "url": "https://dawesarb.arboretumexplorer.org/taxon-19743.aspx",
+          "supports": "Dwergvorm, kleine geelgroene bladeren, habitus en herfstkleuren."
         },
         {
-          "title": "Van Gelderen et al., Maples of the World (1994)",
-          "url": "https://www.treesandshrubsonline.org/articles/acer/acer-sieboldianum/",
-          "supports": "Referentie genoemd bij de behandeling van Acer sieboldianum."
+          "title": "MrMaple — Sode-no-uchi",
+          "url": "https://mrmaple.com/products/buy-acer-sieboldianum-sode-no-uchi-small-leaf-full-moon-japanese-maple",
+          "supports": "Kleine groene bladeren, compacte habitus en herfstkleuren."
         }
       ],
       "historical_notes": {
@@ -1444,7 +1689,29 @@
       "photos": [],
       "data_completeness": "taxonomy-reviewed",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Lichtgroen blad.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Donkergroen blad.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Geel; soms geel met oranje en rood.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Not separately documented."
+        }
+      },
+      "growth_habit": "Kleine, compacte dwergvorm; geschikt voor bonsai.",
+      "growth": {
+        "height_after_10_years": "Circa 2,1–3 m volgens kwekerbronnen; bronnen verschillen."
+      }
     },
     {
       "is_new_record": true,
@@ -1589,17 +1856,12 @@
         {
           "title": "Esveld — Jeddeloh Orange",
           "url": "https://esveld.nl/a/product/acer-palmatum-jeddeloh-orange/",
-          "supports": "Duitse dissectum-selectie, treurvorm, bladkleuren, circa 150 cm na tien jaar."
+          "supports": "Dissectum-selectie, treurvorm, voorjaars- en zomerkleur, oranje herfstkleur en hoogte."
         },
         {
           "title": "RHS — Jeddeloh Orange",
           "url": "https://www.rhs.org.uk/plants/269436/acer-palmatum-jeddeloh-orange-d/details",
-          "supports": "Geaccepteerde naam Acer palmatum 'Jeddeloh Orange', dissectumgroep."
-        },
-        {
-          "title": "UBC Botanical Garden Forum — cultivar synonym discussion",
-          "url": "https://forums.botanicalgarden.ubc.ca/threads/maple-cultivar-by-another-name-or-synonym-27-458-665-786.100241/page-22",
-          "supports": "Vermeldt Zu jeddelo als synoniem van Jeddeloh Orange en noemt Zu jeddelo een ongeldige naam."
+          "supports": "Geaccepteerde naam en dissectumgroep."
         }
       ],
       "historical_notes": {
@@ -1619,7 +1881,30 @@
       "photos": [],
       "data_completeness": "nomenclature-and-description",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Bruinrood jong blad.",
+          "en": "Not separately documented."
+        },
+        "summer": {
+          "nl": "Bronsgroen tot groen.",
+          "en": "Not separately documented."
+        },
+        "autumn": {
+          "nl": "Oranje.",
+          "en": "Not separately documented."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Not separately documented."
+        }
+      },
+      "growth_habit": "Treurende dissectum-selectie.",
+      "plant_group": "Dissectum",
+      "growth": {
+        "height_after_10_years": "Circa 150 cm"
+      }
     }
   ],
   "version": "8.2.340"
