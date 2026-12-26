@@ -2813,7 +2813,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
   });
   renderOwnListResults();
  }
- async function addSelectedOwnList(){
+ async async function addSelectedOwnList(){
   const selected=[...document.querySelectorAll('[data-own-add]:checked')].map(el=>ownListRows[Number(el.dataset.ownAdd)]).filter(x=>x?.db);
   if(!selected.length)return;
   const currentCount=collection.reduce((sum,p)=>sum+Math.max(1,parseInt(p.quantity??1,10)||1),0);
