@@ -1423,6 +1423,8 @@ async function syncAcerAtlasCollectionOnLogin(user){
   await acerSyncAccountDataset('wishlist');
   await acerSyncAccountDataset('seedlings');
   acerCloudCollectionSyncUid=String(user.uid);
+  // Apply cultivar renames only after the authoritative Cloudflare collection has been loaded.
+  syncCollectionCultivarNames();
   console.info('Acer Atlas: Cloudflare data loaded first; account storage is now ready for writes.');
   return true;
  }catch(error){
@@ -2049,7 +2051,6 @@ async function activateAcerAccountStorage(user){
   }catch(e){collection=[];wishlist=[];seedlings=[];console.error('Account-local data could not be read',e);}
  }
  collectionSnapshotReady=true;
- syncCollectionCultivarNames();
  renderCollection();renderWishlist();renderSeedlings();renderCards();
  return true;
 }
