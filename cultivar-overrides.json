@@ -508,9 +508,29 @@
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "description-and-species",
+      "data_completeness": "seasonal-characteristics-documented",
       "last_checked": "2026-12-26",
-      "photo_status": "no-photo"
+      "photo_status": "no-photo",
+      "plant_group": "Linearilobum",
+      "growth_habit": "Compacte groeivorm",
+      "seasonal_characteristics": {
+        "spring": {
+          "nl": "Bronsrood jong blad.",
+          "en": "Bronze-red emerging foliage."
+        },
+        "summer": {
+          "nl": "Diep purperrood blad.",
+          "en": "Deep purple-red foliage."
+        },
+        "autumn": {
+          "nl": "Scharlakenrode herfstkleur.",
+          "en": "Scarlet-red autumn colour."
+        },
+        "winter": {
+          "nl": "Bladverliezend.",
+          "en": "Deciduous."
+        }
+      }
     },
     {
       "is_new_record": true,
