@@ -73,6 +73,30 @@ jobs:
           };
           if (fs.existsSync(livePath)) {
             const current = JSON.parse(fs.readFileSync(livePath, 'utf8'));
+            const overridesPath = 'cultivar-overrides.json';
+            if (fs.existsSync(overridesPath)) {
+              const overrides = JSON.parse(fs.readFileSync(overridesPath, 'utf8'));
+              for (const override of (Array.isArray(overrides.records) ? overrides.records : [])) {
+                const norm = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+                const fullKey = norm(override.match_name || override.name || '');
+                const cultivarKey = fullKey.replace(/^acerjaponicum/, '').replace(/^acerpalmatum/, '');
+                const target = current.records.find(record => {
+                  const key = norm(record.name || '');
+                  return key === fullKey || (cultivarKey && key.endsWith(cultivarKey));
+                });
+                if (override.is_new_record) {
+                  const fresh = { ...override };
+                  delete fresh.is_new_record;
+                  current.records.push(fresh);
+                } else if (target) {
+                  Object.assign(target, override);
+                  delete target.match_name;
+                }
+              }
+              if (overrides.version) current.version = overrides.version;
+            }
+            current.record_count = current.records.length;
+            current.records_count = current.records.length;
             const version = String(current.version || 'unknown').replace(/[^0-9A-Za-z._-]/g, '_');
             fs.mkdirSync(backupDir, { recursive: true });
             const files = fs.readdirSync(backupDir)
@@ -85,8 +109,8 @@ jobs:
             if (!alreadyBackedUp) {
               const stamp = new Date().toISOString().slice(0, 19).replaceAll('-', '').replaceAll(':', '') + 'Z';
               const backupPath = path.join(backupDir, `cultivar-database-v${version}-${stamp}.json`);
-              fs.copyFileSync(livePath, backupPath);
-              console.log('Created backup:', backupPath);
+              fs.writeFileSync(backupPath, JSON.stringify(current));
+              console.log('Created effective database backup:', backupPath, 'records:', current.records.length);
             } else {
               console.log('Previous version already backed up:', current.version);
             }
@@ -108,7 +132,7 @@ jobs:
             }
             const keep = new Set([...latestByVersion.entries()]
               .sort((a, b) => compareVersions(a[0], b[0]))
-              .slice(0, 3)
+              .slice(0, 5)
               .map(entry => entry[1]));
             for (const name of allFiles) {
               if (!keep.has(name)) {
@@ -183,9 +207,16 @@ jobs:
       - name: Publish validated database
         run: |
           cp incoming/cultivar-database.json cultivar-database.json
+          node <<'NODE'
+          const fs = require('fs');
+          const db = JSON.parse(fs.readFileSync('cultivar-database.json', 'utf8'));
+          // De overrides zijn nu in de samengestelde database verwerkt; voorkom dubbel toepassen.
+          fs.writeFileSync('cultivar-overrides.json', JSON.stringify({ version: db.version, records: [] }, null, 2) + '\\n');
+          console.log('Published flattened database and reset overrides:', db.version, db.records.length);
+          NODE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cultivar-database.json backups/
+          git add cultivar-database.json cultivar-overrides.json backups/
           if git diff --cached --quiet; then
             echo "No database changes to publish."
             exit 0
