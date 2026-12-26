@@ -454,7 +454,1027 @@
         ],
         "common_name": "Onbekend"
       }
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-beni-yubi-gohan",
+      "name": "Beni yubi gohan",
+      "accepted_name": "Acer palmatum 'Beni yubi gohan'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Beni yubi gohan",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-burgund",
+      "name": "Burgund",
+      "accepted_name": "Acer palmatum 'Burgund'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Burgund",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-cascade-gold",
+      "name": "Cascade Gold",
+      "accepted_name": "Acer palmatum 'Cascade Gold'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Cascade Gold",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-herhaim",
+      "name": "Herhaim",
+      "accepted_name": "Acer palmatum 'Herhaim'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Herhaim",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-inazuba",
+      "name": "Inazuba",
+      "accepted_name": "Acer palmatum 'Inazuba'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Inazuba",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-iso-chidori",
+      "name": "Iso-chidori",
+      "accepted_name": "Acer palmatum 'Iso-chidori'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Iso-chidori",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-julia",
+      "name": "Julia",
+      "accepted_name": "Acer palmatum 'Julia'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Julia",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-little-mikawa",
+      "name": "Little mikawa",
+      "accepted_name": "Acer palmatum 'Little mikawa'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Little mikawa",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-mapi-no-machi-hime",
+      "name": "Mapi-no-machi hime",
+      "accepted_name": "Acer palmatum 'Mapi-no-machi hime'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Mapi-no-machi hime",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-metamorphosa",
+      "name": "Metamorphosa",
+      "accepted_name": "Acer palmatum 'Metamorphosa'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Metamorphosa",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-mikawa-nishiki",
+      "name": "Mikawa-nishiki",
+      "accepted_name": "Acer palmatum 'Mikawa-nishiki'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Mikawa-nishiki",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-mini-mundo",
+      "name": "Mini Mundo",
+      "accepted_name": "Acer palmatum 'Mini Mundo'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Mini Mundo",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-rite-of-spring",
+      "name": "Rite of Spring",
+      "accepted_name": "Acer palmatum 'Rite of Spring'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Rite of Spring",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-ryusei",
+      "name": "Ryūsei",
+      "accepted_name": "Acer palmatum 'Ryūsei'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Ryūsei",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-ryu-to",
+      "name": "Ryū-tō",
+      "accepted_name": "Acer palmatum 'Ryū-tō'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Ryū-tō",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-shishio-hime",
+      "name": "Shishio hime",
+      "accepted_name": "Acer palmatum 'Shishio hime'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Shishio hime",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-sode-no-uchi",
+      "name": "Sode-no-uchi",
+      "accepted_name": "Acer tenuifolium 'Sode-no-uchi'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer tenuifolium)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer tenuifolium",
+      "name_data": {
+        "botanical_name": "Acer tenuifolium",
+        "cultivar_name": "Sode-no-uchi",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-stanley-park",
+      "name": "Stanley Park",
+      "accepted_name": "Acer palmatum 'Stanley Park'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Stanley Park",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-stromberg",
+      "name": "Stromberg",
+      "accepted_name": "Acer palmatum 'Stromberg'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Stromberg",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
+    },
+    {
+      "is_new_record": true,
+      "id": "bernd-2026-zu-jedello",
+      "name": "Zu Jedello",
+      "accepted_name": "Acer palmatum 'Zu Jedello'",
+      "synonyms": [],
+      "group": "unknown",
+      "traits": {
+        "nl": "Nog niet beschreven.",
+        "en": "Not yet documented."
+      },
+      "history": {
+        "nl": "Nog niet gedocumenteerd.",
+        "en": "Not yet documented."
+      },
+      "selector_or_introducer": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "origin": {
+        "nl": "Onbekend",
+        "en": "Unknown"
+      },
+      "evidence_status": "source_verified",
+      "evidence_label": {
+        "nl": "Naam en botanische soort overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; overige kenmerken nog te controleren.",
+        "en": "Name and botanical species taken from Bernd Löhr's Aki no Akari 2026 list; other characteristics need review."
+      },
+      "sources": [
+        {
+          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
+          "supports": "Cultivar name and botanical species (Acer palmatum)."
+        }
+      ],
+      "historical_notes": {
+        "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
+        "en": "Selector, introduction year and origin not yet established."
+      },
+      "review_needed": true,
+      "species": "Acer palmatum",
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Zu Jedello",
+        "synonyms": [],
+        "common_name": "Onbekend"
+      },
+      "photos": [],
+      "data_completeness": "name-and-species-only",
+      "last_checked": "2026-12-26",
+      "photo_status": "no-photo"
     }
   ],
-  "version": "8.2.336"
+  "version": "8.2.337"
 }
