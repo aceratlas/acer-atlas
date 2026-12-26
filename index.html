@@ -2884,9 +2884,11 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
       const sameRow=sideItems.filter(z=>Math.abs(z.y-numberItem.y)<=3.5);
       const nameItems=sameRow.filter(z=>z.x>=numberItem.x+95&&z.x<right-25).sort((a,b)=>a.x-b.x);
       let name=nameItems.map(z=>z.str).join(' ').replace(/\s+/g,' ').trim();
-      name=name.replace(/\s+/g,' ').replace(/[’‘]/g,"'").replace(/'+$/,'').trim();
-      // Reject species labels, group numbers, headings and empty rows; keep cultivar text only.
-      if(name.length>1&&!/^(Acer|A\.\s*shirasawanum|A\.\s*japonicum|Art|Sorte|Gruppe|No\\.)$/i.test(name)&&!/^\d+$/.test(name)){
+      name=name.replace(/\s+/g,' ').replace(/[’‘]/g,"'").trim();
+      // Remove the final printed group column (number, --- or ?) and cultivar quote punctuation.
+      name=name.replace(/\s+(?:---|\?|\d{1,2})\s*$/,'').replace(/'+$/,'').trim();
+      // Reject species labels, headers, and rows containing only table/group numbers.
+      if(name.length>1&&!/^(Acer|A\.\s*shirasawanum|A\.\s*japonicum|Art|Sorte|Gruppe|No\.)$/i.test(name)&&! /^(?:\d+\s*)+$/.test(name)){
        cultivarRows.push({number:Number(numberItem.str),name});
       }
      }
@@ -2894,7 +2896,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
    }
    const uniqueRows=Array.from(new Map(cultivarRows.map(x=>[x.number+'|'+x.name,x])).values()).sort((a,b)=>a.number-b.number);
    if(uniqueRows.length<150)throw new Error('Ik herken onvoldoende cultivars in deze PDF ('+uniqueRows.length+'). Er is niets overgenomen. Controleer of dit de volledige lijst van Bern is.');
-   const extracted=uniqueRows.map(x=>x.number+' '+x.name).join('\n');
+   const extracted=uniqueRows.map(x=>x.name).join('\n');
    $id('ownListInput').value=extracted;
    $id('ownListResults').innerHTML='';$id('ownListActions')?.classList.add('hidden');
    status.textContent='PDF ingelezen: '+uniqueRows.length+' cultivarnamen herkend. Controleer de namen en klik daarna op Controleer lijst.';
