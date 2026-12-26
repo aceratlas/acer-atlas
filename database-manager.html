@@ -1367,8 +1367,11 @@ $('restoreBackup').onclick=async()=>{
   const liveResponse=await fetch('./cultivar-database.json?restorecheck='+Date.now(),{cache:'no-store'});
   if(!liveResponse.ok)throw new Error('De huidige online database kon niet worden gecontroleerd. Er is niets hersteld.');
   const liveDatabase=await liveResponse.json();
-  const liveVersion=readDatabaseVersion(liveDatabase).value;
-  const publishVersion=nextDatabaseVersion(liveDatabase);
+  const overrideResponse=await fetch('./cultivar-overrides.json?restorecheck='+Date.now(),{cache:'no-store'});
+  if(!overrideResponse.ok)throw new Error('De huidige cultivarcorrecties konden niet worden gecontroleerd.');
+  const liveEffective=mergeCultivarOverrides(liveDatabase,await overrideResponse.json());
+  const liveVersion=readDatabaseVersion(liveEffective).value;
+  const publishVersion=nextDatabaseVersion(liveEffective);
   if(!confirm('Back-up v'+backupVersion+' herstellen als nieuwe database v'+publishVersion+'? De huidige online database v'+liveVersion+' wordt eerst veiliggesteld. De back-up wordt dus niet onder een oud of dubbel versienummer gepubliceerd.'))return;
   restored.version=publishVersion;
   db=restored;syncMeta();await saveLocalDraft(db);
