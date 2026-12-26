@@ -85,7 +85,7 @@
     const info = infoFor(record);
     if (info.state === 'loading' || info.state === 'noMatch' || info.state === 'notChecked') return '';
     const labelKey = ({accepted:'accepted',synonym:'synonym',unresolved:'unresolved',misapplied:'misapplied',multiple:'multiple'})[info.state] || 'multiple';
-    const label = info.state === 'accepted' ? 'MS ✓' : 'MS · ' + t(labelKey);
+    const label = info.state === 'accepted' ? 'MS' : 'MS · ' + t(labelKey);
     const title = info.taxon ? t('taxon') + ': ' + info.taxon + '. ' + t('note') : t('notCheckedNote');
     return '<span class="ms-nomenclature-badge is-' + escapeHtml(info.state) + '" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(t(labelKey)) + '">' + escapeHtml(label) + '</span>';
   }
