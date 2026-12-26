@@ -420,6 +420,25 @@
       ],
       "photo_status": "photo-reference-available",
       "last_checked": "2026-12-05"
+    },
+    {
+      "match_name": "Beni shichi henge",
+      "name": "Beni-shichi-henge",
+      "accepted_name": "Acer palmatum 'Beni-shichi-henge'",
+      "synonyms": [
+        "Beni shichi henge",
+        "Beni-shishi-henge"
+      ],
+      "name_data": {
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Beni-shichi-henge",
+        "synonyms": [
+          "Beni shichi henge",
+          "Beni-shishi-henge"
+        ],
+        "common_name": "Onbekend"
+      }
     }
-  ]
+  ],
+  "version": "8.2.335"
 }
