@@ -1,9 +1,9 @@
-/* Acer Atlas v10.8.114 — network-first validated database cache */
-const CACHE = 'acer-atlas-pwa-v10.8.114';
+/* Acer Atlas v10.8.115 — network-first validated database cache */
+const CACHE = 'acer-atlas-pwa-v10.8.115';
 const DATABASE_KEY = './cultivar-database.json?v=10.8.96';
 const APP_FILES = [
   './', './index.html', './community-preview.html', './acer-pot-detailed.webp', './acer-ground-detailed.webp', './manifest.webmanifest', './icon.svg',
-  './apple-touch-icon.png', './acer-maple-leaf.png', './acer-atlas-logo.webp', './acer-atlas-photo-placeholder.webp', './database-manager.html?v=0.6.14', './ms-nomenclature.js', './maple-society-acer-nomenclature-2021.json'
+  './apple-touch-icon.png', './acer-maple-leaf.png', './acer-atlas-logo.webp', './acer-atlas-photo-placeholder.webp', './database-manager.html?v=0.6.14', './ms-nomenclature.js', './maple-society-acer-nomenclature-2021.json', './maple-society-species-synonyms.json'
 ];
 
 // A database is cacheable only when it parses and its complete record count matches.
