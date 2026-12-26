@@ -537,13 +537,14 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Naam uit Bernd Löhrs lijst 2026 bevestigd. In de geraadpleegde betrouwbare openbare referenties is nog geen cultivar-specifiek profiel gevonden; soort, kenmerken, herkomst en introductie blijven daarom onbevestigd.",
+        "en": "Name confirmed from Bernd Löhr's 2026 list. No cultivar-specific profile was found in the reliable public references consulted; species, traits, origin and introduction therefore remain unverified."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Bernd Löhr — Aki no Akari, Liste 2026",
+          "url": "",
+          "supports": "Vermelding van de cultivarnaam; geen kenmerken of herkomstgegevens."
         }
       ],
       "historical_notes": {
@@ -559,7 +560,7 @@
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "name-only-source-checked",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -697,13 +698,14 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Naam uit Bernd Löhrs lijst 2026 bevestigd. In de geraadpleegde betrouwbare openbare referenties is nog geen cultivar-specifiek profiel gevonden; soort, kenmerken, herkomst en introductie blijven daarom onbevestigd.",
+        "en": "Name confirmed from Bernd Löhr's 2026 list. No cultivar-specific profile was found in the reliable public references consulted; species, traits, origin and introduction therefore remain unverified."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Bernd Löhr — Aki no Akari, Liste 2026",
+          "url": "",
+          "supports": "Vermelding van de cultivarnaam; geen kenmerken of herkomstgegevens."
         }
       ],
       "historical_notes": {
@@ -719,7 +721,7 @@
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "name-only-source-checked",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -1073,13 +1075,15 @@
     {
       "is_new_record": true,
       "id": "bernd-2026-mini-mundo",
-      "name": "Mini Mundo",
-      "accepted_name": "Acer 'Mini Mundo'",
-      "synonyms": [],
-      "group": "unknown",
+      "name": "Mini Mondo",
+      "accepted_name": "Acer palmatum 'Mini Mondo'",
+      "synonyms": [
+        "Mini Mundo"
+      ],
+      "group": "Matsumurae",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Dwergvorm van de Japanse esdoorn met zeer kleine groene bladeren. Compacte groei; Esveld vermeldt circa 75 cm hoogte na tien jaar, groen blad en een oranjerode herfstkleur.",
+        "en": "Dwarf form of Japanese maple with very small green leaves. Compact growth; Esveld lists about 75 cm after ten years, green foliage and orange-red autumn colour."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -1095,29 +1099,41 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Cultivarprofiel gecontroleerd aan de hand van Esveld en Horticopia.",
+        "en": "Cultivar profile checked against Esveld and Horticopia."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Esveld Shop — Mini Mondo",
+          "url": "https://esveld.shop/a/product/acer-palmatum-mini-mondo/",
+          "supports": "Dwergvorm, zeer kleine groene bladeren, circa 75 cm, compact, halfschaduw, goede herfstkleur."
+        },
+        {
+          "title": "Esveld Deutschland — Mini Mondo",
+          "url": "https://esveld.de/a/produkt/acer-palmatum-mini-mondo/",
+          "supports": "Dwergcultivar, circa 75 cm na tien jaar, donker groen blad en vuurrode herfstkleur."
+        },
+        {
+          "title": "Horticopia — Mini Mondo",
+          "url": "https://www.horticopia.info/Plants/056/acepal282.html",
+          "supports": "Matsumurae Group, langzaam groeiend, rond, groen blad."
         }
       ],
       "historical_notes": {
         "nl": "Selecteur, introductiejaar en herkomst nog niet vastgesteld.",
         "en": "Selector, introduction year and origin not yet established."
       },
-      "review_needed": true,
-      "species": "Acer",
+      "review_needed": false,
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
-        "cultivar_name": "Mini Mundo",
-        "synonyms": [],
-        "common_name": "Onbekend"
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Mini Mondo",
+        "synonyms": [
+          "Mini Mundo"
+        ]
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "description-and-group",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -1265,13 +1281,14 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Naam uit Bernd Löhrs lijst 2026 bevestigd. In de geraadpleegde betrouwbare openbare referenties is nog geen cultivar-specifiek profiel gevonden; soort, kenmerken, herkomst en introductie blijven daarom onbevestigd.",
+        "en": "Name confirmed from Bernd Löhr's 2026 list. No cultivar-specific profile was found in the reliable public references consulted; species, traits, origin and introduction therefore remain unverified."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Bernd Löhr — Aki no Akari, Liste 2026",
+          "url": "",
+          "supports": "Vermelding van de cultivarnaam; geen kenmerken of herkomstgegevens."
         }
       ],
       "historical_notes": {
@@ -1287,7 +1304,7 @@
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "name-only-source-checked",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -1352,12 +1369,12 @@
       "is_new_record": true,
       "id": "bernd-2026-sode-no-uchi",
       "name": "Sode-no-uchi",
-      "accepted_name": "Acer tenuifolium 'Sode-no-uchi'",
+      "accepted_name": "Acer sieboldianum 'Sode-no-uchi'",
       "synonyms": [],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Cultivar van de Siebolds esdoorn. De soort is een kleine tot middelgrote boom met frisgroen blad en opvallende koperrode herfstkleur; voor ‘Sode-no-uchi’ vermeldt Trees and Shrubs Online specifiek een gele herfstkleur.",
+        "en": "Cultivar of Siebold's maple. The species is a small to medium tree with fresh green foliage and notable copper-red autumn colour; Trees and Shrubs Online specifically records yellow autumn colour for 'Sode-no-uchi'."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -1373,13 +1390,24 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Voorkeursplaatsing voorlopig Acer sieboldianum volgens Trees and Shrubs Online; GRIN-Global registreert historisch ook Acer palmatum. Taxonomie blijft gemarkeerd voor redactionele controle.",
+        "en": "Provisional placement as Acer sieboldianum per Trees and Shrubs Online; GRIN-Global also historically records Acer palmatum. Taxonomy remains flagged for editorial review."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer tenuifolium)."
+          "title": "Trees and Shrubs Online — Acer sieboldianum 'Sode-no-uchi'",
+          "url": "https://www.treesandshrubsonline.org/articles/acer/acer-sieboldianum/acer-sieboldianum-sode-no-uchi/",
+          "supports": "Taxonomische plaatsing onder Acer sieboldianum; gele herfstkleur van Sode-no-uchi."
+        },
+        {
+          "title": "GRIN-Global — PI 283044 Sode-no-Uchi",
+          "url": "https://npgsweb.ars-grin.gov/gringlobal/search?tg=18406",
+          "supports": "Historische accessie met Sode-no-Uchi geregistreerd onder Acer palmatum; naam en taxonomische afwijking zichtbaar."
+        },
+        {
+          "title": "Van Gelderen et al., Maples of the World (1994)",
+          "url": "https://www.treesandshrubsonline.org/articles/acer/acer-sieboldianum/",
+          "supports": "Referentie genoemd bij de behandeling van Acer sieboldianum."
         }
       ],
       "historical_notes": {
@@ -1387,15 +1415,14 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer tenuifolium",
+      "species": "Acer sieboldianum",
       "name_data": {
-        "botanical_name": "Acer tenuifolium",
+        "botanical_name": "Acer sieboldianum",
         "cultivar_name": "Sode-no-uchi",
-        "synonyms": [],
-        "common_name": "Onbekend"
+        "synonyms": []
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "taxonomy-reviewed",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
@@ -1480,13 +1507,14 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Naam uit Bernd Löhrs lijst 2026 bevestigd. In de geraadpleegde betrouwbare openbare referenties is nog geen cultivar-specifiek profiel gevonden; soort, kenmerken, herkomst en introductie blijven daarom onbevestigd.",
+        "en": "Name confirmed from Bernd Löhr's 2026 list. No cultivar-specific profile was found in the reliable public references consulted; species, traits, origin and introduction therefore remain unverified."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Bernd Löhr — Aki no Akari, Liste 2026",
+          "url": "",
+          "supports": "Vermelding van de cultivarnaam; geen kenmerken of herkomstgegevens."
         }
       ],
       "historical_notes": {
@@ -1502,20 +1530,23 @@
         "common_name": "Onbekend"
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "name-only-source-checked",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     },
     {
       "is_new_record": true,
       "id": "bernd-2026-zu-jedello",
-      "name": "Zu Jedello",
-      "accepted_name": "Acer 'Zu Jedello'",
-      "synonyms": [],
+      "name": "Jeddeloh Orange",
+      "accepted_name": "Acer palmatum 'Jeddeloh Orange'",
+      "synonyms": [
+        "Zu jeddelo",
+        "Zu Jedello"
+      ],
       "group": "unknown",
       "traits": {
-        "nl": "Nog niet beschreven.",
-        "en": "Not yet documented."
+        "nl": "Duitse dissectum-selectie met treurende groei. Het blad loopt bruinrood uit, is in de zomer bronsgroen tot groen en kleurt in de herfst opvallend oranje. Esveld vermeldt circa 150 cm hoogte na tien jaar.",
+        "en": "German dissectum selection with a weeping habit. Foliage emerges brown-red, becomes bronze-green to green in summer and turns vivid orange in autumn. Esveld lists about 150 cm after ten years."
       },
       "history": {
         "nl": "Nog niet gedocumenteerd.",
@@ -1531,13 +1562,24 @@
       },
       "evidence_status": "source_verified",
       "evidence_label": {
-        "nl": "Cultivarnaam en botanische aanduiding overgenomen uit Bernd Löhrs Aki no Akari-lijst 2026; verdere kenmerken nog te controleren.",
-        "en": "Cultivar name and botanical designation taken from Bernd Löhr's Aki no Akari 2026 list; further characteristics need review."
+        "nl": "Voorkeursnaam Jeddeloh Orange op basis van Esveld en RHS; Zu jeddelo/Zu Jedello bewaard als gerapporteerde synoniemen, met nomenclatuurcontrole gemarkeerd.",
+        "en": "Preferred name Jeddeloh Orange based on Esveld and RHS; Zu jeddelo/Zu Jedello retained as reported synonyms, with nomenclature review flagged."
       },
       "sources": [
         {
-          "title": "Dr. Bernd Löhr — Aki no Akari, Liste 2026",
-          "supports": "Cultivar name and botanical species (Acer palmatum)."
+          "title": "Esveld — Jeddeloh Orange",
+          "url": "https://esveld.nl/a/product/acer-palmatum-jeddeloh-orange/",
+          "supports": "Duitse dissectum-selectie, treurvorm, bladkleuren, circa 150 cm na tien jaar."
+        },
+        {
+          "title": "RHS — Jeddeloh Orange",
+          "url": "https://www.rhs.org.uk/plants/269436/acer-palmatum-jeddeloh-orange-d/details",
+          "supports": "Geaccepteerde naam Acer palmatum 'Jeddeloh Orange', dissectumgroep."
+        },
+        {
+          "title": "UBC Botanical Garden Forum — cultivar synonym discussion",
+          "url": "https://forums.botanicalgarden.ubc.ca/threads/maple-cultivar-by-another-name-or-synonym-27-458-665-786.100241/page-22",
+          "supports": "Vermeldt Zu jeddelo als synoniem van Jeddeloh Orange en noemt Zu jeddelo een ongeldige naam."
         }
       ],
       "historical_notes": {
@@ -1545,18 +1587,20 @@
         "en": "Selector, introduction year and origin not yet established."
       },
       "review_needed": true,
-      "species": "Acer",
+      "species": "Acer palmatum",
       "name_data": {
-        "botanical_name": "Acer",
-        "cultivar_name": "Zu Jedello",
-        "synonyms": [],
-        "common_name": "Onbekend"
+        "botanical_name": "Acer palmatum",
+        "cultivar_name": "Jeddeloh Orange",
+        "synonyms": [
+          "Zu jeddelo",
+          "Zu Jedello"
+        ]
       },
       "photos": [],
-      "data_completeness": "name-and-species-only",
+      "data_completeness": "nomenclature-and-description",
       "last_checked": "2026-12-26",
       "photo_status": "no-photo"
     }
   ],
-  "version": "8.2.339"
+  "version": "8.2.340"
 }
