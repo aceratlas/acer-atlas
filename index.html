@@ -3010,7 +3010,8 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
   finally{if(button)button.disabled=false;e.target.value='';}
  });
  $id('compareOwnList')?.addEventListener('click',compareOwnList);
- $id('addOwnListSelected')?.addEventListener('click',addSelectedOwnList);\n $id('syncOwnListDatabase')?.addEventListener('click',syncOwnListDatabase);
+ $id('addOwnListSelected')?.addEventListener('click',addSelectedOwnList);
+ $id('ownListActions')?.addEventListener('click',e=>{if(e.target?.closest('#syncOwnListDatabase'))syncOwnListDatabase();});
  $id('ownListModal')?.addEventListener('click',e=>{if(e.target===$id('ownListModal'))$id('ownListModal').classList.add('hidden')});
 window.addEventListener('acerAtlasMsReady',()=>{try{renderCards();renderEncyclopediaSuggestions($('search')?.value||'');const detail=$('detailView');const openId=sessionStorage.getItem('acerAtlasOpenDetailId');if(detail&&!detail.classList.contains('hidden')&&openId){showDetail(openId,sessionStorage.getItem('acerAtlasDetailReturnView')||'encyclopedia');}}catch(error){console.warn('Acer Atlas: MS badge refresh failed.',error);}});
 })();
