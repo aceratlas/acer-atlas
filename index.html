@@ -2885,7 +2885,7 @@ function reopenCollectionPhotoEditor(plantId){const id=String(plantId);let field
     for(const side of [0,1]){
      const left=side===0?0:viewport.width/2;
      const right=side===0?viewport.width/2:viewport.width;
-     const xNumber=left+35, xName=left+125, xGroup=right-35;
+     const xNumber=left+35, xName=left+145, xGroup=right-55;
      let previous=null;
      for(const y of ys){
       const items=(rowsByY.get(y)||[]).filter(z=>z.x>=left&&z.x<right).sort((a,b)=>a.x-b.x);
