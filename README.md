@@ -1,15 +1,16 @@
-# Acer Atlas v10.8.111 — Maple Society-soortnomenclatuurcontrole
+# Acer Atlas v10.8.112 — duidelijkere Maple Society-statuslabels
 
-Deze update voegt een zichtbare Maple Society-controle toe aan de encyclopedie:
-- Een statuskeurmerk naast de cultivarnaam in de encyclopedie.
-- Een toelichting in het cultivarprofiel met de gematchte botanische soortnaam, status, geaccepteerde naam, bronvermeldingen en vergelijkingsdatum.
-- Ondersteuning voor Nederlands, Engels, Duits en Frans.
-- De controle gebruikt de bestaande referentielijst `maple-society-acer-nomenclature-2021.json` met 2.210 bronvermeldingen.
-- De statussen Accepted, Synonym, Unresolved en meerdere/conflicterende vermeldingen worden afzonderlijk getoond.
+Deze update maakt de Maple Society-nomenatuurcontrole begrijpelijker:
+- Nederlandse labels: Geaccepteerde soortnaam, Synoniem, Status onzeker, Verkeerd toegepast, Controle nodig, Niet gevonden en Niet gecontroleerd.
+- De afkorting “MS” is uit de badges verwijderd; de bron wordt al duidelijk genoemd in het controlepaneel.
+- Bronstatussen in de detailweergave worden vertaald naar de gekozen app-taal.
+- “Controle nodig” is een eigen waarschuwing voor meerdere of tegenstrijdige vermeldingen; het is geen officiële Maple Society-status.
+- De detailweergave licht toe waarom een onduidelijke match handmatige controle vereist.
+- Ondersteuning blijft beschikbaar in Nederlands, Engels, Duits en Frans.
 
-**Belangrijk:** de Maple Society-lijst is een botanische soorten- en synoniemenlijst, geen volledige cultivarlijst. Het keurmerk controleert daarom uitsluitend de botanische soortnaam en betekent niet dat The Maple Society de cultivar zelf heeft goedgekeurd of dat de identiteit van een fysieke boom is vastgesteld.
+**Belangrijk:** de Maple Society-lijst is een botanische soorten- en synoniemenlijst, geen volledige cultivarlijst. De controle betreft uitsluitend de botanische soortnaam en betekent niet dat The Maple Society de cultivar zelf heeft goedgekeurd of dat de identiteit van een fysieke boom is vastgesteld.
 
-De bestaande cultivar-database is niet aangepast. Alle 1.102 cultivarrecords en bestaande foto's blijven ongewijzigd.
+De cultivar-database is niet gewijzigd. Alle bestaande cultivarrecords en foto's blijven ongewijzigd.
 
 ## Installatie
 Vervang in de GitHub-hoofdmap:
