@@ -1,3 +1,10 @@
+Acer Atlas v10.8.113 — Maple Society-controle herzien
+- Compacte badge “MS ✓” voor geaccepteerde botanische soortnamen; geen badge voor ontbrekende of niet-gecontroleerde matches in de encyclopediekaarten.
+- Uitgebreide Maple Society-nomenclatuur verplaatst naar een uitklapbaar flyout-paneel op de cultivar-detailpagina.
+- Een exacte vermelding met status Accepted krijgt voorrang boven homonieme vermeldingen met dezelfde spelling maar een andere auteur.
+- Alleen echte resterende bronconflicten krijgen de interne aanduiding “Bronafwijking”; de onjuiste veelvuldige meldingen “Controle nodig” verdwijnen.
+- Database en cultivarrecords blijven ongewijzigd.
+
 Acer Atlas v10.7.42
 - Herstelkopie toegevoegd aan accountinstellingen. Deze export leest de huidige lokale collectie, IndexedDB-snapshot en de cloudcollectie van het ingelogde Firebase-account en downloadt die samen als JSON. De export schrijft of overschrijft niets.
 - Automatische cloudcollectiesynchronisatie blijft gepauzeerd ter bescherming van gegevens.
