@@ -1,9 +1,9 @@
-/* Acer Atlas v10.8.185 — network-first validated database cache */
-const CACHE = 'acer-atlas-pwa-v10.8.185';
+/* Acer Atlas v10.8.186 — network-first validated database cache */
+const CACHE = 'acer-atlas-pwa-v10.8.186';
 const DATABASE_KEY = './cultivar-database.json?v=10.8.175';
 const APP_FILES = [
   './', './index.html', './community-preview.html', './acer-pot-detailed.webp', './acer-ground-detailed.webp', './manifest.webmanifest', './icon.svg',
-  './apple-touch-icon.png', './acer-maple-leaf.png', './acer-atlas-logo.webp', './acer-atlas-photo-placeholder.webp', './database-manager.html?v=0.6.22', './ms-nomenclature.js', './ms-cultivar-nomenclature.js', './cultivar-overrides.json?v=9', './maple-society-acer-nomenclature-2021.json', './maple-society-species-synonyms.json'
+  './apple-touch-icon.png', './acer-maple-leaf.png', './acer-atlas-logo.webp', './acer-atlas-photo-placeholder.webp', './database-manager.html?v=0.6.22', './ms-nomenclature.js', './ms-cultivar-nomenclature.js', './cultivar-overrides.json?v=8', './maple-society-acer-nomenclature-2021.json', './maple-society-species-synonyms.json'
 ];
 
 // A database is cacheable only when it parses and its complete record count matches.
