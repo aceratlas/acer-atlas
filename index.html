@@ -2700,10 +2700,11 @@ $('exportWishlistPdf')?.addEventListener('click',exportWishlistPdf);$('exportSee
     }
    }
   }catch(overrideError){console.warn('Acer Atlas cultivar overrides unavailable:',overrideError);}
+  let msCheckPayload = null;
   try{
    const msCheckResponse=await fetch('./maple-society-cultivar-name-check.json?v=3',{cache:'no-store'});
    if(msCheckResponse.ok){
-    const msCheckPayload=await msCheckResponse.json();
+    msCheckPayload=await msCheckResponse.json();
     for(const rec of (Array.isArray(payload.records)?payload.records:[])){
      rec.maple_society_cultivar_name_check=msCheckPayload.records?.[rec.id]||{status:'not_found',official_name:null,source_date:msCheckPayload.source?.date||'2025-08-18'};
     }
