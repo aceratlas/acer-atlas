@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const langNow=()=>{try{return lang||'nl'}catch(e){return 'nl'}};
+const langNow=()=>String(document.documentElement.lang||'nl').slice(0,2);
 const labels={
 nl:{heading:'Maple Society-cultivarnaamcontrole',verified:'Naam opgenomen in de geverifieerde cultivar-lijst',notFound:'Niet gevonden in de uitgelezen lijst',conflict:'Naam gevonden bij een andere soort',ambiguous:'Meerdere mogelijke overeenkomsten',official:'Naam in de Maple Society-lijst',group:'Classificatiegroep',trade:'Handelsnaam',checked:'Gecontroleerd op',warning:'De PDF vermeldt 2.465 geverifieerde cultivars op de voorpagina. De tekstextractie leverde minder regels op. Een ontbrekende treffer is daarom voorlopig en betekent niet dat de naam is afgewezen.'},
 en:{heading:'Maple Society cultivar-name check',verified:'Name included in the verified cultivar list',notFound:'Not found in the extracted list',conflict:'Name found under a different species',ambiguous:'Multiple possible matches',official:'Name in the Maple Society list',group:'Classification group',trade:'Trade name',checked:'Checked on',warning:'The PDF cover states 2,465 verified cultivars, but text extraction returned fewer entries. A missing match is provisional and does not mean the name was rejected.'},
