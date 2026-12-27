@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.24"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.24</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.25"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.25</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -124,7 +124,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.24</span></div>
+  <div class="top-right"><label for="managerLanguage" class="sr-only">Taal / Language</label><select id="managerLanguage" aria-label="Taal kiezen"><option value="nl">NL</option><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option></select><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.25</span></div>
  </div>
 </header>
 <main class="page">
@@ -328,7 +328,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.24</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.25</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -1955,7 +1955,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
    const effective=mergeCultivarOverrides(payload,overrides);
    if(!effective.records.length)throw new Error('Samenvoegen leverde geen cultivars op.');
    load(effective);
-   $('draftInfo').textContent='Herstel geladen via GitHub rechtstreeks: database v'+payload.version+' · '+effective.records.length+' cultivars. (Datamanager v0.6.24)';
+   $('draftInfo').textContent='Herstel geladen via GitHub rechtstreeks: database v'+payload.version+' · '+effective.records.length+' cultivars. (Datamanager v0.6.25)';
    $('status').textContent='Database succesvol hersteld via de alternatieve GitHub-route.';
   }catch(error){
    const message='Database laden mislukt, ook via de herstelroute: '+(error?.message||String(error));
@@ -1967,4 +1967,148 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
  setTimeout(recover,1200);
 })();
 </script>
+
+<script>
+/* v0.6.25: Datamanager interface follows the Acer Atlas language preference. */
+(()=>{
+ const rows=[
+["Databasebeheer","Database management","Datenbankverwaltung","Gestion de la base de données"],
+["Terug naar Acer Atlas","Back to Acer Atlas","Zurück zu Acer Atlas","Retour à Acer Atlas"],
+["Terug","Back","Zurück","Retour"],
+["Cloudflare AI-verbruik vandaag","Cloudflare AI usage today","Cloudflare-AI-Verbrauch heute","Utilisation de Cloudflare AI aujourd’hui"],
+["Verbruik wordt opgehaald…","Loading usage…","Verbrauch wird geladen…","Chargement de l’utilisation…"],
+["Vernieuwen","Refresh","Aktualisieren","Actualiser"],
+["Resterend: —","Remaining: —","Verbleibend: —","Restant : —"],
+["Bron: Cloudflare Analytics. De gegevens kunnen door adaptieve steekproeven geschat zijn en zijn niet de officiële facturatiemeting. De dagteller wordt om 00:00 UTC gereset.","Source: Cloudflare Analytics. Data may be estimated using adaptive sampling and is not the official billing measurement. The daily counter resets at 00:00 UTC.","Quelle: Cloudflare Analytics. Die Daten können durch adaptive Stichproben geschätzt sein und sind keine offizielle Abrechnungsmessung. Der Tageszähler wird um 00:00 UTC zurückgesetzt.","Source : Cloudflare Analytics. Les données peuvent être estimées par échantillonnage adaptatif et ne constituent pas la mesure officielle de facturation. Le compteur quotidien est réinitialisé à 00:00 UTC."],
+["Datamanager instellingen","Datamanager settings","Datamanager-Einstellungen","Paramètres du gestionnaire"],
+["AI-onderzoeksbronnen","AI research sources","KI-Recherchequellen","Sources de recherche IA"],
+["Beheer maximaal 10 websites. Junker’s Nursery staat vast op nummer 1 en heeft altijd voorrang. De overige 9 plekken zijn instelbaar. De onderzoeksworker gebruikt deze lijst bij ieder onderzoek.","Manage up to 10 websites. Junker’s Nursery is fixed at number 1 and always has priority. The remaining 9 slots can be configured. The research worker uses this list for every research task.","Verwalte bis zu 10 Websites. Junker’s Nursery ist fest auf Platz 1 und hat immer Vorrang. Die übrigen 9 Plätze sind konfigurierbar. Der Recherche-Worker verwendet diese Liste bei jeder Recherche.","Gérez jusqu’à 10 sites web. Junker’s Nursery est fixé en première position et reste toujours prioritaire. Les 9 autres emplacements sont configurables. Le worker de recherche utilise cette liste pour chaque recherche."],
+["Vaste hoofdbron · altijd actief · gegevens van andere bronnen vullen alleen ontbrekende kenmerken aan","Fixed primary source · always active · other sources only fill missing details","Feste Hauptquelle · immer aktiv · andere Quellen ergänzen nur fehlende Merkmale","Source principale fixe · toujours active · les autres sources ne complètent que les informations manquantes"],
+["Website","Website","Website","Site web"],
+["Vast actief","Fixed active","Fest aktiviert","Activée en permanence"],
+["Bronnen opslaan","Save sources","Quellen speichern","Enregistrer les sources"],
+["Standaard herstellen","Restore defaults","Standardeinstellungen wiederherstellen","Rétablir les valeurs par défaut"],
+["Nog geen aangepaste bronnen opgeslagen.","No custom sources saved yet.","Noch keine benutzerdefinierten Quellen gespeichert.","Aucune source personnalisée enregistrée."],
+["Cultivar database","Cultivar database","Cultivar-Datenbank","Base de données des cultivars"],
+["Zoek een cultivar","Find a cultivar","Cultivar suchen","Rechercher un cultivar"],
+["Typ een cultivarnaam en selecteer het juiste resultaat. Daarna opent de overzichtelijke cultivar-pagina.","Type a cultivar name and select the correct result. The cultivar detail page will then open.","Gib einen Cultivar-Namen ein und wähle das passende Ergebnis. Anschließend wird die Cultivar-Detailseite geöffnet.","Saisissez un nom de cultivar et sélectionnez le bon résultat. La fiche détaillée du cultivar s’ouvrira ensuite."],
+["cultivars in database","cultivars in database","Cultivars in der Datenbank","cultivars dans la base"],
+["gekoppelde foto’s","linked photos","verknüpfte Fotos","photos associées"],
+["databaseversie","database version","Datenbankversion","version de la base"],
+["Volgende publicatie: wordt berekend na het laden van de database.","Next publication: calculated after the database loads.","Nächste Veröffentlichung: wird nach dem Laden der Datenbank berechnet.","Prochaine publication : calculée après le chargement de la base."],
+["Database openen","Open database","Datenbank öffnen","Ouvrir la base de données"],
+["Nieuwe cultivar toevoegen","Add new cultivar","Neuen Cultivar hinzufügen","Ajouter un nouveau cultivar"],
+["Geef twee rechtstreekse productpagina-links op. Bron 1 is leidend; bron 2 vult alleen ontbrekende gegevens aan. Bij verschillen blijft bron 1 bepalend. Bron 2 is optioneel.","Provide two direct product-page links. Source 1 is authoritative; source 2 only fills missing information. If they differ, source 1 takes precedence. Source 2 is optional.","Gib zwei direkte Links zu Produktseiten an. Quelle 1 ist maßgeblich; Quelle 2 ergänzt nur fehlende Angaben. Bei Abweichungen gilt Quelle 1. Quelle 2 ist optional.","Fournissez deux liens directs vers des pages produit. La source 1 fait foi ; la source 2 complète uniquement les informations manquantes. En cas de divergence, la source 1 prévaut. La source 2 est facultative."],
+["Bron 1 · leidend (verplicht)","Source 1 · authoritative (required)","Quelle 1 · maßgeblich (erforderlich)","Source 1 · principale (obligatoire)"],
+["Bron 2 · aanvullend (optioneel)","Source 2 · supplementary (optional)","Quelle 2 · ergänzend (optional)","Source 2 · complémentaire (facultative)"],
+["Aanvullende informatie uit Google (optioneel)","Additional information from Google (optional)","Zusätzliche Informationen von Google (optional)","Informations complémentaires de Google (facultatif)"],
+["De cultivarnaam verschijnt hier zodra je een productlink invoert.","The cultivar name will appear here once you enter a product link.","Der Cultivar-Name erscheint hier, sobald du einen Produktlink eingibst.","Le nom du cultivar apparaîtra ici dès que vous saisirez un lien produit."],
+["AI-worker uitvoeren","Run AI worker","KI-Worker ausführen","Lancer le worker IA"],
+["Alleen cultivar met bronnen aanmaken","Create cultivar with sources only","Nur Cultivar mit Quellen anlegen","Créer uniquement le cultivar avec ses sources"],
+["Annuleren","Cancel","Abbrechen","Annuler"],
+["Concept opslaan","Save draft","Entwurf speichern","Enregistrer le brouillon"],
+["JSON downloaden","Download JSON","JSON herunterladen","Télécharger le JSON"],
+["Snelle controle","Quick validation","Schnellprüfung","Vérification rapide"],
+["Geavanceerde gegevens","Advanced data","Erweiterte Daten","Données avancées"],
+["Controleert lokaal op lege namen, dubbele ID’s en ontbrekende foto-URL’s. Publiceren gebeurt apart.","Checks locally for empty names, duplicate IDs and missing photo URLs. Publishing is a separate step.","Prüft lokal auf leere Namen, doppelte IDs und fehlende Foto-URLs. Die Veröffentlichung erfolgt separat.","Vérifie localement les noms vides, les identifiants en double et les URL de photos manquantes. La publication est une étape distincte."],
+["Volledige JSON (alle velden)","Full JSON (all fields)","Vollständiges JSON (alle Felder)","JSON complet (tous les champs)"],
+["JSON toepassen","Apply JSON","JSON anwenden","Appliquer le JSON"],
+["Publiceren naar Acer Atlas","Publish to Acer Atlas","In Acer Atlas veröffentlichen","Publier sur Acer Atlas"],
+["Publiceer de geladen database. De voortgang en resultaten verschijnen hieronder.","Publish the loaded database. Progress and results will appear below.","Veröffentliche die geladene Datenbank. Fortschritt und Ergebnisse erscheinen unten.","Publiez la base de données chargée. La progression et les résultats apparaîtront ci-dessous."],
+["Database publiceren","Publish database","Datenbank veröffentlichen","Publier la base de données"],
+["Alle bestaande foto’s naar eigen opslag overzetten","Move all existing photos to own storage","Alle vorhandenen Fotos in den eigenen Speicher übertragen","Transférer toutes les photos existantes vers votre propre stockage"],
+["Migratie verplaatst bestaande externe foto-bestanden naar Acer Atlas R2. Foto’s die al op eigen opslag staan, worden overgeslagen. Bron- en creditgegevens blijven behouden.","Migration moves existing external photo files to Acer Atlas R2. Photos already in your own storage are skipped. Source and credit information are preserved.","Die Migration verschiebt vorhandene externe Fotodateien zu Acer Atlas R2. Fotos, die bereits im eigenen Speicher liegen, werden übersprungen. Quellen- und Credit-Angaben bleiben erhalten.","La migration déplace les fichiers photo externes existants vers Acer Atlas R2. Les photos déjà stockées dans votre espace sont ignorées. Les informations de source et de crédit sont conservées."],
+["Concept blijft op deze computer bewaard.","Draft is stored on this computer.","Der Entwurf bleibt auf diesem Computer gespeichert.","Le brouillon est conservé sur cet ordinateur."],
+["Tokens en databaseback-ups","Tokens and database backups","Tokens und Datenbanksicherungen","Jetons et sauvegardes de la base"],
+["Tokens worden alleen lokaal in deze browser gebruikt. Een token wordt alleen blijvend op dit apparaat bewaard als je het bijbehorende vinkje aanzet. Let op: lokale opslag is niet versleuteld.","Tokens are used locally in this browser only. A token is stored persistently on this device only if you enable the corresponding checkbox. Note: local storage is not encrypted.","Tokens werden nur lokal in diesem Browser verwendet. Ein Token wird nur dauerhaft auf diesem Gerät gespeichert, wenn du das entsprechende Kontrollkästchen aktivierst. Achtung: Der lokale Speicher ist nicht verschlüsselt.","Les jetons sont utilisés uniquement dans ce navigateur. Un jeton n’est conservé sur cet appareil que si vous cochez l’option correspondante. Attention : le stockage local n’est pas chiffré."],
+["Cloudflare AI-sleutel","Cloudflare AI key","Cloudflare-AI-Schlüssel","Clé Cloudflare AI"],
+["Sleutel op dit apparaat onthouden","Remember key on this device","Schlüssel auf diesem Gerät speichern","Mémoriser la clé sur cet appareil"],
+["Sleutel wissen","Clear key","Schlüssel löschen","Effacer la clé"],
+["Token wissen","Clear token","Token löschen","Effacer le jeton"],
+["Databaseback-ups","Database backups","Datenbanksicherungen","Sauvegardes de la base de données"],
+["De manager bewaart automatisch de vijf meest recente gepubliceerde databases in GitHub. Bij iedere publicatie schuiven de back-ups één plaats op.","The manager automatically keeps the five most recent published databases in GitHub. Each publication moves the backups down by one position.","Der Manager speichert automatisch die fünf zuletzt veröffentlichten Datenbanken in GitHub. Bei jeder Veröffentlichung rücken die Sicherungen um eine Position weiter.","Le gestionnaire conserve automatiquement les cinq bases publiées les plus récentes dans GitHub. À chaque publication, les sauvegardes sont décalées d’une position."],
+["Back-up maken","Create backup","Sicherung erstellen","Créer une sauvegarde"],
+["Back-ups vernieuwen","Refresh backups","Sicherungen aktualisieren","Actualiser les sauvegardes"],
+["Back-ups laden…","Loading backups…","Sicherungen werden geladen…","Chargement des sauvegardes…"],
+["Back-up herstellen en publiceren","Restore and publish backup","Sicherung wiederherstellen und veröffentlichen","Restaurer et publier la sauvegarde"],
+["Volledige R2-fotoback-up","Full R2 photo backup","Vollständige R2-Fotosicherung","Sauvegarde complète des photos R2"],
+["R2-fotoback-up starten","Start R2 photo backup","R2-Fotosicherung starten","Démarrer la sauvegarde photo R2"],
+["Algemene watermerk- en fotobatch","General watermark and photo batch","Allgemeines Wasserzeichen- und Fotobatch","Filigrane général et traitement photo par lots"],
+["Fotograaf / auteur (selectie)","Photographer / author (selection)","Fotograf / Urheber (Auswahl)","Photographe / auteur (sélection)"],
+["Fotograaf / auteur opslaan als (optioneel)","Save photographer / author as (optional)","Fotograf / Urheber speichern als (optional)","Enregistrer le photographe / auteur sous (facultatif)"],
+["Watermerklogo (optioneel)","Watermark logo (optional)","Wasserzeichenlogo (optional)","Logo du filigrane (facultatif)"],
+["Doelbestand (KB)","Target file size (KB)","Ziel-Dateigröße (KB)","Taille cible du fichier (Ko)"],
+["Logobreedte (%)","Logo width (%)","Logobreite (%)","Largeur du logo (%)"],
+["Watermerk-dekking (%)","Watermark coverage (%)","Deckkraft des Wasserzeichens (%)","Opacité du filigrane (%)"],
+["Marge (%)","Margin (%)","Rand (%)","Marge (%)"],
+["Hoeken watermerklogo","Watermark logo corners","Ecken des Wasserzeichenlogos","Coins du logo du filigrane"],
+["Afgeronde hoeken","Rounded corners","Abgerundete Ecken","Coins arrondis"],
+["Rechte hoeken","Square corners","Eckige Ecken","Coins droits"],
+["Positie","Position","Position","Position"],
+["Rechtsonder","Bottom right","Unten rechts","En bas à droite"],
+["Middenonder","Bottom centre","Unten mittig","En bas au centre"],
+["Linksonder","Bottom left","Unten links","En bas à gauche"],
+["Rechtsboven","Top right","Oben rechts","En haut à droite"],
+["Linksboven","Top left","Oben links","En haut à gauche"],
+["Batchgrootte","Batch size","Batchgröße","Taille du lot"],
+["10 foto's","10 photos","10 Fotos","10 photos"],
+["25 foto's","25 photos","25 Fotos","25 photos"],
+["50 foto's","50 photos","50 Fotos","50 photos"],
+["Alleen comprimeren, geen watermerk","Compress only, no watermark","Nur komprimieren, kein Wasserzeichen","Compresser uniquement, sans filigrane"],
+["Voorbeeld / telling","Preview / count","Vorschau / Anzahl","Aperçu / nombre"],
+["Start fotobatch","Start photo batch","Fotobatch starten","Lancer le traitement photo"],
+["Beschikbare databaseback-ups","Available database backups","Verfügbare Datenbanksicherungen","Sauvegardes de base disponibles"],
+["Algemeen foto's toevoegen","Add photos generally","Fotos allgemein hinzufügen","Ajouter des photos"],
+["Cultivar selecteren","Select cultivar","Cultivar auswählen","Sélectionner un cultivar"],
+["Nog geen cultivar geselecteerd.","No cultivar selected yet.","Noch kein Cultivar ausgewählt.","Aucun cultivar sélectionné."],
+["Bronlink (optioneel)","Source link (optional)","Quellenlink (optional)","Lien source (facultatif)"],
+["Foto's ophalen via bronlink","Fetch photos via source link","Fotos über Quellenlink abrufen","Récupérer les photos via le lien source"],
+["Of handmatig foto's toevoegen","Or add photos manually","Oder Fotos manuell hinzufügen","Ou ajouter des photos manuellement"],
+["Watermerk toepassen","Apply watermark","Wasserzeichen anwenden","Appliquer le filigrane"],
+["Foto's toevoegen aan cultivar","Add photos to cultivar","Fotos zum Cultivar hinzufügen","Ajouter des photos au cultivar"],
+["AI-cultivarcontrole · eigen invoer","AI cultivar check · manual input","KI-Cultivarprüfung · manuelle Eingabe","Vérification IA du cultivar · saisie manuelle"],
+["Optie 1 · Brontekst plakken","Option 1 · Paste source text","Option 1 · Quelltext einfügen","Option 1 · Coller le texte source"],
+["Optie 2 · Eén bronlink","Option 2 · One source link","Option 2 · Un seul lien source","Option 2 · Un seul lien source"],
+["Fotowerkplaats · watermerk en R2","Photo workshop · watermark and R2","Fotowerkstatt · Wasserzeichen und R2","Atelier photo · filigrane et R2"],
+["Profielen per fotobron","Profiles per photo source","Profile je Fotoquelle","Profils par source photo"],
+["Profielnaam","Profile name","Profilname","Nom du profil"],
+["Fotocredit / auteur","Photo credit / author","Fotocredit / Urheber","Crédit photo / auteur"],
+["Productpagina (URL)","Product page (URL)","Produktseite (URL)","Page produit (URL)"],
+["Seizoen (optioneel)","Season (optional)","Jahreszeit (optional)","Saison (facultatif)"],
+["Niet vermelden","Do not specify","Nicht angeben","Ne pas préciser"],
+["Lente","Spring","Frühling","Printemps"],
+["Origineel watermerklogo","Original watermark logo","Originales Wasserzeichenlogo","Logo original du filigrane"],
+["Witte achtergrond:","White background:","Weißer Hintergrund:","Fond blanc :"],
+["Randmarge:","Edge margin:","Randabstand:","Marge du bord :"],
+["Profiel opslaan","Save profile","Profil speichern","Enregistrer le profil"],
+["Opgeslagen profielen…","Saved profiles…","Gespeicherte Profile…","Profils enregistrés…"],
+["Profiel laden","Load profile","Profil laden","Charger le profil"],
+["Haal foto’s op van productpagina","Fetch photos from product page","Fotos von der Produktseite abrufen","Récupérer les photos depuis la page produit"],
+["Verwerk geselecteerde foto","Process selected photo","Ausgewähltes Foto verarbeiten","Traiter la photo sélectionnée"],
+["Cultivarselectie · bulk watermerk","Cultivar selection · bulk watermark","Cultivar-Auswahl · Wasserzeichen im Stapel","Sélection de cultivars · filigrane par lot"],
+["Alle foto's per geselecteerde cultivar","All photos for each selected cultivar","Alle Fotos der ausgewählten Cultivars","Toutes les photos des cultivars sélectionnés"],
+["Cultivar zoeken","Search cultivars","Cultivars suchen","Rechercher des cultivars"],
+["Selecteer alle cultivars met foto's","Select all cultivars with photos","Alle Cultivars mit Fotos auswählen","Sélectionner tous les cultivars avec photos"],
+["Selectie wissen","Clear selection","Auswahl löschen","Effacer la sélection"],
+["Database wordt geladen…","Loading database…","Datenbank wird geladen…","Chargement de la base…"],
+["Verwerk alle foto's van selectie","Process all photos in selection","Alle Fotos der Auswahl verarbeiten","Traiter toutes les photos de la sélection"],
+["Cultivar bewerken","Edit cultivar","Cultivar bearbeiten","Modifier le cultivar"],
+["Onderdeel","Field","Feld","Champ"],
+["Wijzigingen toepassen","Apply changes","Änderungen übernehmen","Appliquer les modifications"],
+["AI-onderzoeksbronnen beheren","Manage AI research sources","KI-Recherchequellen verwalten","Gérer les sources de recherche IA"],
+["Even geduld","Please wait","Bitte warten","Veuillez patienter"],
+["De Datamanager is bezig met verwerken.","The Datamanager is processing.","Der Datamanager verarbeitet gerade.","Le gestionnaire est en cours de traitement."]
+ ];
+ const dict={};for(const [nl,en,de,fr] of rows)dict[nl]={en,de,fr};
+ const reverse=new Map();for(const [nl,v] of Object.entries(dict)){reverse.set(nl,nl);for(const x of Object.values(v))reverse.set(x,nl);}
+ let lang='nl';try{lang=localStorage.getItem('acerAtlasLanguage')||'nl'}catch(e){}if(!['nl','en','de','fr'].includes(lang))lang='nl';
+ const select=document.getElementById('managerLanguage');
+ function translateNode(node){if(node.nodeType!==3)return;const raw=node.nodeValue||'',trim=raw.trim(),nl=reverse.get(trim);if(!nl)return;const out=lang==='nl'?nl:(dict[nl][lang]||nl);if(out!==trim)node.nodeValue=raw.replace(trim,out);}
+ function apply(root=document.body){document.documentElement.lang=lang;if(select)select.value=lang;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(n.parentElement?.closest('script,style,textarea,input,[contenteditable="true"]'))continue;translateNode(n);}if(root.querySelectorAll)root.querySelectorAll('input,textarea,button,select,[title],[aria-label]').forEach(el=>{for(const a of ['placeholder','title','aria-label']){const v=el.getAttribute(a);if(!v)continue;const nl=reverse.get(v.trim());if(nl)el.setAttribute(a,lang==='nl'?nl:(dict[nl][lang]||nl));}});}
+ select?.addEventListener('change',()=>{lang=select.value;try{localStorage.setItem('acerAtlasLanguage',lang)}catch(e){}apply();});
+ const observer=new MutationObserver(records=>{if(lang==='nl')return;for(const rec of records)for(const n of rec.addedNodes){if(n.nodeType===3)translateNode(n);else if(n.nodeType===1)apply(n);}});
+ apply();observer.observe(document.body,{subtree:true,childList:true});
+})();
+</script>
+
 </body></html>
