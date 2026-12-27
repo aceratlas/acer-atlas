@@ -87,6 +87,9 @@
   function detail(record) {
     const info = infoFor(record);
     if (info.state === 'loading') return '';
+    const cultivarCheck = record && (record.maple_society_cultivar_name_check || record.mapleSocietyCultivarNameCheck);
+    const cultivarStatus = cultivarCheck?.status === 'verified' ? 'Naam opgenomen in de geverifieerde cultivar-lijst' : cultivarCheck?.status === 'species_conflict' ? 'Naam gevonden bij een andere soort' : cultivarCheck?.status === 'ambiguous' ? 'Meerdere mogelijke overeenkomsten' : 'Niet aangetroffen in de uitgelezen cultivarlijst';
+    const cultivarLine = cultivarCheck ? '<p><strong>Cultivarnaamcontrole:</strong> ' + escapeHtml(cultivarStatus) + '</p>' : '';
     let content = '';
     if (info.state === 'notChecked') {
       content = '<p>' + escapeHtml(t('notCheckedNote')) + '</p>';
@@ -119,9 +122,6 @@
       return '<li><i>' + escapeHtml(item.name) + '</i>' + (parts.length ? ' <span>· ' + escapeHtml(parts.join(' · ')) + '</span>' : '') + '</li>';
     }).join('') + '</ul></details>' : '';
     const labelKey = ({accepted:'accepted',synonym:'synonym',unresolved:'unresolved',misapplied:'misapplied',multiple:'multiple',noMatch:'noMatch',notChecked:'notChecked'})[info.state] || 'notChecked';
-    const cultivarCheck = record && (record.maple_society_cultivar_name_check || record.mapleSocietyCultivarNameCheck);
-    const cultivarStatus = cultivarCheck?.status === 'verified' ? 'Naam opgenomen in de geverifieerde cultivar-lijst' : cultivarCheck?.status === 'species_conflict' ? 'Naam gevonden bij een andere soort' : cultivarCheck?.status === 'ambiguous' ? 'Meerdere mogelijke overeenkomsten' : 'Niet aangetroffen in de uitgelezen cultivarlijst';
-    const cultivarLine = cultivarCheck ? '<p><strong>Cultivarnaamcontrole:</strong> ' + escapeHtml(cultivarStatus) + '</p>' : '';
     const acceptedSummary = info.state === 'accepted' && info.acceptedNames.length === 1 ? '<span class="ms-flyout-status">' + escapeHtml(info.acceptedNames[0]) + '</span>' : '<span class="ms-flyout-status">' + escapeHtml(t(labelKey)) + '</span>';
     return '<details class="ms-nomenclature-flyout"><summary><span class="ms-flyout-heading">' + escapeHtml(t('heading')) + '</span>' + acceptedSummary + '<span class="ms-flyout-chevron" aria-hidden="true">⌄</span></summary><div class="ms-flyout-content">' + content +
       '<p class="ms-nomenclature-meta">' + escapeHtml(t('checked')) + ': ' + escapeHtml(CHECKED_AT) + ' · ' + escapeHtml(t('source')) + ': ' + escapeHtml(sourceDate) + '</p>' +
