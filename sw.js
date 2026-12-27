@@ -1,5 +1,5 @@
-/* Acer Atlas v10.8.172 — network-first validated database cache */
-const CACHE = 'acer-atlas-pwa-v10.8.172';
+/* Acer Atlas v10.8.173 — network-first validated database cache */
+const CACHE = 'acer-atlas-pwa-v10.8.173';
 const DATABASE_KEY = './cultivar-database.json?v=10.8.171';
 const APP_FILES = [
   './', './index.html', './community-preview.html', './acer-pot-detailed.webp', './acer-ground-detailed.webp', './manifest.webmanifest', './icon.svg',
