@@ -107,7 +107,7 @@
       const related = relatedEntries ? '<details class="ms-related-entries"><summary>' + escapeHtml(t('otherSameName')) + '</summary><ul>' + relatedEntries + '</ul></details>' : '';
       content = '<p><strong>' + escapeHtml(t('taxon')) + ':</strong> <i>' + escapeHtml(info.taxon) + '</i></p>' +
         '<p><strong>' + escapeHtml(t('status')) + ':</strong> ' + escapeHtml(statusText) + '</p>' + multipleNote +
-        '<p><strong>' + escapeHtml(t('acceptedName')) + ':</strong> ' + escapeHtml(accepted) + '</p>' +
+        '<p><strong>' + escapeHtml(t('acceptedName')) + ':</strong> ' + escapeHtml(accepted) + '</p>' + cultivarLine +
         '<p><strong>' + escapeHtml(t('entries')) + ':</strong></p><ul>' + sourceEntries + '</ul>' + related;
     }
     const taxonomy = record && (record.maple_society_taxonomy || record.mapleSocietyTaxonomy);
@@ -118,7 +118,10 @@
       return '<li><i>' + escapeHtml(item.name) + '</i>' + (parts.length ? ' <span>· ' + escapeHtml(parts.join(' · ')) + '</span>' : '') + '</li>';
     }).join('') + '</ul></details>' : '';
     const labelKey = ({accepted:'accepted',synonym:'synonym',unresolved:'unresolved',misapplied:'misapplied',multiple:'multiple',noMatch:'noMatch',notChecked:'notChecked'})[info.state] || 'notChecked';
-    const acceptedSummary = info.state === 'accepted' && info.acceptedNames.length === 1 ? '<span class="ms-flyout-accepted"><span class="ms-flyout-check" aria-label="Geaccepteerd">✓</span> ' + escapeHtml(info.acceptedNames[0]) + '</span>' : '<span class="ms-flyout-status">' + escapeHtml(t(labelKey)) + '</span>';
+    const cultivarCheck = record && (record.maple_society_cultivar_name_check || record.mapleSocietyCultivarNameCheck);
+    const cultivarStatus = cultivarCheck?.status === 'verified' ? 'Naam opgenomen in de geverifieerde cultivar-lijst' : cultivarCheck?.status === 'species_conflict' ? 'Naam gevonden bij een andere soort' : cultivarCheck?.status === 'ambiguous' ? 'Meerdere mogelijke overeenkomsten' : 'Niet aangetroffen in de uitgelezen cultivarlijst';
+    const cultivarLine = cultivarCheck ? '<p><strong>Cultivarnaamcontrole:</strong> ' + escapeHtml(cultivarStatus) + '</p>' : '';
+    const acceptedSummary = info.state === 'accepted' && info.acceptedNames.length === 1 ? '<span class="ms-flyout-status">' + escapeHtml(info.acceptedNames[0]) + '</span>' : '<span class="ms-flyout-status">' + escapeHtml(t(labelKey)) + '</span>';
     return '<details class="ms-nomenclature-flyout"><summary><span class="ms-flyout-heading">' + escapeHtml(t('heading')) + '</span>' + acceptedSummary + '<span class="ms-flyout-chevron" aria-hidden="true">⌄</span></summary><div class="ms-flyout-content">' + content +
       '<p class="ms-nomenclature-meta">' + escapeHtml(t('checked')) + ': ' + escapeHtml(CHECKED_AT) + ' · ' + escapeHtml(t('source')) + ': ' + escapeHtml(sourceDate) + '</p>' +
       botanicalSynonymSection + '<p class="ms-nomenclature-note">' + escapeHtml(t('note')) + '</p>' +
