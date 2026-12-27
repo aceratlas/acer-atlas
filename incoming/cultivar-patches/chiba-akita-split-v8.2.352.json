@@ -1,0 +1,105 @@
+{
+  "expected_database_version": "8.2.351",
+  "new_database_version": "8.2.352",
+  "database_note": "Chiba-yatsubusa and Akita yatsubusa are separate cultivars. The former Esveld Chiba record has been restored as Chiba-yatsubusa; Chiba/Kashima aliases are no longer assigned to Akita or Ko-chidori. Akita yatsubusa remains its own record.",
+  "records": [
+    {
+      "record_id": "esveld-acer-palmatum-chiba-yatsubusa",
+      "updates": {
+        "name": "Chiba-yatsubusa",
+        "accepted_name": "Acer palmatum 'Chiba-yatsubusa'",
+        "synonyms": [
+          "Chiba yatsubusa",
+          "Kashima-yatsubusa"
+        ],
+        "traits": {
+          "nl": "Compacte, langzaam groeiende dwergvorm met kleine, dicht op elkaar staande bladeren. Het jonge blad is zachtgroen met een lichtbruine rand; in de zomer wordt het blad donkergroen en in de herfst oranje.",
+          "en": "A compact, slow-growing dwarf maple with small, closely spaced leaves. New foliage is tender green with a light brown edge, turning dark green in summer and orange in autumn."
+        },
+        "evidence_status": "source_verified",
+        "evidence_label": {
+          "nl": "Naam en seizoenskenmerken gecontroleerd aan de hand van RHS- en gespecialiseerde kwekerijbronnen; herkomst en introductie nog niet vastgesteld.",
+          "en": "Name and seasonal characteristics checked against RHS and specialist nursery sources; origin and introduction remain unverified."
+        },
+        "sources": [
+          {
+            "title": "Royal Horticultural Society — Acer palmatum 'Chiba-yatsubusa'",
+            "url": "https://www.rhs.org.uk/plants/366884/acer-palmatum-chiba-yatsubusa/details",
+            "supports": "Naamvermelding en synoniem Kashima-yatsubusa."
+          },
+          {
+            "title": "Maillot Bonsai — Chiba yatsubusa",
+            "url": "https://www.maillot-bonsai.com/en/recherche/0/yatsubusa/",
+            "supports": "Afzonderlijke catalogusvermelding; zachtgroen blad met lichtbruine rand in het voorjaar, donkergroen in de zomer en oranje in de herfst."
+          },
+          {
+            "title": "Szkółka Rudniccy — Chiba Yatsubusa",
+            "url": "https://www.szkolka-rudniccy.pl/pl/rosliny-lisciaste/1616-klon-palmowy-chiba-yatsubusa-acer-palmatum.html",
+            "supports": "Compacte dwergvorm, kleine bladeren, langzame groei en maatindicatie van 1–1,5 m."
+          }
+        ],
+        "historical_notes": {
+          "nl": "Selecteur, introductiejaar en oorspronkelijke herkomst zijn nog niet vastgesteld.",
+          "en": "Selector, introduction year and original origin have not yet been established."
+        },
+        "review_needed": true,
+        "last_checked": "2026-12-27",
+        "name_data": {
+          "botanical_name": "Acer palmatum",
+          "cultivar_name": "Chiba-yatsubusa",
+          "synonyms": [
+            "Chiba yatsubusa",
+            "Kashima-yatsubusa"
+          ],
+          "common_name": "Onbekend"
+        },
+        "species": "Acer palmatum",
+        "growth_habit": "Compacte, langzaam groeiende dwergvorm.",
+        "seasonal_characteristics": {
+          "spring": "Zachtgroen blad met een lichtbruine rand.",
+          "summer": "Donkergroen blad.",
+          "autumn": "Oranje herfstkleur.",
+          "winter": "Bladverliezend."
+        },
+        "growth": {
+          "height_after_10_years": "1–1,5 m (bron geeft maatindicatie, geen expliciete 10-jaarsmaat)",
+          "width_after_10_years": "Onbekend",
+          "growth_rate": "Langzaam groeiend."
+        },
+        "data_completeness": "Naam, compacte dwerggroei en seizoenskleuren onderbouwd met RHS- en kwekerijbronnen; herkomst en introductie onbekend.",
+        "maple_society_cultivar_name_review": null,
+        "maple_society_cultivar_name_check": {
+          "status": "not_found_in_extracted_list",
+          "checked_on": "2026-12-27",
+          "source": "The Maple Society Cultivar Working Group — Full List of ICNCP Compliant Verified Cultivar Database Maples Including Classification and Trade Names",
+          "source_compiled_on": "2025-08-18",
+          "source_extracted_entries": 2448,
+          "source_declared_verified_cultivars": 2465,
+          "source_extraction_complete": false,
+          "match_type": "exact",
+          "queried_name": "Chiba-yatsubusa",
+          "official_name": null,
+          "classification_group": null,
+          "trade_name": null,
+          "matches": []
+        }
+      }
+    },
+    {
+      "record_id": "bernd-2026-iso-chidori",
+      "updates": {
+        "synonyms": [
+          "Iso-chidori"
+        ],
+        "name_data": {
+          "botanical_name": "Acer palmatum",
+          "cultivar_name": "Ko-chidori",
+          "synonyms": [
+            "Iso-chidori"
+          ],
+          "common_name": "Onbekend"
+        }
+      }
+    }
+  ]
+}
