@@ -37,16 +37,21 @@ jobs:
           }
           let renamed=0;
           for(const r of db.records){
-            const raw=String(r.name||'').trim();
-            const first=Math.max(raw.indexOf("'"),raw.indexOf('‘'));
-            const last=Math.max(raw.lastIndexOf("'"),raw.lastIndexOf('’'));
-            if(/^Acer\s/i.test(raw)&&first>=0&&last>first){
-              const cultivar=raw.slice(first+1,last).trim();
+            const species=String(r.species||r.name_data?.botanical_name||'').trim();
+            const sources=[r.accepted_name,r.name_data?.cultivar_name,r.name].filter(Boolean).map(v=>String(v).trim());
+            let cultivar='';
+            for(const source of sources){
+              let rest=source;
+              if(species && rest.toLowerCase().startsWith(species.toLowerCase())) rest=rest.slice(species.length).trim();
+              if(rest.length>=2 && ((rest[0]==="'" && rest.at(-1)==="'") || (rest[0]==='‘' && rest.at(-1)==='’') || (rest[0]==='"' && rest.at(-1)==='"'))){
+                cultivar=rest.slice(1,-1).trim();
+                if(cultivar)break;
+              }
+            }
+            if(cultivar){
               r.name=cultivar;
-              r.name_data={...(r.name_data||{}),botanical_name:r.name_data?.botanical_name||r.species||raw.slice(0,first).trim(),cultivar_name:cultivar,synonyms:Array.isArray(r.name_data?.synonyms)?r.name_data.synonyms:[]};
+              r.name_data={...(r.name_data||{}),botanical_name:species||r.name_data?.botanical_name||'',cultivar_name:cultivar,synonyms:Array.isArray(r.name_data?.synonyms)?r.name_data.synonyms:[]};
               renamed++;
-            } else if(r.name_data?.cultivar_name && /^Acer\s/i.test(raw)){
-              r.name=String(r.name_data.cultivar_name).trim(); renamed++;
             }
           }
           db.version='8.2.350';
