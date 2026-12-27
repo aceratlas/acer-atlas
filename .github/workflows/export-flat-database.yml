@@ -1,0 +1,74 @@
+name: Build flattened Acer Atlas database ZIP
+
+on:
+  push:
+    paths:
+      - ".github/workflows/export-flat-database.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Flatten overrides into the main database and normalize names
+        run: |
+          node <<'NODE'
+          const fs=require('fs');
+          const db=JSON.parse(fs.readFileSync('cultivar-database.json','utf8'));
+          const ov=JSON.parse(fs.readFileSync('cultivar-overrides.json','utf8'));
+          const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+          let applied=0;
+          for(const patch of (ov.records||[])){
+            const full=norm(patch.match_name||patch.name||'');
+            const short=full.replace(/^acerjaponicum/,'').replace(/^acerpalmatum/,'');
+            const target=db.records.find(r=>{
+              const keys=[r.name,r.accepted_name,r.name_data?.cultivar_name].map(norm);
+              return keys.includes(full)||(short&&keys.some(k=>k===short||k.endsWith(short)));
+            });
+            if(patch.is_new_record){
+              const fresh={...patch}; delete fresh.is_new_record; delete fresh.match_name;
+              db.records.push(fresh); applied++; continue;
+            }
+            if(target){Object.assign(target,patch);delete target.match_name;applied++;}
+          }
+          let renamed=0;
+          for(const r of db.records){
+            const raw=String(r.name||'').trim();
+            const first=Math.max(raw.indexOf("'"),raw.indexOf('‘'));
+            const last=Math.max(raw.lastIndexOf("'"),raw.lastIndexOf('’'));
+            if(/^Acer\s/i.test(raw)&&first>=0&&last>first){
+              const cultivar=raw.slice(first+1,last).trim();
+              r.name=cultivar;
+              r.name_data={...(r.name_data||{}),botanical_name:r.name_data?.botanical_name||r.species||raw.slice(0,first).trim(),cultivar_name:cultivar,synonyms:Array.isArray(r.name_data?.synonyms)?r.name_data.synonyms:[]};
+              renamed++;
+            } else if(r.name_data?.cultivar_name && /^Acer\s/i.test(raw)){
+              r.name=String(r.name_data.cultivar_name).trim(); renamed++;
+            }
+          }
+          db.version='8.2.350';
+          db.record_count=db.records.length;
+          db.records_count=db.records.length;
+          db.photo_count=db.records.reduce((n,r)=>n+(Array.isArray(r.photos)?r.photos.length:0),0);
+          db.updated_at=new Date().toISOString();
+          const still=db.records.filter(r=>/^Acer\s+.+\s+['‘][^'’]+['’]\s*$/.test(r.name||'')).length;
+          if(still)throw new Error('Still has '+still+' full botanical cultivar names');
+          fs.writeFileSync('cultivar-database.json',JSON.stringify(db,null,2)+'\n');
+          fs.writeFileSync('EXPORT-REPORT.txt',
+            'Acer Atlas flattened database export\nVersion: '+db.version+
+            '\nRecords: '+db.records.length+'\nPhotos: '+db.photo_count+
+            '\nOverrides applied: '+applied+'\nNames normalized: '+renamed+
+            '\nRemaining full botanical cultivar names: '+still+
+            '\nThe override layer is NOT included in this export.\n');
+          console.log(fs.readFileSync('EXPORT-REPORT.txt','utf8'));
+          NODE
+      - name: Create ZIP
+        run: zip -j acer-atlas-database-v8.2.350.zip cultivar-database.json EXPORT-REPORT.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acer-atlas-database-v8.2.350
+          path: acer-atlas-database-v8.2.350.zip
+          retention-days: 7
