@@ -1,1 +1,225 @@
-{"title":"Acer Atlas — Maple Society species-conflict resolution","version":"2.0.0","created_at":"2026-12-27","database_version":"8.2.345","reference":{"name":"Maple Society Cultivar Working Group — Full List of ICNCP Compliant Verified Cultivar Database Maples Including Classification and Trade Names","date":"2025-08-18","source_file":"classifiedCultivarsInTrade-vf.pdf","supporting_taxonomy_reference":"Maple Society Accepted Synonyms List for Acer (January 2021)"},"summary":{"examined":26,"corrected_to_maple_society_hybrid_formula":2,"same_epithet_collisions_not_identity":24,"unresolved_species_conflicts":0},"method":"Each of the 26 flags from the earlier epithet-based comparison was checked against the current cultivar profile, its existing cultivar-specific sources, and the Maple Society accepted botanical taxonomy. A matching epithet alone was not treated as proof of cultivar identity. Only the two cases for which the Maple Society's 2025 verified list supplied a hybrid formula and supporting evidence corroborated it were changed. The other 24 species placements were retained and the name-collision flags closed.","resolutions":[{"id":"cultivar-elegans","name":"Elegans","species":"Acer palmatum","accepted_name":"Acer palmatum 'Elegans'","reference":{"status":"species_conflict","official_name":"Acer negundo 'Elegans'","official_species":"Acer negundo","official_trade_name":null,"matched_name":"Elegans","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Elegans'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"cultivar-flavescens","name":"Flavescens","species":"Acer palmatum","accepted_name":"Acer palmatum 'Flavescens'","reference":{"status":"species_conflict","official_name":"Acer pseudoplatanus 'Flavescens'","official_species":"Acer pseudoplatanus","official_trade_name":null,"matched_name":"Flavescens","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Flavescens'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"cultivar-acer-oliverianum-hot-blonde","name":"Hot Blonde","species":"Acer oliverianum","accepted_name":"Acer oliverianum 'Hot Blonde'","reference":{"status":"species_conflict","official_name":"Acer oliverianum × shirasawanum 'Hot Blonde'","official_species":"Acer oliverianum × shirasawanum","official_trade_name":null,"matched_name":"Hot Blonde","match_type":"name_other_species"},"resolution":"corrected_to_maple_society_hybrid_formula","previous_species":"Acer oliverianum","updated_species":"Acer oliverianum × shirasawanum","updated_accepted_name":"Acer oliverianum × shirasawanum 'Hot Blonde'","evidence":["Maple Society verified cultivar list 2025","Mr Maple Heatseekers Series"],"notes":"The Maple Society 2025 reference gives Acer oliverianum × shirasawanum. Mr Maple confirms the chance-hybrid origin."},{"id":"cultivar-acer-palmatum-little-joe","name":"Little Joe","species":"Acer palmatum","accepted_name":"Acer palmatum 'Little Joe'","reference":{"status":"species_conflict","official_name":"Acer circinatum 'Little Joe'","official_species":"Acer circinatum","official_trade_name":null,"matched_name":"Little Joe","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Little Joe'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"cultivar-acer-palmatum-summer-gold","name":"Summer Gold","species":"Acer palmatum","accepted_name":"Acer palmatum 'Summer Gold'","reference":{"status":"species_conflict","official_name":"Acer × hillieri 'Summer Gold'","official_species":"Acer × hillieri","official_trade_name":null,"matched_name":"Summer Gold","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Summer Gold'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-warrenred-pacific-sunset","name":"Warrenred","species":"Acer (species unresolved)","accepted_name":"Acer 'Warrenred' (PACIFIC SUNSET)","reference":{"status":"species_conflict","official_name":"Acer truncatum × platanoides 'Warrenred' (PACIFIC SUNSET)","official_species":"Acer truncatum × platanoides","official_trade_name":"PACIFIC SUNSET","matched_name":"Warrenred","match_type":"name_other_species"},"resolution":"corrected_to_maple_society_hybrid_formula","previous_species":"Acer (species unresolved)","updated_species":"Acer truncatum × platanoides","updated_accepted_name":"Acer truncatum × platanoides 'Warrenred'","evidence":["Maple Society verified cultivar list 2025","RHS Acer 'Warrenred'","Purdue Arboretum Explorer"],"notes":"The Maple Society, RHS and Purdue support the Acer truncatum × platanoides hybrid formula."},{"id":"esveld-acer-davidii-golden-increase","name":"Golden Increase","species":"Acer davidii","accepted_name":"Acer davidii 'Golden Increase'","reference":{"status":"species_conflict","official_name":"Acer capillipes 'Golden Increase'","official_species":"Acer capillipes","official_trade_name":null,"matched_name":"Golden Increase","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer davidii","retained_accepted_name":"Acer davidii 'Golden Increase'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-davidii-leiden","name":"Leiden","species":"Acer davidii","accepted_name":"Acer davidii 'Leiden'","reference":{"status":"species_conflict","official_name":"Acer davidii subsp. grosseri 'Leiden'","official_species":"Acer davidii subsp. grosseri","official_trade_name":null,"matched_name":"Leiden","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer davidii","retained_accepted_name":"Acer davidii 'Leiden'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-davidii-serpentine","name":"Serpentine","species":"Acer davidii","accepted_name":"Acer davidii 'Serpentine'","reference":{"status":"species_conflict","official_name":"Acer × 'Serpentine'","official_species":"Acer ×","official_trade_name":null,"matched_name":"Serpentine","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer davidii","retained_accepted_name":"Acer davidii 'Serpentine'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-freemanii-autumn-blaze","name":"Autumn Blaze","species":"Acer × freemanii","accepted_name":"Acer × freemanii 'Autumn Blaze'","reference":{"status":"species_conflict","official_name":"Acer saccharinum 'Autumn Blaze'","official_species":"Acer saccharinum","official_trade_name":null,"matched_name":"Autumn Blaze","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer × freemanii","retained_accepted_name":"Acer × freemanii 'Autumn Blaze'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-japonicum-kalmthout","name":"Kalmthout","species":"Acer japonicum","accepted_name":"Acer japonicum 'Kalmthout'","reference":{"status":"species_conflict","official_name":"Acer shirasawanum 'Kalmthout'","official_species":"Acer shirasawanum","official_trade_name":null,"matched_name":"Kalmthout","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer japonicum","retained_accepted_name":"Acer japonicum 'Kalmthout'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-longipes-gold-coin","name":"Gold Coin","species":"Acer longipes","accepted_name":"Acer longipes 'Gold Coin'","reference":{"status":"species_conflict","official_name":"Acer amplum 'Gold Coin'","official_species":"Acer amplum","official_trade_name":null,"matched_name":"Gold Coin","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer longipes","retained_accepted_name":"Acer longipes 'Gold Coin'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-palmatum-asahi-nishiki","name":"Asahi nishiki","species":"Acer palmatum","accepted_name":"Acer palmatum 'Asahi nishiki'","reference":{"status":"species_conflict","official_name":"Acer truncatum 'Asahi nishiki'","official_species":"Acer truncatum","official_trade_name":null,"matched_name":"Asahi nishiki","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Asahi nishiki'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-palmatum-bob-s-big-green","name":"Bob","species":"Acer palmatum","accepted_name":"Acer palmatum 'Bob's Big Green'","reference":{"status":"species_conflict","official_name":"Acer pseudoplatanus 'Bob'","official_species":"Acer pseudoplatanus","official_trade_name":null,"matched_name":"Bob","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Bob's Big Green'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-palmatum-bonfire","name":"Bonfire","species":"Acer palmatum","accepted_name":"Acer palmatum 'Bonfire'","reference":{"status":"species_conflict","official_name":"Acer saccharum 'Bonfire'","official_species":"Acer saccharum","official_trade_name":null,"matched_name":"Bonfire","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Bonfire'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-palmatum-glowing-embers","name":"Glowing Embers","species":"Acer palmatum","accepted_name":"Acer palmatum 'Glowing Embers'","reference":{"status":"species_conflict","official_name":"Acer ginnala 'Glowing Embers'","official_species":"Acer ginnala","official_trade_name":null,"matched_name":"Glowing Embers","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Glowing Embers'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-palmatum-green-star","name":"Green Star","species":"Acer palmatum","accepted_name":"Acer palmatum 'Green Star'","reference":{"status":"species_conflict","official_name":"Acer shirasawanum 'Green Star'","official_species":"Acer shirasawanum","official_trade_name":null,"matched_name":"Green Star","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Green Star'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-palmatum-oregon-fern","name":"Oregon Fern","species":"Acer palmatum","accepted_name":"Acer palmatum 'Oregon Fern'","reference":{"status":"species_conflict","official_name":"Acer japonicum 'Oregon Fern'","official_species":"Acer japonicum","official_trade_name":null,"matched_name":"Oregon Fern","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Oregon Fern'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-palmatum-rising-sun","name":"Rising Sun","species":"Acer palmatum","accepted_name":"Acer palmatum 'Rising Sun'","reference":{"status":"species_conflict","official_name":"Acer japonicum 'Rising Sun'","official_species":"Acer japonicum","official_trade_name":null,"matched_name":"Rising Sun","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Rising Sun'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-palmatum-rufescens","name":"Rufescens","species":"Acer palmatum","accepted_name":"Acer palmatum 'Rufescens'","reference":{"status":"species_conflict","official_name":"Acer platanoides 'Rufescens'","official_species":"Acer platanoides","official_trade_name":null,"matched_name":"Rufescens","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer palmatum","retained_accepted_name":"Acer palmatum 'Rufescens'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-pectinatum-alice","name":"Alice","species":"Acer pectinatum subsp. pectinatum","accepted_name":"Acer pectinatum subsp. pectinatum 'Alice'","reference":{"status":"species_conflict","official_name":"Acer pectinatum 'Alice'","official_species":"Acer pectinatum","official_trade_name":null,"matched_name":"Alice","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer pectinatum subsp. pectinatum","retained_accepted_name":"Acer pectinatum subsp. pectinatum 'Alice'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-pectinatum-mozart","name":"Mozart","species":"Acer pectinatum subsp. pectinatum","accepted_name":"Acer pectinatum subsp. pectinatum 'Mozart'","reference":{"status":"species_conflict","official_name":"Acer pectinatum 'Mozart'","official_species":"Acer pectinatum","official_trade_name":null,"matched_name":"Mozart","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer pectinatum subsp. pectinatum","retained_accepted_name":"Acer pectinatum subsp. pectinatum 'Mozart'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-pectinatum-sirene","name":"Sirene","species":"Acer pectinatum subsp. pectinatum","accepted_name":"Acer pectinatum subsp. pectinatum 'Sirene'","reference":{"status":"species_conflict","official_name":"Acer pectinatum 'Sirene'","official_species":"Acer pectinatum","official_trade_name":null,"matched_name":"Sirene","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer pectinatum subsp. pectinatum","retained_accepted_name":"Acer pectinatum subsp. pectinatum 'Sirene'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-pectinatum-sparkling","name":"Sparkling","species":"Acer pectinatum subsp. pectinatum","accepted_name":"Acer pectinatum subsp. pectinatum 'Sparkling'","reference":{"status":"species_conflict","official_name":"Acer pectinatum 'Sparkling'","official_species":"Acer pectinatum","official_trade_name":null,"matched_name":"Sparkling","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer pectinatum subsp. pectinatum","retained_accepted_name":"Acer pectinatum subsp. pectinatum 'Sparkling'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"esveld-acer-rubescens-silver-cardinal","name":"Silver Cardinal","species":"Acer rubescens","accepted_name":"Acer rubescens 'Silver Cardinal'","reference":{"status":"species_conflict","official_name":"Acer × conspicuum 'Silver Cardinal'","official_species":"Acer × conspicuum","official_trade_name":null,"matched_name":"Silver Cardinal","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer rubescens","retained_accepted_name":"Acer rubescens 'Silver Cardinal'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."},{"id":"bernd-2026-sode-no-uchi","name":"Sode-no-uchi","species":"Acer sieboldianum","accepted_name":"Acer sieboldianum 'Sode-no-uchi'","reference":{"status":"species_conflict","official_name":"Acer tenuifolium 'Sode-no-uchi'","official_species":"Acer tenuifolium","official_trade_name":null,"matched_name":"Sode-no-uchi","match_type":"name_other_species"},"resolution":"same_epithet_collision_not_identity","retained_species":"Acer sieboldianum","retained_accepted_name":"Acer sieboldianum 'Sode-no-uchi'","notes":"A matching epithet under a different taxon does not establish that this is the same cultivar. Current placement is retained; no unsupported taxonomic change made."}],"sources":[{"title":"Maple Society Accepted Species List for Acer","url":"https://maplesociety.org/species-list/accepted-species-list-for-acer/"},{"title":"Maple Society Accepted Synonyms List for Acer","url":"https://maplesociety.org/species-list/accepted-synonyms-list-for-acer/"},{"title":"Mr Maple — Heatseekers Series: Hot Blonde","url":"https://mrmaple.com/blogs/news/heatseekers-series"},{"title":"RHS — Acer 'Warrenred'","url":"https://www.rhs.org.uk/plants/198512/acer-warrenred/details"},{"title":"Purdue Arboretum Explorer — Acer × 'Warrenred'","url":"https://www.arboretum.purdue.edu/explorer/plants/21805/"}],"preservation":"Original cultivar names, synonyms, photos and unrelated database fields were preserved. No other species fields were changed."}
+{
+  "title": "Acer Atlas — Maple Society species-conflict resolution",
+  "version": "3.0.0",
+  "created_at": "2026-12-27",
+  "database_version": "8.2.347",
+  "reference": {
+    "name": "Maple Society Cultivar Working Group — Full List of ICNCP Compliant Verified Cultivar Database Maples Including Classification and Trade Names",
+    "date": "2025-08-18",
+    "source_file": "classifiedCultivarsInTrade-vf.pdf",
+    "supporting_taxonomy_reference": "Maple Society Accepted Synonyms List for Acer (January 2021)"
+  },
+  "summary": {
+    "examined": 26,
+    "corrected_to_maple_society_taxon": 26,
+    "unresolved_species_conflicts": 0
+  },
+  "method": "Per explicit curator instruction, the Maple Society 2025 verified cultivar list is authoritative. All 26 remaining taxon discrepancies were aligned to the official species/hybrid formula shown in the 2025 list through the live cultivar override layer. Previous accepted-name data is retained in the override audit metadata.",
+  "resolutions": [
+    {
+      "id": "cultivar-elegans",
+      "name": "Elegans",
+      "official_name": "Acer negundo 'Elegans'",
+      "updated_species": "Acer negundo",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "cultivar-flavescens",
+      "name": "Flavescens",
+      "official_name": "Acer pseudoplatanus 'Flavescens'",
+      "updated_species": "Acer pseudoplatanus",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "cultivar-acer-oliverianum-hot-blonde",
+      "name": "Hot Blonde",
+      "official_name": "Acer oliverianum × shirasawanum 'Hot Blonde'",
+      "updated_species": "Acer oliverianum × shirasawanum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "cultivar-acer-palmatum-little-joe",
+      "name": "Little Joe",
+      "official_name": "Acer circinatum 'Little Joe'",
+      "updated_species": "Acer circinatum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "cultivar-acer-palmatum-summer-gold",
+      "name": "Summer Gold",
+      "official_name": "Acer × hillieri 'Summer Gold'",
+      "updated_species": "Acer × hillieri",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-warrenred-pacific-sunset",
+      "name": "Warrenred",
+      "official_name": "Acer truncatum × platanoides 'Warrenred' (PACIFIC SUNSET)",
+      "updated_species": "Acer truncatum × platanoides",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-davidii-golden-increase",
+      "name": "Golden Increase",
+      "official_name": "Acer capillipes 'Golden Increase'",
+      "updated_species": "Acer capillipes",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-davidii-leiden",
+      "name": "Leiden",
+      "official_name": "Acer davidii subsp. grosseri 'Leiden'",
+      "updated_species": "Acer davidii subsp. grosseri",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-davidii-serpentine",
+      "name": "Serpentine",
+      "official_name": "Acer × 'Serpentine'",
+      "updated_species": "Acer ×",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-freemanii-autumn-blaze",
+      "name": "Autumn Blaze",
+      "official_name": "Acer saccharinum 'Autumn Blaze'",
+      "updated_species": "Acer saccharinum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-japonicum-kalmthout",
+      "name": "Kalmthout",
+      "official_name": "Acer shirasawanum 'Kalmthout'",
+      "updated_species": "Acer shirasawanum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-longipes-gold-coin",
+      "name": "Gold Coin",
+      "official_name": "Acer amplum 'Gold Coin'",
+      "updated_species": "Acer amplum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-palmatum-asahi-nishiki",
+      "name": "Asahi nishiki",
+      "official_name": "Acer truncatum 'Asahi nishiki'",
+      "updated_species": "Acer truncatum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-palmatum-bob-s-big-green",
+      "name": "Bob",
+      "official_name": "Acer pseudoplatanus 'Bob'",
+      "updated_species": "Acer pseudoplatanus",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-palmatum-bonfire",
+      "name": "Bonfire",
+      "official_name": "Acer saccharum 'Bonfire'",
+      "updated_species": "Acer saccharum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-palmatum-glowing-embers",
+      "name": "Glowing Embers",
+      "official_name": "Acer ginnala 'Glowing Embers'",
+      "updated_species": "Acer ginnala",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-palmatum-green-star",
+      "name": "Green Star",
+      "official_name": "Acer shirasawanum 'Green Star'",
+      "updated_species": "Acer shirasawanum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-palmatum-oregon-fern",
+      "name": "Oregon Fern",
+      "official_name": "Acer japonicum 'Oregon Fern'",
+      "updated_species": "Acer japonicum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-palmatum-rising-sun",
+      "name": "Rising Sun",
+      "official_name": "Acer japonicum 'Rising Sun'",
+      "updated_species": "Acer japonicum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-palmatum-rufescens",
+      "name": "Rufescens",
+      "official_name": "Acer platanoides 'Rufescens'",
+      "updated_species": "Acer platanoides",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-pectinatum-alice",
+      "name": "Alice",
+      "official_name": "Acer pectinatum 'Alice'",
+      "updated_species": "Acer pectinatum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-pectinatum-mozart",
+      "name": "Mozart",
+      "official_name": "Acer pectinatum 'Mozart'",
+      "updated_species": "Acer pectinatum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-pectinatum-sirene",
+      "name": "Sirene",
+      "official_name": "Acer pectinatum 'Sirene'",
+      "updated_species": "Acer pectinatum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-pectinatum-sparkling",
+      "name": "Sparkling",
+      "official_name": "Acer pectinatum 'Sparkling'",
+      "updated_species": "Acer pectinatum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "esveld-acer-rubescens-silver-cardinal",
+      "name": "Silver Cardinal",
+      "official_name": "Acer × conspicuum 'Silver Cardinal'",
+      "updated_species": "Acer × conspicuum",
+      "resolution": "aligned_to_maple_society_2025"
+    },
+    {
+      "id": "bernd-2026-sode-no-uchi",
+      "name": "Sode-no-uchi",
+      "official_name": "Acer tenuifolium 'Sode-no-uchi'",
+      "updated_species": "Acer tenuifolium",
+      "resolution": "aligned_to_maple_society_2025"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Maple Society Accepted Species List for Acer",
+      "url": "https://maplesociety.org/species-list/accepted-species-list-for-acer/"
+    },
+    {
+      "title": "Maple Society Accepted Synonyms List for Acer",
+      "url": "https://maplesociety.org/species-list/accepted-synonyms-list-for-acer/"
+    },
+    {
+      "title": "Mr Maple — Heatseekers Series: Hot Blonde",
+      "url": "https://mrmaple.com/blogs/news/heatseekers-series"
+    },
+    {
+      "title": "RHS — Acer 'Warrenred'",
+      "url": "https://www.rhs.org.uk/plants/198512/acer-warrenred/details"
+    },
+    {
+      "title": "Purdue Arboretum Explorer — Acer × 'Warrenred'",
+      "url": "https://www.arboretum.purdue.edu/explorer/plants/21805/"
+    }
+  ],
+  "preservation": "Original cultivar names, synonyms, photos and unrelated database fields were preserved. No other species fields were changed."
+}
