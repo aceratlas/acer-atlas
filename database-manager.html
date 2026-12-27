@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.21"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.21</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.22"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.22</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -124,7 +124,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.21</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.22</span></div>
  </div>
 </header>
 <main class="page">
@@ -328,7 +328,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.21</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.22</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -448,7 +448,7 @@ function renderEditor(){
  const hist=typeof r.history==='object'?(r.history.nl||r.history.en||''):(r.history||'');
  const photos=r.photos.slice(0,8).map(p=>p.url?`<img src="${esc(p.url)}" alt="Cultivarfoto" loading="lazy">`:'').join('');
  $('editor').innerHTML=`
-  <div class="detail-head"><div><div class="eyebrow">Cultivaroverzicht</div><h2>${esc(r.name||'Naamloze cultivar')}</h2><div class="accepted">${esc(r.accepted_name||r.species||'')}</div><div class="section-preview" style="margin-top:8px;padding:10px;border:1px solid #dce4dc;border-radius:10px;background:#f7f9f6"><b>Maple Society-cultivarnaamcontrole</b><div style="margin-top:5px">${r.maple_society_cultivar_name_check?.status==='verified'?'✓ Geverifieerd':r.maple_society_cultivar_name_check?.status==='species_conflict'?'Naam gevonden bij andere soort — controle nodig':r.maple_society_cultivar_name_check?.status==='ambiguous'?'Meerdere overeenkomsten — controle nodig':'Niet aangetroffen in de Maple Society-lijst van 18-08-2025'}</div><small>${esc(r.maple_society_cultivar_name_check?.official_name||'Geen officiële naam gekoppeld')}</small></div></div><div class="detail-actions"><button type="button" id="aiUpdateCultivar">AI-worker uitvoeren</button><button class="warn" id="delete">Cultivar verwijderen</button><button class="primary" id="saveCultivar">Opslaan</button><button id="detailExport">JSON downloaden</button></div></div>
+  <div class="detail-head"><div><div class="eyebrow">Cultivaroverzicht</div><h2>${esc(r.name||'Naamloze cultivar')}</h2><div class="accepted">${esc(r.accepted_name||r.species||'')}</div></div><div class="detail-actions"><button type="button" id="aiUpdateCultivar">AI-worker uitvoeren</button><button class="warn" id="delete">Cultivar verwijderen</button><button class="primary" id="saveCultivar">Opslaan</button><button id="detailExport">JSON downloaden</button></div></div>
   <div id="aiUpdatePanel" class="detail-section hidden" style="margin-top:12px">
    <h3>Gericht AI-onderzoek</h3>
    <p class="section-preview">De AI-worker doorzoekt de ingestelde websites. Junker’s Nursery heeft voorrang. Je beoordeelt de voorstellen per veld; pas na jouw akkoord worden ze in het lokale concept gezet. Publiceren doe je afzonderlijk.</p>
@@ -482,7 +482,7 @@ function renderEditor(){
    <div class="summary-item"><small>Hoogte</small><strong>${preview(r.growth?.height||r.height||r.height_after_10_years||r.growth?.height_after_10_years)}</strong></div>
    <div class="summary-item"><small>Aantal foto’s</small><strong>${r.photos.length}</strong></div>
   </div>
-  ${detailSection('naam','Naamgegevens',`Cultivarnaam: ${esc(r.name||'')} · Botanische naam: ${esc(r.accepted_name||'')} · Soort: ${esc(r.species||'')} · Plantgroep: ${esc(r.plant_group||'')} · Groeivorm: ${esc(r.growth_habit||'')} · Synoniemen: ${esc(Array.isArray(r.synonyms)?r.synonyms.join(', '):r.synonyms||'')}`)}
+  ${detailSection('naam','Naamgegevens & Maple Society-nomenclatuur',`Cultivarnaam: ${esc(r.name||'')} · Botanische naam: ${esc(r.accepted_name||'')} · Soort: ${esc(r.species||'')} · Plantgroep: ${esc(r.plant_group||'')} · Groeivorm: ${esc(r.growth_habit||'')} · Synoniemen: ${esc(Array.isArray(r.synonyms)?r.synonyms.join(', '):r.synonyms||'')} · Maple Society-soortnaam: ${esc(r.maple_society_taxonomy?.accepted_name||r.maple_society_taxonomy?.original_species||'Niet gekoppeld')} · Cultivarnaamcontrole: ${r.maple_society_cultivar_name_check?.status==='verified'?'Bevestigd':r.maple_society_cultivar_name_check?.status==='species_conflict'?'Soortconflict':r.maple_society_cultivar_name_check?.status==='ambiguous'?'Ambigue overeenkomst':'Niet aangetroffen'}`)}
   ${detailSection('seizoenen','Kenmerken per seizoen',preview(JSON.stringify(r.seasonal_characteristics||{},null,2)))}
   ${detailSection('groei','Groei en standplaats',preview(JSON.stringify({growth:r.growth||{},site:r.site||{}},null,2)))}
   <div class="detail-section"><div class="section-head"><h3>Foto’s</h3><button class="edit-btn" type="button" data-edit="fotos">Foto’s beheren</button></div><div class="section-preview">${r.photos.length} foto(’s) gekoppeld · meerdere foto’s tegelijk toevoegen mogelijk.</div><div class="photo-strip">${photos}</div></div>
@@ -666,7 +666,7 @@ function exportDatabase(){
 }
 $('file').onchange=async e=>{try{if(e.target.files[0])load(JSON.parse(await e.target.files[0].text()));}catch(err){alert('Database kon niet worden geopend: '+err.message);}};
 async function loadLiveDatabase(){
- const urls=['./cultivar-database.json?v=0.6.21','https://aceratlas.github.io/acer-atlas/cultivar-database.json?v=0.6.21'];
+ const urls=['./cultivar-database.json?v=0.6.22','https://aceratlas.github.io/acer-atlas/cultivar-database.json?v=0.6.22'];
  const failures=[];
  for(const url of urls){
   try{
@@ -675,7 +675,7 @@ async function loadLiveDatabase(){
    const payload=await res.json();
    if(!payload||!Array.isArray(payload.records)||payload.records.length===0)throw new Error('Geen records-array of database is leeg.');
    if(payload.record_count!==undefined&&Number(payload.record_count)!==payload.records.length)throw new Error('Aantal basisrecords wijkt af: '+payload.records.length+' ontvangen, '+payload.record_count+' verwacht.');
-   const overrideUrl=new URL('./cultivar-overrides.json?v=0.6.21',new URL(url,location.href)).toString();
+   const overrideUrl=new URL('./cultivar-overrides.json?v=0.6.22',new URL(url,location.href)).toString();
    const overrideResponse=await fetch(overrideUrl,{cache:'no-store'});
    if(!overrideResponse.ok)throw new Error('Aanvullende cultivarcorrecties konden niet worden geladen (HTTP '+overrideResponse.status+').');
    const overridePayload=await overrideResponse.json();
@@ -1945,8 +1945,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
    if(typeof db!=='undefined'&&db&&Array.isArray(db.records)&&db.records.length>0)return;
    const base='https://raw.githubusercontent.com/aceratlas/acer-atlas/main/';
    const responses=await Promise.all([
-    fetch(base+'cultivar-database.json?v=0.6.21',{cache:'no-store'}),
-    fetch(base+'cultivar-overrides.json?v=0.6.21',{cache:'no-store'})
+    fetch(base+'cultivar-database.json?v=0.6.22',{cache:'no-store'}),
+    fetch(base+'cultivar-overrides.json?v=0.6.22',{cache:'no-store'})
    ]);
    for(const response of responses)if(!response.ok)throw new Error('GitHub bronbestand HTTP '+response.status);
    const [payload,overrides]=await Promise.all(responses.map(response=>response.json()));
@@ -1955,7 +1955,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
    const effective=mergeCultivarOverrides(payload,overrides);
    if(!effective.records.length)throw new Error('Samenvoegen leverde geen cultivars op.');
    load(effective);
-   $('draftInfo').textContent='Herstel geladen via GitHub rechtstreeks: database v'+payload.version+' · '+effective.records.length+' cultivars. (Datamanager v0.6.21)';
+   $('draftInfo').textContent='Herstel geladen via GitHub rechtstreeks: database v'+payload.version+' · '+effective.records.length+' cultivars. (Datamanager v0.6.22)';
    $('status').textContent='Database succesvol hersteld via de alternatieve GitHub-route.';
   }catch(error){
    const message='Database laden mislukt, ook via de herstelroute: '+(error?.message||String(error));
