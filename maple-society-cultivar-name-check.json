@@ -1,5 +1,5 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "source": {
     "title": "Full List of ICNCP Compliant Verified Cultivar Database Maples Including Classification and Trade Names",
     "compiler": "Emery Davis, Research Lead",
@@ -8,30 +8,35 @@
   },
   "reference_entry_count": 1138,
   "unique_cultivar_epithets": 1012,
-  "checked_record_count": 1122,
+  "checked_record_count": 1111,
   "statistics": {
-    "verified": 867,
-    "species_conflict": 26,
-    "ambiguous": 105,
-    "not_found": 124
+    "verified": 858,
+    "taxon_discrepancy": 26,
+    "ambiguous": 104,
+    "not_listed_2025": 123,
+    "missing": 0
   },
-  "note": "Alle 1.122 Acer Atlas-records zijn gekoppeld aan de Maple Society-cultivarnaamcontrole. Exacte unieke namen en sterke, toegepaste schrijfcorrecties zijn verified; meervoudige exacte treffers en niet-afgeronde spellingkandidaten zijn ambiguous; zonder match is not_found. Dit controleert cultivarnaamvermelding, niet botanische soortacceptatie of volledige cultivarvaliditeit.",
+  "note": "Statuses are descriptive, not a verdict on cultivar validity. not_listed_2025 means absent from the Maple Society 2025 verified cultivar list, not invalid. taxon_discrepancy means same epithet appears under a different taxon and requires independent source review. ambiguous requires spelling/identity resolution. Do not change cultivar names or species from fuzzy similarity alone.",
   "records": {
     "cultivar-elegans": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer negundo 'Elegans'",
       "official_species": "Acer negundo",
       "official_trade_name": null,
       "matched_name": "Elegans",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "cultivar-flavescens": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer pseudoplatanus 'Flavescens'",
       "official_species": "Acer pseudoplatanus",
       "official_trade_name": null,
       "matched_name": "Flavescens",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "shira-aureum": {
       "status": "verified",
@@ -114,20 +119,24 @@
       "match_type": "exact_name"
     },
     "cultivar-acer-oliverianum-hot-blonde": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer oliverianum × shirasawanum 'Hot Blonde'",
       "official_species": "Acer oliverianum × shirasawanum",
       "official_trade_name": null,
       "matched_name": "Hot Blonde",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "cultivar-acer-palmatum-little-joe": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer circinatum 'Little Joe'",
       "official_species": "Acer circinatum",
       "official_trade_name": null,
       "matched_name": "Little Joe",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "cultivar-acer-japonicum-meigetsu-itaya": {
       "status": "verified",
@@ -162,12 +171,14 @@
       "match_type": "exact_name"
     },
     "cultivar-acer-palmatum-summer-gold": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer × hillieri 'Summer Gold'",
       "official_species": "Acer × hillieri",
       "official_trade_name": null,
       "matched_name": "Summer Gold",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "cultivar-acer-japonicum-yama-kage": {
       "status": "verified",
@@ -314,12 +325,14 @@
       "match_type": "exact_name"
     },
     "esveld-acer-warrenred-pacific-sunset": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer truncatum × platanoides 'Warrenred' (PACIFIC SUNSET)",
       "official_species": "Acer truncatum × platanoides",
       "official_trade_name": "PACIFIC SUNSET",
       "matched_name": "Warrenred",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-buergerianum-musashi": {
       "status": "verified",
@@ -546,12 +559,14 @@
       "match_type": "exact_name"
     },
     "esveld-acer-davidii-golden-increase": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer capillipes 'Golden Increase'",
       "official_species": "Acer capillipes",
       "official_trade_name": null,
       "matched_name": "Golden Increase",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-davidii-hagelunie": {
       "status": "verified",
@@ -578,12 +593,14 @@
       "match_type": "exact_name"
     },
     "esveld-acer-davidii-leiden": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer davidii subsp. grosseri 'Leiden'",
       "official_species": "Acer davidii subsp. grosseri",
       "official_trade_name": null,
       "matched_name": "Leiden",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-davidii-purple-bark": {
       "status": "verified",
@@ -610,12 +627,14 @@
       "match_type": "exact_name"
     },
     "esveld-acer-davidii-serpentine": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer × 'Serpentine'",
       "official_species": "Acer ×",
       "official_trade_name": null,
       "matched_name": "Serpentine",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-davidii-westonbirt": {
       "status": "verified",
@@ -626,12 +645,14 @@
       "match_type": "exact_name"
     },
     "esveld-acer-freemanii-autumn-blaze": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer saccharinum 'Autumn Blaze'",
       "official_species": "Acer saccharinum",
       "official_trade_name": null,
       "matched_name": "Autumn Blaze",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-griseum-narrow-form": {
       "status": "verified",
@@ -698,12 +719,14 @@
       "match_type": "synonym"
     },
     "esveld-acer-japonicum-kalmthout": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer shirasawanum 'Kalmthout'",
       "official_species": "Acer shirasawanum",
       "official_trade_name": null,
       "matched_name": "Kalmthout",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-japonicum-king-s-copse": {
       "status": "verified",
@@ -738,12 +761,14 @@
       "match_type": "exact_name"
     },
     "esveld-acer-longipes-gold-coin": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer amplum 'Gold Coin'",
       "official_species": "Acer amplum",
       "official_trade_name": null,
       "matched_name": "Gold Coin",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-micranthum-candelabrum": {
       "status": "verified",
@@ -818,12 +843,14 @@
       "match_type": "exact_name"
     },
     "esveld-acer-palmatum-asahi-nishiki": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer truncatum 'Asahi nishiki'",
       "official_species": "Acer truncatum",
       "official_trade_name": null,
       "matched_name": "Asahi nishiki",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-palmatum-atropurpureum": {
       "status": "ambiguous",
@@ -850,20 +877,24 @@
       "match_type": "multiple_species"
     },
     "esveld-acer-palmatum-bob-s-big-green": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer pseudoplatanus 'Bob'",
       "official_species": "Acer pseudoplatanus",
       "official_trade_name": null,
       "matched_name": "Bob",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-palmatum-bonfire": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer saccharum 'Bonfire'",
       "official_species": "Acer saccharum",
       "official_trade_name": null,
       "matched_name": "Bonfire",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-palmatum-brocade": {
       "status": "ambiguous",
@@ -890,20 +921,24 @@
       "match_type": "multiple_species"
     },
     "esveld-acer-palmatum-glowing-embers": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer ginnala 'Glowing Embers'",
       "official_species": "Acer ginnala",
       "official_trade_name": null,
       "matched_name": "Glowing Embers",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-palmatum-green-star": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer shirasawanum 'Green Star'",
       "official_species": "Acer shirasawanum",
       "official_trade_name": null,
       "matched_name": "Green Star",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-palmatum-helena": {
       "status": "ambiguous",
@@ -922,12 +957,14 @@
       "match_type": "multiple_species"
     },
     "esveld-acer-palmatum-oregon-fern": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer japonicum 'Oregon Fern'",
       "official_species": "Acer japonicum",
       "official_trade_name": null,
       "matched_name": "Oregon Fern",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-palmatum-purpureum": {
       "status": "ambiguous",
@@ -938,12 +975,14 @@
       "match_type": "multiple_species"
     },
     "esveld-acer-palmatum-rising-sun": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer japonicum 'Rising Sun'",
       "official_species": "Acer japonicum",
       "official_trade_name": null,
       "matched_name": "Rising Sun",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-palmatum-rubrum": {
       "status": "ambiguous",
@@ -954,44 +993,54 @@
       "match_type": "multiple_species"
     },
     "esveld-acer-palmatum-rufescens": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer platanoides 'Rufescens'",
       "official_species": "Acer platanoides",
       "official_trade_name": null,
       "matched_name": "Rufescens",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-pectinatum-alice": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer pectinatum 'Alice'",
       "official_species": "Acer pectinatum",
       "official_trade_name": null,
       "matched_name": "Alice",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-pectinatum-mozart": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer pectinatum 'Mozart'",
       "official_species": "Acer pectinatum",
       "official_trade_name": null,
       "matched_name": "Mozart",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-pectinatum-sirene": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer pectinatum 'Sirene'",
       "official_species": "Acer pectinatum",
       "official_trade_name": null,
       "matched_name": "Sirene",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-pectinatum-sparkling": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer pectinatum 'Sparkling'",
       "official_species": "Acer pectinatum",
       "official_trade_name": null,
       "matched_name": "Sparkling",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-pensylvanicum-erythrocladum": {
       "status": "verified",
@@ -1274,12 +1323,14 @@
       "match_type": "exact_name"
     },
     "esveld-acer-rubescens-silver-cardinal": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer × conspicuum 'Silver Cardinal'",
       "official_species": "Acer × conspicuum",
       "official_trade_name": null,
       "matched_name": "Silver Cardinal",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "esveld-acer-rubescens-summer-snow": {
       "status": "verified",
@@ -1578,12 +1629,14 @@
       "match_type": "exact_name"
     },
     "bernd-2026-sode-no-uchi": {
-      "status": "species_conflict",
+      "status": "taxon_discrepancy",
       "official_name": "Acer tenuifolium 'Sode-no-uchi'",
       "official_species": "Acer tenuifolium",
       "official_trade_name": null,
       "matched_name": "Sode-no-uchi",
-      "match_type": "name_other_species"
+      "match_type": "name_other_species",
+      "previous_status": "species_conflict",
+      "meaning": "The epithet appears in the 2025 list under a different taxon; the Acer Atlas species must be checked against specialist sources before changing it."
     },
     "cultivar-ariadne": {
       "status": "verified",
@@ -2545,15 +2598,6 @@
       "official_species": "Acer palmatum",
       "official_trade_name": null,
       "matched_name": "Mayday",
-      "match_type": "exact_epithet",
-      "source_date": "2025-08-18"
-    },
-    "cultivar-acer-palmatum-mejishi": {
-      "status": "verified",
-      "official_name": "Acer 'Shishi-gashira' (Crispum Group)",
-      "official_species": "Acer palmatum",
-      "official_trade_name": null,
-      "matched_name": "Mejishi",
       "match_type": "exact_epithet",
       "source_date": "2025-08-18"
     },
@@ -4111,15 +4155,6 @@
       "official_species": "Acer palmatum",
       "official_trade_name": null,
       "matched_name": "Groundcover",
-      "match_type": "exact_epithet",
-      "source_date": "2025-08-18"
-    },
-    "esveld-acer-palmatum-hagoromo": {
-      "status": "verified",
-      "official_name": "Acer 'Ha-goromo' (Sessilifolium Group)",
-      "official_species": "Acer palmatum",
-      "official_trade_name": null,
-      "matched_name": "Hagoromo",
       "match_type": "exact_epithet",
       "source_date": "2025-08-18"
     },
@@ -6283,15 +6318,6 @@
       "match_type": "exact_epithet",
       "source_date": "2025-08-18"
     },
-    "esveld-acer-palmatum-shin-de-shohjoh": {
-      "status": "verified",
-      "official_name": "Acer 'Shin-deshōjō' (Corallinum Group)",
-      "official_species": "Acer palmatum",
-      "official_trade_name": null,
-      "matched_name": "Shin-deshōjō",
-      "match_type": "exact_epithet",
-      "source_date": "2025-08-18"
-    },
     "esveld-acer-palmatum-shin-koba-shojo": {
       "status": "verified",
       "official_name": "Acer 'Shin-ko-ba-shōjō' (Atropurpureum Group)",
@@ -6415,15 +6441,6 @@
       "official_species": "Acer palmatum",
       "official_trade_name": null,
       "matched_name": "Summer Sunset",
-      "match_type": "exact_epithet",
-      "source_date": "2025-08-18"
-    },
-    "esveld-acer-palmatum-sunset": {
-      "status": "verified",
-      "official_name": "Acer 'Sunset' (Dissectum Group)",
-      "official_species": "Acer palmatum",
-      "official_trade_name": null,
-      "matched_name": "Sunset",
       "match_type": "exact_epithet",
       "source_date": "2025-08-18"
     },
@@ -7596,15 +7613,6 @@
       "match_type": "exact_epithet",
       "source_date": "2025-08-18"
     },
-    "cultivar-maple-nursery-hikasayama": {
-      "status": "verified",
-      "official_name": "Acer 'Hikasa-yama' (Marginatum Group)",
-      "official_species": "Acer palmatum",
-      "official_trade_name": null,
-      "matched_name": "Hikasa-yama",
-      "match_type": "exact_epithet",
-      "source_date": "2025-08-18"
-    },
     "cultivar-maple-nursery-benihagoromo": {
       "status": "verified",
       "official_name": "Acer 'Beni-ha-goromo' (Sessilifolium Group)",
@@ -8133,16 +8141,6 @@
       ],
       "source_date": "2025-08-18"
     },
-    "esveld-acer-buergerianum-wakoh-nishiki": {
-      "status": "verified",
-      "official_name": "Acer buergerianum 'Wakō-nishiki'",
-      "official_species": "Acer buergerianum",
-      "official_trade_name": null,
-      "matched_name": "Wakō-nishiki",
-      "match_type": "corrected_spelling",
-      "previous_name": "Wakoh nishiki",
-      "source_date": "2025-08-18"
-    },
     "esveld-acer-davidii-madeline-spitta": {
       "status": "verified",
       "official_name": "Acer davidii 'Madeleine Spitta'",
@@ -8385,16 +8383,6 @@
       ],
       "source_date": "2025-08-18"
     },
-    "esveld-acer-palmatum-beni-hagaromo": {
-      "status": "verified",
-      "official_name": "Acer 'Beni-ha-goromo' (Sessilifolium Group)",
-      "official_species": "Acer palmatum",
-      "official_trade_name": null,
-      "matched_name": "Beni-ha-goromo",
-      "match_type": "corrected_spelling",
-      "previous_name": "Beni hagaromo",
-      "source_date": "2025-08-18"
-    },
     "esveld-acer-palmatum-beni-ohtake": {
       "status": "verified",
       "official_name": "Acer 'Beni ōtake' (Linearilobum Group)",
@@ -8558,16 +8546,6 @@
           "edit_distance": 4
         }
       ],
-      "source_date": "2025-08-18"
-    },
-    "esveld-acer-palmatum-chishio-hime": {
-      "status": "verified",
-      "official_name": "Acer 'Shishio hime' (Palmatum Group)",
-      "official_species": "Acer palmatum",
-      "official_trade_name": null,
-      "matched_name": "Shishio hime",
-      "match_type": "corrected_spelling",
-      "previous_name": "Chishio hime",
       "source_date": "2025-08-18"
     },
     "esveld-acer-palmatum-chiyo-hime": {
@@ -9113,16 +9091,6 @@
       "previous_name": "Kenkoh nishiki",
       "source_date": "2025-08-18"
     },
-    "esveld-acer-palmatum-ki-hachijoh": {
-      "status": "verified",
-      "official_name": "Acer 'Ki-Hachijō' (Palmatum Group)",
-      "official_species": "Acer palmatum",
-      "official_trade_name": null,
-      "matched_name": "Ki-Hachijō",
-      "match_type": "corrected_spelling",
-      "previous_name": "Ki Hachijoh",
-      "source_date": "2025-08-18"
-    },
     "esveld-acer-palmatum-koba-shohjoh": {
       "status": "ambiguous",
       "official_name": null,
@@ -9364,35 +9332,6 @@
       "matched_name": "Mei-hō-nishiki",
       "match_type": "corrected_spelling",
       "previous_name": "Meihoh nishiki",
-      "source_date": "2025-08-18"
-    },
-    "esveld-acer-palmatum-mini-mondo": {
-      "status": "ambiguous",
-      "official_name": null,
-      "official_species": null,
-      "official_trade_name": null,
-      "matched_name": "Mini Mondo",
-      "match_type": "possible_spelling_candidate",
-      "best_candidates": [
-        {
-          "reference": "Acer 'Mini Mundo' (Palmatum Group)",
-          "reference_epithet": "Mini Mundo",
-          "similarity": 0.889,
-          "edit_distance": 1
-        },
-        {
-          "reference": "Acer buergerianum 'Miyadono'",
-          "reference_epithet": "Miyadono",
-          "similarity": 0.556,
-          "edit_distance": 4
-        },
-        {
-          "reference": "Acer 'Minoō' (Palmatum Group)",
-          "reference_epithet": "Minoō",
-          "similarity": 0.556,
-          "edit_distance": 4
-        }
-      ],
       "source_date": "2025-08-18"
     },
     "esveld-acer-palmatum-nagisa-hime": {
@@ -10482,1120 +10421,1357 @@
       "source_date": "2025-08-18"
     },
     "cultivar-acer-palmatum-bonsai-baby": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Bonsai Baby",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-acer-palmatum-grafted-mikawa-seedling": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Grafted Mikawa Seedling",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-acer-palmatum-radiant": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Radiant",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-acer-palmatum-red-panda": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Red Panda",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-acer-palmatum-shirazz": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Shirazz",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-elias-pacific-waterfall": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Elias Pacific Waterfall",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-karaca": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Karaca",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-buergerianum-goshiki-shidare": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Goshiki shidare",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-buergerianum-hime-kaede": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Hime kaede",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-buergerianum-tanchoh": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Tanchoh",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-campestre-acuminatilobum": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Acuminatilobum",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-campestre-queen-elizabeth": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Queen Elizabeth",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-conspicuum-red-flamingo": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Red Flamingo",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-crataegifolium-me-uri-no-ohfu": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Me uri no ohfu",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-davidii-cantonspark": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Cantonspark",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-davidii-sekka": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Sekka",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-japonicum-mai-kujaku": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Mai kujaku",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-japonicum-oh-isami": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Oh isami",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-aekan-ies": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Aekan Ies",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-akishino": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Akishino",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-ao-shichigosan": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Ao shichigosan",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-aome-shime-no-uchi": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Aome shime no uchi",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-arano": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Arano",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-atropurpureum-novum": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Atropurpureum Novum",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-atropurpureum-wattez": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Atropurpureum Wattez",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-baumel": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Baumel",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-beni-k-sport": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Beni K. Sport",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-berry-broom": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Berry Broom",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-carlis-corner-broom": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Carlis Corner Broom",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-chokei-ji": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Chokei ji",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-cristie-ann": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Cristie Ann",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-dissectum-flavescens": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Dissectum Flavescens",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-dissectum-paucum": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Dissectum Paucum",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-edgewood-golden": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Edgewood Golden",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-elmwood-broom": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Elmwood Broom",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-fallfire": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Fallfire",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-furu-kawa": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Furu kawa",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-genshu-yama": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Genshu yama",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-goshiki-shidare": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Goshiki shidare",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-haibara": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Haibara",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-hakodate-yama": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Hakodate yama",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-harold-seedling": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Harold's Seedling",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-hatsu-shigure": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Hatsu shigure",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-hiro-taisyaku": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Hiro taisyaku",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-hiyugha-yama": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Hiyugha yama",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-hondo-ji": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Hondo Ji",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-ikaruga": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Ikaruga",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-immoyama": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Immoyama",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-in-the-pink": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "In The Pink",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-j-b-1": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "J.B.1",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
-    },
-    "esveld-acer-palmatum-jeddeloh-orange": {
-      "status": "not_found",
-      "official_name": null,
-      "official_species": null,
-      "official_trade_name": null,
-      "matched_name": "Jeddeloh Orange",
-      "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-jeu-s-green-seedling": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "JeƯ",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-kaga-oh-beni": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Kaga oh beni",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-kaga-sudare": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Kaga sudare",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-kenzan": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Kenzan",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-kurenai": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Kurenai",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-kuro-kami-yama": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Kuro kami yama",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-kuzu": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Kuzu",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-little-princess": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Little Princess",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-margaret": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Margaret",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-mei-jishi": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Mei jishi",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-meihoh": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Meihoh",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-midori-mure-hibari": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Midori mure hibari",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-mitsuba-yama": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Mitsuba yama",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-momenshide": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Momenshide",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-mori-no-miya": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Mori no miya",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-mugiwara-nishiki": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Mugiwara nishiki",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-nomura-shidare": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Nomura shidare",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-pine-bark": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Pine Bark",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-purpureum-angustilobum": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Purpureum Angustilobum",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-r-p-wolu": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "R.P. WolƯ",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-red-pygmy-seedling": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Red Pygmy Seedling",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-red-select": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Red Select",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-reticulatum-como": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Reticulatum Como",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-rough-bark": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Rough Bark",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-sainan-in-beni": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Sainan in beni",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-saku": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Saku",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-scolopendrifolium": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Scolopendrifolium",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-shinonome": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Shinonome",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-shohjoh": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Shohjoh",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-sport": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Sport",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-stanley-park-seedling": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Stanley Park Seedling",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-suisei": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Suisei",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-suzina-maru": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Suzina maru",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-taihai": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Taihai",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-tatsuta": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Tatsuta",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-toshi": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Toshi",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-ukon": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Ukon",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-unebi": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Unebi",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-vens-red": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Vens Red",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-vic-s-broom": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Vic",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-yamato-koshimino": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Yamato koshimino",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-palmatum-yatsubusa": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Yatsubusa",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-platanoides-steui": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "SteƯi",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-platanoides-stollii": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Stollii",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-rufinerve-yellow-ribbon": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Yellow Ribbon",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-saccharinum-beebe-s-cutleaf-weepin": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Beebe",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-saccharum-rocky-mountain-glow": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Rocky Mountain Glow",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-shirasawanum-kikakure": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Kikakure",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-shirasawanum-oh-gon-itaya": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Oh gon itaya",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "esveld-acer-shirasawanum-tenuifolium": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Tenuifolium",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-brown-sugar-jww7": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Brown Sugar",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-shinrin-yoku": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Shinrin Yoku",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "aa-1794774438330": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Nakakamado Weeping",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "aa-1794842335979": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Falling Flames",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "aa-1795376882216": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Cascade Citrine",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-ebshop-ler-1795976004478": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Cascade Emerald",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-www-shootgardening-com-1795977057430": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Cascade Ruby",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-maple-nursery-christy-ann": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Christy Ann",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-maple-nursery-pink-passion": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Pink Passion",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-maple-nursery-snow-kitten-yuki-yama": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Snow Kitten (Yuki Yama)",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-maple-nursery-itami-momiji": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Itami Momiji",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-maple-nursery-fnakai": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "F. Nakai",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-maple-nursery-hondoshi": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Hondoshi",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-maple-nursery-goldentreasure": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Golden Treasure",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-maple-nursery-aceroliverianumsubspformosanum": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Acer oliverianum subsp. formosanum",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-maple-nursery-aceroliverianum": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Acer oliverianum",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "cultivar-eno-yama-1796928022009": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Ueno yama",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "bernd-2026-cascade-gold": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Cascade Gold",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "bernd-2026-herhaim": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Herhaim",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "bernd-2026-little-mikawa": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Little Mikawa",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "bernd-2026-metamorphosa": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Metamorphosa",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "bernd-2026-stromberg": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Stromberg",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     },
     "bernd-2026-zu-jedello": {
-      "status": "not_found",
+      "status": "not_listed_2025",
       "official_name": null,
       "official_species": null,
       "official_trade_name": null,
       "matched_name": "Jeddeloh Orange",
       "match_type": "no_close_match",
-      "source_date": "2025-08-18"
+      "source_date": "2025-08-18",
+      "previous_status": "not_found",
+      "meaning": "Not present in the Maple Society 2025 verified cultivar list; this does not establish that the cultivar or name is invalid."
     }
   }
 }
