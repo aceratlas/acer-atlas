@@ -25,7 +25,7 @@ label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}input,texta
 </head>
 <body>
 <header><div class="wrap">
- <div class="headrow"><div class="brand">ACER ATLAS<small>Community · besloten voor leden</small></div><div class="headlinks"><a href="./index.html">Terug naar Acer Atlas</a><button id="logout" type="button" class="hidden">Uitloggen</button></div></div>
+ <div class="headrow"><div class="brand">ACER ATLAS<small>Community · besloten voor leden</small></div><div class="headlinks"><label class="sr-only" for="communityLanguage">Taal / Language</label><select id="communityLanguage" aria-label="Taal kiezen" style="border:1px solid #ffffff55;border-radius:8px;padding:7px;background:#234b36;color:#fff"><option value="nl">NL</option><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option></select><a href="./index.html">Terug naar Acer Atlas</a><button id="logout" type="button" class="hidden">Uitloggen</button></div></div>
  <h1>Community</h1><p>Ontmoet andere liefhebbers van Japanse esdoorns.</p>
 </div></header>
 <main class="wrap">
@@ -211,4 +211,72 @@ $("communityPhotoForm").addEventListener("submit",uploadCommunityPhoto);
 $("refreshGallery").addEventListener("click",renderCommunityGallery);
 $("logout").addEventListener("click",()=>auth.signOut().then(()=>location.href="./index.html"));
 </script>
+
+<script>
+/* v10.8.189: community interface follows the language selected in Acer Atlas. */
+(()=>{
+ const dict={
+ "Community · besloten voor leden":{en:"Community · members only",de:"Community · nur für Mitglieder",fr:"Communauté · réservée aux membres"},
+ "Terug naar Acer Atlas":{en:"Back to Acer Atlas",de:"Zurück zu Acer Atlas",fr:"Retour à Acer Atlas"},
+ "Uitloggen":{en:"Log out",de:"Abmelden",fr:"Se déconnecter"},
+ "Ontmoet andere liefhebbers van Japanse esdoorns.":{en:"Meet other Japanese maple enthusiasts.",de:"Triff andere Liebhaber japanischer Ahorne.",fr:"Rencontrez d’autres passionnés d’érables du Japon."},
+ "Inloggen vereist":{en:"Sign-in required",de:"Anmeldung erforderlich",fr:"Connexion requise"},
+ "De Acer Atlas Community is alleen toegankelijk voor leden met een bevestigd account. Log eerst in via Acer Atlas en open daarna de community opnieuw.":{en:"The Acer Atlas Community is available only to members with a verified account. Sign in through Acer Atlas first, then reopen the community.",de:"Die Acer Atlas Community ist nur für Mitglieder mit bestätigtem Konto zugänglich. Melde dich zuerst über Acer Atlas an und öffne anschließend die Community erneut.",fr:"La communauté Acer Atlas est réservée aux membres disposant d’un compte confirmé. Connectez-vous d’abord via Acer Atlas, puis rouvrez la communauté."},
+ "Naar Acer Atlas en inloggen":{en:"Go to Acer Atlas and sign in",de:"Zu Acer Atlas und anmelden",fr:"Accéder à Acer Atlas et se connecter"},
+ "Maak je communityprofiel":{en:"Create your community profile",de:"Community-Profil erstellen",fr:"Créer votre profil communautaire"},
+ "Kies een gebruikersnaam waarmee andere leden je kunnen vinden. Je e-mailadres en echte naam worden niet getoond.":{en:"Choose a username so other members can find you. Your email address and real name will not be shown.",de:"Wähle einen Benutzernamen, unter dem andere Mitglieder dich finden können. Deine E-Mail-Adresse und dein richtiger Name werden nicht angezeigt.",fr:"Choisissez un nom d’utilisateur permettant aux autres membres de vous trouver. Votre adresse e-mail et votre vrai nom ne seront pas affichés."},
+ "Gebruikersnaam":{en:"Username",de:"Benutzername",fr:"Nom d’utilisateur"},
+ "Spaties zijn niet toegestaan.":{en:"Spaces are not allowed.",de:"Leerzeichen sind nicht zulässig.",fr:"Les espaces ne sont pas autorisés."},
+ "Gebruik alleen letters, cijfers, punten, streepjes of underscores. Je kunt je gebruikersnaam later aanpassen zolang de nieuwe naam nog vrij is.":{en:"Use only letters, numbers, periods, hyphens or underscores. You can change your username later if the new name is available.",de:"Verwende nur Buchstaben, Zahlen, Punkte, Bindestriche oder Unterstriche. Du kannst deinen Benutzernamen später ändern, sofern der neue Name noch verfügbar ist.",fr:"Utilisez uniquement des lettres, chiffres, points, tirets ou traits de soulignement. Vous pourrez modifier votre nom d’utilisateur plus tard si le nouveau nom est disponible."},
+ "Korte introductie (optioneel)":{en:"Short introduction (optional)",de:"Kurze Vorstellung (optional)",fr:"Courte présentation (facultatif)"},
+ "Profiel aanmaken":{en:"Create profile",de:"Profil erstellen",fr:"Créer le profil"},
+ "Leden zoeken":{en:"Find members",de:"Mitglieder suchen",fr:"Rechercher des membres"},
+ "Zoek communityleden op gebruikersnaam.":{en:"Find community members by username.",de:"Finde Community-Mitglieder über ihren Benutzernamen.",fr:"Recherchez des membres de la communauté par nom d’utilisateur."},
+ "Mijn profiel":{en:"My profile",de:"Mein Profil",fr:"Mon profil"},
+ "Zoeken":{en:"Search",de:"Suchen",fr:"Rechercher"},
+ "Communityfotogalerij":{en:"Community photo gallery",de:"Community-Fotogalerie",fr:"Galerie photo communautaire"},
+ "Deel je eigen Acer-foto's met andere ingelogde leden.":{en:"Share your own Acer photos with other signed-in members.",de:"Teile deine eigenen Acer-Fotos mit anderen angemeldeten Mitgliedern.",fr:"Partagez vos propres photos d’érables avec les autres membres connectés."},
+ "Vernieuwen":{en:"Refresh",de:"Aktualisieren",fr:"Actualiser"},
+ "Foto toevoegen":{en:"Add photo",de:"Foto hinzufügen",fr:"Ajouter une photo"},
+ "Cultivar":{en:"Cultivar",de:"Cultivar",fr:"Cultivar"},
+ "Nog niet gekoppeld":{en:"Not linked yet",de:"Noch nicht zugeordnet",fr:"Pas encore associé"},
+ "Seizoen":{en:"Season",de:"Jahreszeit",fr:"Saison"},
+ "Onbekend":{en:"Unknown",de:"Unbekannt",fr:"Inconnu"},
+ "Voorjaar":{en:"Spring",de:"Frühling",fr:"Printemps"},
+ "Zomer":{en:"Summer",de:"Sommer",fr:"Été"},
+ "Herfst":{en:"Autumn",de:"Herbst",fr:"Automne"},
+ "Winter":{en:"Winter",de:"Winter",fr:"Hiver"},
+ "Fotojaar (optioneel)":{en:"Photo year (optional)",de:"Fotojahr (optional)",fr:"Année de la photo (facultatif)"},
+ "Toelichting (optioneel)":{en:"Caption (optional)",de:"Beschreibung (optional)",fr:"Légende (facultatif)"},
+ "Foto delen":{en:"Share photo",de:"Foto teilen",fr:"Partager la photo"},
+ "Ledenprofiel":{en:"Member profile",de:"Mitgliederprofil",fr:"Profil du membre"},
+ "Profiel aanpassen":{en:"Edit profile",de:"Profil bearbeiten",fr:"Modifier le profil"},
+ "Terug naar leden":{en:"Back to members",de:"Zurück zu den Mitgliedern",fr:"Retour aux membres"},
+ "Mijn collectie delen":{en:"Share my collection",de:"Meine Sammlung teilen",fr:"Partager ma collection"},
+ "Deel je collectie met andere ingelogde Acer Atlas-leden. Je privénotities, aankoopdetails en e-mailadres worden niet gedeeld.":{en:"Share your collection with other signed-in Acer Atlas members. Your private notes, purchase details and email address are not shared.",de:"Teile deine Sammlung mit anderen angemeldeten Acer-Atlas-Mitgliedern. Private Notizen, Kaufdetails und deine E-Mail-Adresse werden nicht geteilt.",fr:"Partagez votre collection avec les autres membres connectés d’Acer Atlas. Vos notes privées, détails d’achat et adresse e-mail ne sont pas partagés."},
+ "Wat wil je delen?":{en:"What would you like to share?",de:"Was möchtest du teilen?",fr:"Que souhaitez-vous partager ?"},
+ "Mijn volledige collectie (zelf selecteren)":{en:"My full collection (select items)",de:"Meine gesamte Sammlung (Auswahl)",fr:"Toute ma collection (sélectionner les éléments)"},
+ "Mijn top 5 (zelf rangschikken)":{en:"My top 5 (rank items)",de:"Meine Top 5 (Reihenfolge festlegen)",fr:"Mon top 5 (classer les éléments)"},
+ "Mijn collectie zichtbaar maken voor communityleden":{en:"Make my collection visible to community members",de:"Meine Sammlung für Community-Mitglieder sichtbar machen",fr:"Rendre ma collection visible aux membres de la communauté"},
+ "Delen opslaan":{en:"Save sharing settings",de:"Freigabe speichern",fr:"Enregistrer le partage"},
+ "Annuleren":{en:"Cancel",de:"Abbrechen",fr:"Annuler"},
+ "Je kunt je gebruikersnaam en introductie aanpassen.":{en:"You can update your username and introduction.",de:"Du kannst deinen Benutzernamen und deine Vorstellung ändern.",fr:"Vous pouvez modifier votre nom d’utilisateur et votre présentation."},
+ "Korte introductie":{en:"Short introduction",de:"Kurze Vorstellung",fr:"Courte présentation"},
+ "Profiel opslaan":{en:"Save profile",de:"Profil speichern",fr:"Enregistrer le profil"},
+ "Alleen zichtbaar voor ingelogde leden. E-mailadressen en accountgegevens worden niet in ledenprofielen gepubliceerd.":{en:"Visible only to signed-in members. Email addresses and account details are not published in member profiles.",de:"Nur für angemeldete Mitglieder sichtbar. E-Mail-Adressen und Kontodaten werden nicht in Mitgliederprofilen veröffentlicht.",fr:"Visible uniquement aux membres connectés. Les adresses e-mail et les informations de compte ne sont pas publiées dans les profils."}
+ };
+ const langSelect=document.getElementById('communityLanguage');
+ let lang='nl';try{lang=localStorage.getItem('acerAtlasLanguage')||'nl'}catch(e){}if(!['nl','en','de','fr'].includes(lang))lang='nl';
+ const reverse=new Map();for(const [nl,translations] of Object.entries(dict)){reverse.set(nl,nl);for(const v of Object.values(translations))reverse.set(v,nl);}
+ const apply=()=>{document.documentElement.lang=lang;if(langSelect)langSelect.value=lang;
+  const walk=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(n.parentElement?.closest('script,style,textarea,input,[contenteditable="true"]'))continue;const raw=n.nodeValue.trim(),nl=reverse.get(raw);if(nl)n.nodeValue=n.nodeValue.replace(raw,lang==='nl'?nl:(dict[nl][lang]||nl));}};
+  walk(document.body);for(const el of document.querySelectorAll('input,textarea,button,select'))for(const attr of ['placeholder','title','aria-label']){const raw=el.getAttribute(attr);if(!raw)continue;const nl=reverse.get(raw.trim());if(nl)el.setAttribute(attr,lang==='nl'?nl:(dict[nl][lang]||nl));}
+ };
+ langSelect?.addEventListener('change',()=>{lang=langSelect.value;try{localStorage.setItem('acerAtlasLanguage',lang)}catch(e){}apply();});
+ const observer=new MutationObserver(records=>{if(lang==='nl')return;for(const rec of records)for(const node of rec.addedNodes)if(node.nodeType===1||node.nodeType===3)applyNode(node);});
+ function applyNode(root){if(root.nodeType===3){const raw=root.nodeValue.trim(),nl=reverse.get(raw);if(nl)root.nodeValue=root.nodeValue.replace(raw,dict[nl][lang]||nl);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(n.parentElement?.closest('script,style,textarea,input'))continue;const raw=n.nodeValue.trim(),nl=reverse.get(raw);if(nl)n.nodeValue=n.nodeValue.replace(raw,dict[nl][lang]||nl);}}
+ apply();observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </body></html>
