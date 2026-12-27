@@ -107,9 +107,10 @@
       const related = relatedEntries ? '<details class="ms-related-entries"><summary>' + escapeHtml(t('otherSameName')) + '</summary><ul>' + relatedEntries + '</ul></details>' : '';
       content = '<p><strong>' + escapeHtml(t('taxon')) + ':</strong> <i>' + escapeHtml(info.taxon) + '</i></p>' +
         '<p><strong>' + escapeHtml(t('status')) + ':</strong> ' + escapeHtml(statusText) + '</p>' + multipleNote +
-        '<p><strong>' + escapeHtml(t('acceptedName')) + ':</strong> ' + escapeHtml(accepted) + '</p>' + cultivarLine +
+        '<p><strong>' + escapeHtml(t('acceptedName')) + ':</strong> ' + escapeHtml(accepted) + '</p>' +
         '<p><strong>' + escapeHtml(t('entries')) + ':</strong></p><ul>' + sourceEntries + '</ul>' + related;
     }
+    content += cultivarLine;
     const taxonomy = record && (record.maple_society_taxonomy || record.mapleSocietyTaxonomy);
     const acceptedTaxon = taxonomy && taxonomy.accepted_name ? String(taxonomy.accepted_name) : '';
     const synonymRows = acceptedTaxon ? (botanicalSynonyms.get(normalize(acceptedTaxon)) || []) : [];
