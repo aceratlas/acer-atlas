@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.23"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.23</title><style>
+<!doctype html><html lang="nl" data-acer-atlas-manager-version="0.6.24"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acer Atlas · Datamanager v0.6.24</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202820;background:#f4f6f2}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#202820}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
@@ -124,7 +124,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
 <header class="hero">
  <div class="top">
   <div class="brand"><span class="mark" aria-hidden="true">🍁</span><div><h1>ACER ATLAS</h1><small>Databasebeheer</small></div></div>
-  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.23</span></div>
+  <div class="top-right"><a class="app-link" href="./index.html#collection">← Terug naar Acer Atlas</a><button id="backBtn" class="back-btn" type="button">← Terug</button><span class="version">DATAMANAGER v0.6.24</span></div>
  </div>
 </header>
 <main class="page">
@@ -328,7 +328,7 @@ label{display:block;font-size:12px;font-weight:700;color:#526156;margin:12px 0 5
   <div class="toolbar"><button class="primary" id="apply">Wijzigingen toepassen</button><button id="cancelFlyout">Annuleren</button></div>
  </section>
 </div>
-<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.23</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
+<div class="footer"><button type="button" id="openSourceSettings">AI-onderzoeksbronnen beheren</button><div style="margin-top:8px"><span class="footer-version">Acer Atlas Datamanager v0.6.24</span> · Opslaan bewaart je wijzigingen lokaal als concept. Publiceren naar GitHub doe je apart wanneer je klaar bent.</div></div>
 <div id="processingOverlay" class="processing-overlay hidden" role="status" aria-live="polite" aria-label="Verwerking bezig"><div class="processing-box"><div class="processing-spinner" aria-hidden="true"></div><div class="processing-title" id="processingTitle">Even geduld</div><div class="processing-message" id="processingMessage">De Datamanager is bezig met verwerken.</div><div class="processing-track" aria-hidden="true"></div></div></div>
 <script>/* De actuele database wordt rechtstreeks uit cultivar-database.json geladen. */</script>
 <script>
@@ -666,7 +666,7 @@ function exportDatabase(){
 }
 $('file').onchange=async e=>{try{if(e.target.files[0])load(JSON.parse(await e.target.files[0].text()));}catch(err){alert('Database kon niet worden geopend: '+err.message);}};
 async function loadLiveDatabase(){
- const urls=['./cultivar-database.json?v=10.8.173','https://aceratlas.github.io/acer-atlas/cultivar-database.json?v=10.8.173'];
+ const urls=['./cultivar-database.json?v=10.8.175','https://aceratlas.github.io/acer-atlas/cultivar-database.json?v=10.8.175'];
  const failures=[];
  for(const url of urls){
   try{
@@ -675,7 +675,7 @@ async function loadLiveDatabase(){
    const payload=await res.json();
    if(!payload||!Array.isArray(payload.records)||payload.records.length===0)throw new Error('Geen records-array of database is leeg.');
    if(payload.record_count!==undefined&&Number(payload.record_count)!==payload.records.length)throw new Error('Aantal basisrecords wijkt af: '+payload.records.length+' ontvangen, '+payload.record_count+' verwacht.');
-   const overrideUrl=new URL('./cultivar-overrides.json?v=0.6.23',new URL(url,location.href)).toString();
+   const overrideUrl=new URL('./cultivar-overrides.json?v=7',new URL(url,location.href)).toString();
    const overrideResponse=await fetch(overrideUrl,{cache:'no-store'});
    if(!overrideResponse.ok)throw new Error('Aanvullende cultivarcorrecties konden niet worden geladen (HTTP '+overrideResponse.status+').');
    const overridePayload=await overrideResponse.json();
@@ -1945,8 +1945,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
    if(typeof db!=='undefined'&&db&&Array.isArray(db.records)&&db.records.length>0)return;
    const base='https://raw.githubusercontent.com/aceratlas/acer-atlas/main/';
    const responses=await Promise.all([
-    fetch(base+'cultivar-database.json?v=10.8.173',{cache:'no-store'}),
-    fetch(base+'cultivar-overrides.json?v=0.6.23',{cache:'no-store'})
+    fetch(base+'cultivar-database.json?v=10.8.175',{cache:'no-store'}),
+    fetch(base+'cultivar-overrides.json?v=7',{cache:'no-store'})
    ]);
    for(const response of responses)if(!response.ok)throw new Error('GitHub bronbestand HTTP '+response.status);
    const [payload,overrides]=await Promise.all(responses.map(response=>response.json()));
@@ -1955,7 +1955,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFlyout();});
    const effective=mergeCultivarOverrides(payload,overrides);
    if(!effective.records.length)throw new Error('Samenvoegen leverde geen cultivars op.');
    load(effective);
-   $('draftInfo').textContent='Herstel geladen via GitHub rechtstreeks: database v'+payload.version+' · '+effective.records.length+' cultivars. (Datamanager v0.6.23)';
+   $('draftInfo').textContent='Herstel geladen via GitHub rechtstreeks: database v'+payload.version+' · '+effective.records.length+' cultivars. (Datamanager v0.6.24)';
    $('status').textContent='Database succesvol hersteld via de alternatieve GitHub-route.';
   }catch(error){
    const message='Database laden mislukt, ook via de herstelroute: '+(error?.message||String(error));
